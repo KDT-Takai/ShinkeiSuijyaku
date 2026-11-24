@@ -1,0 +1,16 @@
+[17:24:32] === Phase B: replay same seed (M11), then 5 deliberate misses (M5 game over, M10 draw) ===
+[17:24:35] configure (edit mode, Inspector values): Human,Human fixed=True seed=12345
+[17:24:40] input focus settings for this play session: IgnoreFocus / AllDeviceInputAlwaysGoesToGameView
+[17:24:41] M11 initial of 2nd play: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:24:42]   miss 1: flip 0,1 -> seen {0: 4, 1: 5} same-as-1st-play=True: ShowingMismatch P1 score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [U4 U5 .  .  | .  .  .  .  | .  .  .  . ]
+[17:24:43]     face down again after 1.12s (incl. polling)
+[17:24:45]   miss 2: flip 2,3 -> seen {2: 0, 3: 4} same-as-1st-play=True: ShowingMismatch P2 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False gameover=False winners=[] cursor=3 restarts=0  [.  .  U0 U4 | .  .  .  .  | .  .  .  . ]
+[17:24:46]     face down again after 1.13s (incl. polling)
+[17:24:49]   miss 3: flip 4,6 -> seen {4: 3, 6: 2} same-as-1st-play=True: ShowingMismatch P1 score=[0, 0] pairs=[0, 0] miss=[2, 1] total=3 matched=0 cleared=False gameover=False winners=[] cursor=6 restarts=0  [.  .  .  .  | U3 .  U2 .  | .  .  .  . ]
+[17:24:50]     face down again after 1.08s (incl. polling)
+[17:24:52]   miss 4: flip 5,7 -> seen {5: 0, 7: 1} same-as-1st-play=True: ShowingMismatch P2 score=[0, 0] pairs=[0, 0] miss=[2, 2] total=4 matched=0 cleared=False gameover=False winners=[] cursor=7 restarts=0  [.  .  .  .  | .  U0 .  U1 | .  .  .  . ]
+[17:24:53]     face down again after 1.16s (incl. polling)
+[17:24:55]   miss 5: flip 8,9 -> seen {8: 5, 9: 2} same-as-1st-play=True: GameOver P1 score=[0, 0] pairs=[0, 0] miss=[3, 2] total=5 matched=0 cleared=False gameover=True winners=[1, 2] cursor=9 restarts=0  [.  .  .  .  | .  .  .  .  | U5 U2 .  . ]
+[17:24:55] M5 game over: GameOver P1 score=[0, 0] pairs=[0, 0] miss=[3, 2] total=5 matched=0 cleared=False gameover=True winners=[1, 2] cursor=9 restarts=0  [.  .  .  .  | .  .  .  .  | U5 U2 .  . ]
+[17:24:56] screenshot M5-gameover: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-24-56-551_52ebdde9b5224362b6f10ecdd777543e.png
+[17:24:57] space after game over (must not change): GameOver P1 score=[0, 0] pairs=[0, 0] miss=[3, 2] total=5 matched=0 cleared=False gameover=True winners=[1, 2] cursor=9 restarts=0  [.  .  .  .  | .  .  .  .  | U5 U2 .  . ]

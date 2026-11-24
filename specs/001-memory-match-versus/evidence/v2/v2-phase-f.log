@@ -1,0 +1,10 @@
+[17:26:18] === Phase F: 4 CPUs (SC-003, 4 players) and R during CPU turn (M6) ===
+[17:26:21] configure (edit mode, Inspector values): Cpu,Cpu,Cpu,Cpu fixed=True seed=12345
+[17:26:26] input focus settings for this play session: IgnoreFocus / AllDeviceInputAlwaysGoesToGameView
+[17:26:28] CPU turn in progress: AwaitingSecond P2(CPU) score=[90, 0, 0, 0] pairs=[1, 0, 0, 0] miss=[1, 0, 0, 0] total=1 matched=1 cleared=False gameover=False winners=[] cursor=0 restarts=0  [.  .  .  .  | .  .  U2 M1 | .  .  .  M1]
+[17:26:29] M6 after R during CPU turn: AwaitingFirst P1(CPU) score=[0, 0, 0, 0] pairs=[0, 0, 0, 0] miss=[0, 0, 0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=1  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:26:41] SC-003 end without human input: Cleared P3(CPU) score=[0, 0, 600, 0] pairs=[0, 0, 6, 0] miss=[1, 1, 0, 0] total=2 matched=6 cleared=True gameover=False winners=[3] cursor=0 restarts=1  [M1 M5 M0 M2 | M4 M2 M1 M5 | M0 M3 M3 M4]
+[17:26:41] screenshot SC-003: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-26-41-903_58529337ec454d639b8d9bcc51867503.png
+[17:26:41] === restore defaults: Human, Cpu, random seed ===
+[17:26:45] configure (edit mode, Inspector values): Human,Cpu fixed=False seed=12345
+[17:26:45] save_scene: Saved scene "MemoryMatch" to "Assets/Scenes/MemoryMatch.unity"

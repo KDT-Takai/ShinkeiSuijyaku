@@ -1,0 +1,44 @@
+[17:25:04] === Phase C: clear with the learned layout (M4 matched card, M5 clear, M10 winner) ===
+[17:25:07] configure (edit mode, Inspector values): Human,Human fixed=True seed=12345
+[17:25:11] input focus settings for this play session: IgnoreFocus / AllDeviceInputAlwaysGoesToGameView
+[17:25:12] pairs: [[0, 3], [1, 8], [2, 5], [4, 10], [6, 9], [7, 11]]
+[17:25:14]   pair 0,3: AwaitingFirst P1 score=[100, 0] pairs=[1, 0] miss=[0, 0] total=0 matched=1 cleared=False gameover=False winners=[] cursor=3 restarts=0  [M4 .  .  M4 | .  .  .  .  | .  .  .  . ]
+[17:25:16] M4 space on matched card 0 (must not change): AwaitingFirst P1 score=[100, 0] pairs=[1, 0] miss=[0, 0] total=0 matched=1 cleared=False gameover=False winners=[] cursor=0 restarts=0  [M4 .  .  M4 | .  .  .  .  | .  .  .  . ]
+[17:25:18]   pair 1,8: AwaitingFirst P1 score=[200, 0] pairs=[2, 0] miss=[0, 0] total=0 matched=2 cleared=False gameover=False winners=[] cursor=8 restarts=0  [M4 M5 .  M4 | .  .  .  .  | M5 .  .  . ]
+[17:25:20]   pair 2,5: AwaitingFirst P1 score=[300, 0] pairs=[3, 0] miss=[0, 0] total=0 matched=3 cleared=False gameover=False winners=[] cursor=5 restarts=0  [M4 M5 M0 M4 | .  M0 .  .  | M5 .  .  . ]
+[17:25:23]   pair 4,10: AwaitingFirst P1 score=[400, 0] pairs=[4, 0] miss=[0, 0] total=0 matched=4 cleared=False gameover=False winners=[] cursor=10 restarts=0  [M4 M5 M0 M4 | M3 M0 .  .  | M5 .  M3 . ]
+[17:25:25]   pair 6,9: AwaitingFirst P1 score=[500, 0] pairs=[5, 0] miss=[0, 0] total=0 matched=5 cleared=False gameover=False winners=[] cursor=9 restarts=0  [M4 M5 M0 M4 | M3 M0 M2 .  | M5 M2 M3 . ]
+[17:25:27]   pair 7,11: Cleared P1 score=[600, 0] pairs=[6, 0] miss=[0, 0] total=0 matched=6 cleared=True gameover=False winners=[1] cursor=11 restarts=0  [M4 M5 M0 M4 | M3 M0 M2 M1 | M5 M2 M3 M1]
+[17:25:27] screenshot M5-clear: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-25-27-809_68780067be784d53a0f445f873d0d020.png
+[17:25:27] === Phase D: Human vs CPU (M8, M9) ===
+[17:25:30] configure (edit mode, Inspector values): Human,Cpu fixed=True seed=12345
+[17:25:35] input focus settings for this play session: IgnoreFocus / AllDeviceInputAlwaysGoesToGameView
+[17:25:36] start: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:36] P1 shows 0 and 1 (miss)
+[17:25:38] CPU turn 1 begins: AwaitingFirst P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:38]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:39]   M8 poked right+space during CPU turn: cursor 1->1
+[17:25:39]   cpu-watch: ShowingMismatch P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [.  .  .  .  | .  U0 U2 .  | .  .  .  . ]
+[17:25:40]   cpu-watch: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:40] back to human: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:40] P1 shows 3 (partner of 0) and 2 (miss) -> CPU knows pair 0,3
+[17:25:44]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 0] pairs=[0, 0] miss=[2, 1] total=3 matched=0 cleared=False gameover=False winners=[] cursor=2 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:44]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 0] pairs=[0, 0] miss=[2, 1] total=3 matched=0 cleared=False gameover=False winners=[] cursor=2 restarts=0  [U4 .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:44]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 100] pairs=[0, 1] miss=[2, 1] total=3 matched=1 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  .  M4 | .  .  .  .  | .  .  .  . ]
+[17:25:45]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 100] pairs=[0, 1] miss=[2, 1] total=3 matched=1 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  U0 M4 | .  .  .  .  | .  .  .  . ]
+[17:25:46]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 200] pairs=[0, 2] miss=[2, 1] total=3 matched=2 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  M0 M4 | .  M0 .  .  | .  .  .  . ]
+[17:25:46]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 200] pairs=[0, 2] miss=[2, 1] total=3 matched=2 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  M0 M4 | .  M0 .  .  | .  U2 .  . ]
+[17:25:47]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 300] pairs=[0, 3] miss=[2, 1] total=3 matched=3 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  M0 M4 | .  M0 M2 .  | .  M2 .  . ]
+[17:25:48]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 300] pairs=[0, 3] miss=[2, 1] total=3 matched=3 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  M0 M4 | .  M0 M2 U1 | .  M2 .  . ]
+[17:25:48]   cpu-watch: ShowingMismatch P2(CPU) score=[0, 290] pairs=[0, 3] miss=[2, 2] total=4 matched=3 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  M0 M4 | U3 M0 M2 U1 | .  M2 .  . ]
+[17:25:49]   cpu-watch: AwaitingFirst P1 score=[0, 290] pairs=[0, 3] miss=[2, 2] total=4 matched=3 cleared=False gameover=False winners=[] cursor=2 restarts=0  [M4 .  M0 M4 | .  M0 M2 .  | .  M2 .  . ]
+[17:25:50] screenshot M9: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-25-50-199_212350344a154c9f9e06b420e4e970ff.png
+[17:25:50] === Phase E: 3 players Human, Human, CPU (M7) ===
+[17:25:53] configure (edit mode, Inspector values): Human,Human,Cpu fixed=True seed=12345
+[17:25:57] input focus settings for this play session: IgnoreFocus / AllDeviceInputAlwaysGoesToGameView
+[17:25:58] start: AwaitingFirst P1 score=[0, 0, 0] pairs=[0, 0, 0] miss=[0, 0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:25:59] screenshot M7: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-25-59-420_db6db1b8fc4443c7b90e021cca938d3a.png
+[17:26:01] after P1 miss: AwaitingFirst P2 score=[0, 0, 0] pairs=[0, 0, 0] miss=[1, 0, 0] total=1 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:26:05] after P2 miss: AwaitingFirst P3(CPU) score=[0, 0, 0] pairs=[0, 0, 0] miss=[1, 1, 0] total=2 matched=0 cleared=False gameover=False winners=[] cursor=4 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:26:07] after CPU turn: AwaitingFirst P1 score=[0, 0, 0] pairs=[0, 0, 0] miss=[1, 1, 1] total=3 matched=0 cleared=False gameover=False winners=[] cursor=4 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:26:07] M7 turn order: P1 -> P2 -> P3 -> P1

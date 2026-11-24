@@ -1,0 +1,23 @@
+[17:20:59] === Phase A: Human vs Human, seed fixed (M1, M2, M3, M4, M5 game over, M6, M10) ===
+[17:21:02] configure (edit mode, Inspector values): Human,Human fixed=True seed=12345
+[17:21:07] M1 initial: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:21:07] screenshot M1: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-21-07-572_82e48627719a43a98d2d03e290d6d98a.png
+[17:21:08] M2 space on card 0: AwaitingSecond P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=0  [U4 .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:21:08] M4 space again on the same card 0: AwaitingSecond P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=0  [U4 .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:21:09] M3 right+space on card 1 (judged immediately): ShowingMismatch P1 score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [U4 U5 .  .  | .  .  .  .  | .  .  .  . ]
+[17:21:09] M2 immediate right+space while 2 cards are up (3rd card): ShowingMismatch P1 score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [U4 U5 .  .  | .  .  .  .  | .  .  .  . ]
+[17:21:10] screenshot M3-mismatch: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-21-10-105_b8b55af92cdd49e6864b277a88b56c46.png
+[17:21:10] M3 cards turned back after ~0.2s more: AwaitingFirst P2 score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False gameover=False winners=[] cursor=1 restarts=0  [.  .  .  .  | .  .  .  .  | .  .  .  . ]
+[17:21:12]   turn flip 2(0) & 3(4): ShowingMismatch P2 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False gameover=False winners=[] cursor=3 restarts=0  [.  .  U0 U4 | .  .  .  .  | .  .  .  . ]
+[17:21:16]   turn flip 0(4) & 3(4): AwaitingFirst P1 score=[100, 0] pairs=[1, 0] miss=[1, 1] total=2 matched=1 cleared=False gameover=False winners=[] cursor=3 restarts=0  [M4 .  .  M4 | .  .  .  .  | .  .  .  . ]
+[17:21:19]   turn flip 4(3) & 5(0): ShowingMismatch P1 score=[90, 0] pairs=[1, 0] miss=[2, 1] total=3 matched=1 cleared=False gameover=False winners=[] cursor=5 restarts=0  [M4 .  .  M4 | U3 U0 .  .  | .  .  .  . ]
+[17:21:22]   turn flip 2(0) & 5(0): AwaitingFirst P2 score=[90, 100] pairs=[1, 1] miss=[2, 1] total=3 matched=2 cleared=False gameover=False winners=[] cursor=5 restarts=0  [M4 .  M0 M4 | .  M0 .  .  | .  .  .  . ]
+[17:21:25]   turn flip 6(2) & 7(1): ShowingMismatch P2 score=[90, 90] pairs=[1, 1] miss=[2, 2] total=4 matched=2 cleared=False gameover=False winners=[] cursor=7 restarts=0  [M4 .  M0 M4 | .  M0 U2 U1 | .  .  .  . ]
+[17:21:29]   turn flip 8(5) & 1(5): AwaitingFirst P1 score=[190, 90] pairs=[2, 1] miss=[2, 2] total=4 matched=3 cleared=False gameover=False winners=[] cursor=1 restarts=0  [M4 M5 M0 M4 | .  M0 .  .  | M5 .  .  . ]
+[17:21:32]   turn flip 9(2) & 6(2): AwaitingFirst P1 score=[290, 90] pairs=[3, 1] miss=[2, 2] total=4 matched=4 cleared=False gameover=False winners=[] cursor=6 restarts=0  [M4 M5 M0 M4 | .  M0 M2 .  | M5 M2 .  . ]
+[17:21:35]   turn flip 10(3) & 4(3): AwaitingFirst P1 score=[390, 90] pairs=[4, 1] miss=[2, 2] total=4 matched=5 cleared=False gameover=False winners=[] cursor=4 restarts=0  [M4 M5 M0 M4 | M3 M0 M2 .  | M5 M2 M3 . ]
+[17:21:38]   turn flip 11(1) & 7(1): Cleared P1 score=[490, 90] pairs=[5, 1] miss=[2, 2] total=4 matched=6 cleared=True gameover=False winners=[1] cursor=7 restarts=0  [M4 M5 M0 M4 | M3 M0 M2 M1 | M5 M2 M3 M1]
+[17:21:38] M5 end: Cleared P1 score=[490, 90] pairs=[5, 1] miss=[2, 2] total=4 matched=6 cleared=True gameover=False winners=[1] cursor=7 restarts=0  [M4 M5 M0 M4 | M3 M0 M2 M1 | M5 M2 M3 M1]
+[17:21:39] screenshot M5-end: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-21-39-124_1484116e3dbe4832b3704e92427a09a1.png
+[17:21:40] M5 after left+space at end (must not change): Cleared P1 score=[490, 90] pairs=[5, 1] miss=[2, 2] total=4 matched=6 cleared=True gameover=False winners=[1] cursor=7 restarts=0  [M4 M5 M0 M4 | M3 M0 M2 M1 | M5 M2 M3 M1]
+[17:21:40] M6 after R: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False gameover=False winners=[] cursor=0 restarts=1  [.  .  .  .  | .  .  .  .  | .  .  .  . ]

@@ -1,0 +1,116 @@
+[18:04:00] === A: Human vs Human, seed fixed: M1, M2, M3, M4, M5 clear, M10, M6 ===
+[18:04:03] configure (edit mode, Inspector values): Human,Human fixed=True seed=12345
+[18:04:08] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[18:04:08] M1 initial: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+     ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..
+     ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..
+     ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..
+     ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..  ..
+[18:04:09] screenshot M1: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-04-09-356_d295ffebb67041819890d46800a79edb.png
+[18:04:09] M2 space on card 0: AwaitingSecond P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=['0:H7']
+[18:04:10] M4 space again on the same card 0: AwaitingSecond P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=['0:H7']
+[18:04:10] M3 right+space on card 1 (judged immediately): ShowingMismatch P1 score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False winners=[] cursor=1 restarts=0 faceUp=['0:H7', '1:DJ']
+[18:04:11] M2 immediate right+space while 2 cards are up (3rd card): ShowingMismatch P1 score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False winners=[] cursor=1 restarts=0 faceUp=['0:H7', '1:DJ']
+[18:04:12] screenshot M3-mismatch: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-04-11-987_73ad1437fe0c4289aafb82d5b71d8b63.png
+[18:04:12] M3 turned back 0.16s after the screenshot: AwaitingFirst P2 score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False winners=[] cursor=1 restarts=0 faceUp=[]
+[18:04:14]   flip 2=C7 & 0=H7 -> MATCH: AwaitingFirst P2 score=[0, 100] pairs=[0, 1] miss=[1, 0] total=1 matched=1 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[18:04:15] M4 space on matched card 2 (must not change): AwaitingFirst P2 score=[0, 100] pairs=[0, 1] miss=[1, 0] total=1 matched=1 cleared=False winners=[] cursor=2 restarts=0 faceUp=[]
+[18:04:17]   flip 3=D4 & 4=DK -> MISS: ShowingMismatch P2 score=[0, 90] pairs=[0, 1] miss=[1, 1] total=2 matched=1 cleared=False winners=[] cursor=4 restarts=0 faceUp=['3:D4', '4:DK']
+[18:04:19]   flip 5=HK & 4=DK -> MATCH: AwaitingFirst P1 score=[100, 90] pairs=[1, 1] miss=[1, 1] total=2 matched=2 cleared=False winners=[] cursor=4 restarts=0 faceUp=[]
+[18:04:22]   flip 6=DQ & 7=S4 -> MISS: ShowingMismatch P1 score=[90, 90] pairs=[1, 1] miss=[2, 1] total=3 matched=2 cleared=False winners=[] cursor=7 restarts=0 faceUp=['6:DQ', '7:S4']
+[18:04:26]   flip 3=D4 & 7=S4 -> MATCH: AwaitingFirst P2 score=[90, 190] pairs=[1, 2] miss=[2, 1] total=3 matched=3 cleared=False winners=[] cursor=7 restarts=0 faceUp=[]
+[18:04:28]   flip 8=DA & 9=D8 -> MISS: ShowingMismatch P2 score=[90, 180] pairs=[1, 2] miss=[2, 2] total=4 matched=3 cleared=False winners=[] cursor=9 restarts=0 faceUp=['8:DA', '9:D8']
+[18:04:30]   flip 10=C6 & 11=H2 -> MISS: ShowingMismatch P1 score=[80, 180] pairs=[1, 2] miss=[3, 2] total=5 matched=3 cleared=False winners=[] cursor=11 restarts=0 faceUp=['10:C6', '11:H2']
+[18:04:35]   flip 12=HJ & 1=DJ -> MATCH: AwaitingFirst P2 score=[80, 280] pairs=[1, 3] miss=[3, 2] total=5 matched=4 cleared=False winners=[] cursor=1 restarts=0 faceUp=[]
+[18:04:40]   flip 13=D2 & 11=H2 -> MATCH: AwaitingFirst P2 score=[80, 380] pairs=[1, 4] miss=[3, 2] total=5 matched=5 cleared=False winners=[] cursor=11 restarts=0 faceUp=[]
+[18:04:47]   flip 14=CA & 8=DA -> MATCH: AwaitingFirst P2 score=[80, 480] pairs=[1, 5] miss=[3, 2] total=5 matched=6 cleared=False winners=[] cursor=8 restarts=0 faceUp=[]
+[18:04:50]   flip 15=S3 & 16=D7 -> MISS: ShowingMismatch P2 score=[80, 470] pairs=[1, 5] miss=[3, 3] total=6 matched=6 cleared=False winners=[] cursor=16 restarts=0 faceUp=['15:S3', '16:D7']
+[18:04:54]   flip 17=S6 & 10=C6 -> MATCH: AwaitingFirst P1 score=[180, 470] pairs=[2, 5] miss=[3, 3] total=6 matched=7 cleared=False winners=[] cursor=10 restarts=0 faceUp=[]
+[18:04:57]   flip 18=D5 & 19=H5 -> MATCH: AwaitingFirst P1 score=[280, 470] pairs=[3, 5] miss=[3, 3] total=6 matched=8 cleared=False winners=[] cursor=19 restarts=0 faceUp=[]
+[18:04:59]   flip 20=S8 & 9=D8 -> MATCH: AwaitingFirst P1 score=[380, 470] pairs=[4, 5] miss=[3, 3] total=6 matched=9 cleared=False winners=[] cursor=9 restarts=0 faceUp=[]
+[18:05:02]   flip 21=H10 & 22=SQ -> MISS: ShowingMismatch P1 score=[370, 470] pairs=[4, 5] miss=[4, 3] total=7 matched=9 cleared=False winners=[] cursor=22 restarts=0 faceUp=['21:H10', '22:SQ']
+[18:05:06]   flip 6=DQ & 22=SQ -> MATCH: AwaitingFirst P2 score=[370, 570] pairs=[4, 6] miss=[4, 3] total=7 matched=10 cleared=False winners=[] cursor=22 restarts=0 faceUp=[]
+[18:05:08]   flip 23=S9 & 24=D9 -> MATCH: AwaitingFirst P2 score=[370, 670] pairs=[4, 7] miss=[4, 3] total=7 matched=11 cleared=False winners=[] cursor=24 restarts=0 faceUp=[]
+[18:05:12]   flip 25=S2 & 26=D6 -> MISS: ShowingMismatch P2 score=[370, 660] pairs=[4, 7] miss=[4, 4] total=8 matched=11 cleared=False winners=[] cursor=26 restarts=0 faceUp=['25:S2', '26:D6']
+[18:05:15]   flip 27=HA & 28=HQ -> MISS: ShowingMismatch P1 score=[360, 660] pairs=[4, 7] miss=[5, 4] total=9 matched=11 cleared=False winners=[] cursor=28 restarts=0 faceUp=['27:HA', '28:HQ']
+[18:05:18]   flip 29=H4 & 30=C3 -> MISS: ShowingMismatch P2 score=[360, 650] pairs=[4, 7] miss=[5, 5] total=10 matched=11 cleared=False winners=[] cursor=30 restarts=0 faceUp=['29:H4', '30:C3']
+[18:05:21]   flip 15=S3 & 30=C3 -> MATCH: AwaitingFirst P1 score=[460, 650] pairs=[5, 7] miss=[5, 5] total=10 matched=12 cleared=False winners=[] cursor=30 restarts=0 faceUp=[]
+[18:05:23]   flip 31=H3 & 32=C5 -> MISS: ShowingMismatch P1 score=[450, 650] pairs=[5, 7] miss=[6, 5] total=11 matched=12 cleared=False winners=[] cursor=32 restarts=0 faceUp=['31:H3', '32:C5']
+[18:05:26]   flip 33=H8 & 34=H6 -> MISS: ShowingMismatch P2 score=[450, 640] pairs=[5, 7] miss=[6, 6] total=12 matched=12 cleared=False winners=[] cursor=34 restarts=0 faceUp=['33:H8', '34:H6']
+[18:05:32]   flip 26=D6 & 34=H6 -> MATCH: AwaitingFirst P1 score=[550, 640] pairs=[6, 7] miss=[6, 6] total=12 matched=13 cleared=False winners=[] cursor=34 restarts=0 faceUp=[]
+[18:05:34]   flip 35=S10 & 21=H10 -> MATCH: AwaitingFirst P1 score=[650, 640] pairs=[7, 7] miss=[6, 6] total=12 matched=14 cleared=False winners=[] cursor=21 restarts=0 faceUp=[]
+[18:05:38]   flip 36=SA & 27=HA -> MATCH: AwaitingFirst P1 score=[750, 640] pairs=[8, 7] miss=[6, 6] total=12 matched=15 cleared=False winners=[] cursor=27 restarts=0 faceUp=[]
+[18:05:42]   flip 37=C2 & 25=S2 -> MATCH: AwaitingFirst P1 score=[850, 640] pairs=[9, 7] miss=[6, 6] total=12 matched=16 cleared=False winners=[] cursor=25 restarts=0 faceUp=[]
+[18:05:47]   flip 38=SK & 39=CK -> MATCH: AwaitingFirst P1 score=[950, 640] pairs=[10, 7] miss=[6, 6] total=12 matched=17 cleared=False winners=[] cursor=39 restarts=0 faceUp=[]
+[18:05:49]   flip 40=CQ & 28=HQ -> MATCH: AwaitingFirst P1 score=[1050, 640] pairs=[11, 7] miss=[6, 6] total=12 matched=18 cleared=False winners=[] cursor=28 restarts=0 faceUp=[]
+[18:05:51]   flip 41=S7 & 16=D7 -> MATCH: AwaitingFirst P1 score=[1150, 640] pairs=[12, 7] miss=[6, 6] total=12 matched=19 cleared=False winners=[] cursor=16 restarts=0 faceUp=[]
+[18:05:54]   flip 42=C8 & 33=H8 -> MATCH: AwaitingFirst P1 score=[1250, 640] pairs=[13, 7] miss=[6, 6] total=12 matched=20 cleared=False winners=[] cursor=33 restarts=0 faceUp=[]
+[18:05:56]   flip 43=CJ & 44=C10 -> MISS: ShowingMismatch P1 score=[1240, 640] pairs=[13, 7] miss=[7, 6] total=13 matched=20 cleared=False winners=[] cursor=44 restarts=0 faceUp=['43:CJ', '44:C10']
+[18:05:59]   flip 45=D3 & 31=H3 -> MATCH: AwaitingFirst P2 score=[1240, 740] pairs=[13, 8] miss=[7, 6] total=13 matched=21 cleared=False winners=[] cursor=31 restarts=0 faceUp=[]
+[18:06:02]   flip 46=C4 & 29=H4 -> MATCH: AwaitingFirst P2 score=[1240, 840] pairs=[13, 9] miss=[7, 6] total=13 matched=22 cleared=False winners=[] cursor=29 restarts=0 faceUp=[]
+[18:06:06]   flip 47=D10 & 44=C10 -> MATCH: AwaitingFirst P2 score=[1240, 940] pairs=[13, 10] miss=[7, 6] total=13 matched=23 cleared=False winners=[] cursor=44 restarts=0 faceUp=[]
+[18:06:08]   flip 48=C9 & 49=S5 -> MISS: ShowingMismatch P2 score=[1240, 930] pairs=[13, 10] miss=[7, 7] total=14 matched=23 cleared=False winners=[] cursor=49 restarts=0 faceUp=['48:C9', '49:S5']
+[18:06:13]   flip 32=C5 & 49=S5 -> MATCH: AwaitingFirst P1 score=[1340, 930] pairs=[14, 10] miss=[7, 7] total=14 matched=24 cleared=False winners=[] cursor=49 restarts=0 faceUp=[]
+[18:06:15]   flip 50=H9 & 48=C9 -> MATCH: AwaitingFirst P1 score=[1440, 930] pairs=[15, 10] miss=[7, 7] total=14 matched=25 cleared=False winners=[] cursor=48 restarts=0 faceUp=[]
+[18:06:18]   flip 51=SJ & 43=CJ -> MATCH: Cleared P1 score=[1540, 930] pairs=[16, 10] miss=[7, 7] total=14 matched=26 cleared=True winners=[1] cursor=43 restarts=0 faceUp=[]
+[18:06:19] M5 clear: Cleared P1 score=[1540, 930] pairs=[16, 10] miss=[7, 7] total=14 matched=26 cleared=True winners=[1] cursor=43 restarts=0 faceUp=[]
+     H7  DJ  C7  D4  DK  HK  DQ  S4  DA  D8  C6  H2  HJ
+     D2  CA  S3  D7  S6  D5  H5  S8 H10  SQ  S9  D9  S2
+     D6  HA  HQ  H4  C3  H3  C5  H8  H6 S10  SA  C2  SK
+     CK  CQ  S7  C8  CJ C10  D3  C4 D10  C9  S5  H9  SJ
+[18:06:19] screenshot M5-clear: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-06-19-721_7f97d232f56a4e5b99cf171a2911e133.png
+[18:06:20] M5 after left+space at clear (must not change): Cleared P1 score=[1540, 930] pairs=[16, 10] miss=[7, 7] total=14 matched=26 cleared=True winners=[1] cursor=43 restarts=0 faceUp=[]
+[18:06:21] M6 after R: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=1 faceUp=[]
+[18:06:21] === B: replay the same seed (M11) ===
+[18:06:24] configure (edit mode, Inspector values): Human,Human fixed=True seed=12345
+[18:06:29] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[18:06:29] M11 initial of 2nd play: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[18:06:31]   card 0: 2nd play H7 / 1st play H7 -> same
+[18:06:31]   card 1: 2nd play DJ / 1st play DJ -> same
+[18:06:33]   card 13: 2nd play D2 / 1st play D2 -> same
+[18:06:33]   card 14: 2nd play CA / 1st play CA -> same
+[18:06:36]   card 26: 2nd play D6 / 1st play D6 -> same
+[18:06:36]   card 27: 2nd play HA / 1st play HA -> same
+[18:06:39]   card 39: 2nd play CK / 1st play CK -> same
+[18:06:39]   card 40: 2nd play CQ / 1st play CQ -> same
+[18:06:39] M11 compared 8 cards, all same = True
+[18:06:39] === D: Human vs CPU (M8, M9) ===
+[18:06:42] configure (edit mode, Inspector values): Human,Cpu fixed=True seed=12345
+[18:06:46] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[18:06:47] start: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[18:06:47] P1 shows 8=DA and 11=H2 (miss)
+[18:06:51]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=[]
+[18:06:52]   M8 poked right+space during CPU turn: cursor 11->11, faceUp 0->1 (CPU may flip meanwhile)
+[18:06:52]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=['47:D10']
+[18:06:52]   cpu-watch: ShowingMismatch P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=['20:S8', '47:D10']
+[18:06:54]   cpu-watch: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=[]
+[18:06:54] back to human: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=[]
+[18:06:54] P1 shows 14=CA (same rank as 8) and 15=S3 (miss) -> CPU has seen two aces at 8,14
+[18:06:59]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 0] pairs=[0, 0] miss=[2, 1] total=3 matched=0 cleared=False winners=[] cursor=15 restarts=0 faceUp=[]
+[18:06:59]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 0] pairs=[0, 0] miss=[2, 1] total=3 matched=0 cleared=False winners=[] cursor=15 restarts=0 faceUp=['8:DA']
+[18:07:00]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 100] pairs=[0, 1] miss=[2, 1] total=3 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=[]
+[18:07:00]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 100] pairs=[0, 1] miss=[2, 1] total=3 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=['41:S7']
+[18:07:01]   cpu-watch: ShowingMismatch P2(CPU) score=[0, 90] pairs=[0, 1] miss=[2, 2] total=4 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=['22:SQ', '41:S7']
+[18:07:02]   cpu-watch: AwaitingFirst P1 score=[0, 90] pairs=[0, 1] miss=[2, 2] total=4 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=[]
+[18:07:02] screenshot M9: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-07-02-853_4dc406f121494417ad2f76a6afe39aca.png
+[18:07:02] === E: 3 players Human, Human, CPU (M7) ===
+[18:07:05] configure (edit mode, Inspector values): Human,Human,Cpu fixed=True seed=12345
+[18:07:10] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[18:07:11] start: AwaitingFirst P1 score=[0, 0, 0] pairs=[0, 0, 0] miss=[0, 0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[18:07:11] screenshot M7: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-07-11-857_9eb37cf73d204dfab5a222e3f58d7e19.png
+[18:07:23] after CPU turn: AwaitingFirst P1 score=[0, 0, 0] pairs=[0, 0, 0] miss=[1, 1, 1] total=3 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[18:07:23] M7 turn order: P1 -> P2 -> P3 -> P1
+[18:07:23] === F: 4 CPUs (SC-003, 4 players), R during CPU turn (M6) ===
+[18:07:26] configure (edit mode, Inspector values): Cpu,Cpu,Cpu,Cpu fixed=True seed=12345
+[18:07:30] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[18:07:33] CPU turn in progress: ShowingMismatch P2(CPU) score=[0, 90, 0, 0] pairs=[0, 1, 0, 0] miss=[1, 1, 0, 0] total=2 matched=1 cleared=False winners=[] cursor=0 restarts=0 faceUp=['3:D4', '32:C5']
+[18:07:33] M6 after R during CPU turn: AwaitingFirst P1(CPU) score=[0, 0, 0, 0] pairs=[0, 0, 0, 0] miss=[0, 0, 0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=1 faceUp=[]
+[18:08:45] SC-003 end without human input after 72s: Cleared P3(CPU) score=[860, 450, 760, 370] pairs=[9, 5, 8, 4] miss=[5, 5, 4, 4] total=18 matched=26 cleared=True winners=[1] cursor=0 restarts=1 faceUp=[]
+    H10  S4  S5  D4  D5  S7  SA  DQ  DJ  H4  HK  H5  HQ
+     D7  H8  D9  SQ  SJ  D3  D8 C10 D10  H6  H7  S2  S3
+     C4  CQ  C6  DA  S6  D2  C3  S9  HJ  C8  CA  C9  H3
+     DK  D6  S8 S10  H2  H9  C5  CJ  HA  C7  CK  C2  SK
+[18:08:46] screenshot SC-003: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-08-46-309_154b889f03604dc4b34ae6339e320253.png
+[18:08:46] === restore defaults: Human, Cpu, random seed ===
+[18:08:49] configure (edit mode, Inspector values): Human,Cpu fixed=False seed=12345
+[18:08:49] save_scene: Saved scene "MemoryMatch" to "Assets/Scenes/MemoryMatch.unity"

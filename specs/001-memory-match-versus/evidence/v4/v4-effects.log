@@ -1,0 +1,30 @@
+[18:00:19] === v4: effects and UI (Human vs CPU, seed fixed) ===
+[18:00:23] configure (edit mode, Inspector values): Human,Cpu fixed=True seed=12345
+[18:00:27] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[18:00:28] A6/A8 start (turn banner, Japanese): lastEffect='' effects=0 banner='' result=False | AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[18:00:29] screenshot A5-A6-A8-start: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-00-29-431_42d9be0fffc84a21b5e608061b1a0380.png
+[18:00:29] Time.timeScale = 0.08 (capture only)
+[18:00:30] A1 mid-flip of card 0: lastEffect='Flip 0' effects=1 banner='' result=False | AwaitingSecond P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=['0:H7']
+[18:00:31] screenshot A1-flip: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-00-31-566_10a3176072d242e68d02a6c288859bb8.png
+[18:00:31] Time.timeScale = 1 (capture only)
+[18:00:32] card 0 = H7, flipping partner 2 = C7
+[18:00:33] Time.timeScale = 0.1 (capture only)
+[18:00:34] A2 match effect: lastEffect='Match 0,2 P1 +100' effects=3 banner='' result=False | AwaitingFirst P1 score=[100, 0] pairs=[1, 0] miss=[0, 0] total=0 matched=1 cleared=False winners=[] cursor=2 restarts=0 faceUp=[]
+[18:00:34] screenshot A2-match: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-00-34-625_c0288d959aaf473c9c4d572e0fc57721.png
+[18:00:34] Time.timeScale = 1 (capture only)
+[18:00:38] Time.timeScale = 0.1 (capture only)
+[18:00:38] A3 miss effect on 1=DJ, 3=D4: lastEffect='Miss 1,3 P1 -10' effects=6 banner='' result=False | ShowingMismatch P1 score=[90, 0] pairs=[1, 0] miss=[1, 0] total=1 matched=1 cleared=False winners=[] cursor=3 restarts=0 faceUp=['1:DJ', '3:D4']
+[18:00:39] screenshot A3-miss: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-00-39-438_3ce99aa452af47b7b8c3d6254271de83.png
+[18:00:39] Time.timeScale = 1 (capture only)
+[18:00:40] Time.timeScale = 0.25 (capture only)
+[18:00:41] A6 CPU turn banner: lastEffect='Flip 25' effects=10 banner='P2（CPU）の番' result=False | AwaitingSecond P2(CPU) score=[90, 0] pairs=[1, 0] miss=[1, 0] total=1 matched=1 cleared=False winners=[] cursor=3 restarts=0 faceUp=['25:S2']
+[18:00:41] screenshot A6-cpu-turn: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-00-41-795_12583396ddf149b2868799c850d0d453.png
+[18:00:42] Time.timeScale = 1 (capture only)
+[18:02:09] cleared (result panel appears after ~0.8s): lastEffect='Clear' effects=91 banner='' result=True | Cleared P1 score=[2590, 0] pairs=[26, 0] miss=[1, 1] total=2 matched=26 cleared=True winners=[1] cursor=50 restarts=0 faceUp=[]
+[18:02:11] A4 result panel: lastEffect='Clear' effects=91 banner='' result=True | Cleared P1 score=[2590, 0] pairs=[26, 0] miss=[1, 1] total=2 matched=26 cleared=True winners=[1] cursor=50 restarts=0 faceUp=[]
+[18:02:12] screenshot A4-result: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-02-12-325_0d0daf8efd364a31833d87cc2162dd2a.png
+[18:02:13] A4 after R (panel hidden, restarted): lastEffect='Restart' effects=92 banner='P1（人間）の番' result=False | AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=1 faceUp=[]
+[18:02:14] screenshot after-R: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_18-02-14-081_a6dbcf5497d040d9b6a28c904515bc49.png
+[18:02:14] === restore defaults ===
+[18:02:17] configure (edit mode, Inspector values): Human,Cpu fixed=False seed=12345
+[18:02:17] save_scene: Saved scene "MemoryMatch" to "Assets/Scenes/MemoryMatch.unity"

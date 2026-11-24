@@ -1,0 +1,52 @@
+[17:44:06] === B: replay the same seed (M11) ===
+[17:44:10] configure (edit mode, Inspector values): Human,Human fixed=True seed=12345
+[17:44:14] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[17:44:15] M11 initial of 2nd play: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[17:44:16]   card 0: 2nd play H7 / 1st play H7 -> same
+[17:44:16]   card 1: 2nd play DJ / 1st play DJ -> same
+[17:44:19]   card 13: 2nd play D2 / 1st play D2 -> same
+[17:44:19]   card 14: 2nd play CA / 1st play CA -> same
+[17:44:22]   card 26: 2nd play D6 / 1st play D6 -> same
+[17:44:22]   card 27: 2nd play HA / 1st play HA -> same
+[17:44:24]   card 39: 2nd play CK / 1st play CK -> same
+[17:44:24]   card 40: 2nd play CQ / 1st play CQ -> same
+[17:44:24] M11 compared 8 cards, all same = True
+[17:44:24] === D: Human vs CPU (M8, M9) ===
+[17:44:28] configure (edit mode, Inspector values): Human,Cpu fixed=True seed=12345
+[17:44:32] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[17:44:33] start: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[17:44:33] P1 shows 8=DA and 11=H2 (miss)
+[17:44:39]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 0] total=1 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=[]
+[17:44:40]   M8 poked right+space during CPU turn: cursor 11->11, faceUp 0->1 (CPU may flip meanwhile)
+[17:44:40]   cpu-watch: ShowingMismatch P2(CPU) score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=['20:S8', '47:D10']
+[17:44:41]   cpu-watch: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=[]
+[17:44:41] back to human: AwaitingFirst P1 score=[0, 0] pairs=[0, 0] miss=[1, 1] total=2 matched=0 cleared=False winners=[] cursor=11 restarts=0 faceUp=[]
+[17:44:41] P1 shows 14=CA (same rank as 8) and 15=S3 (miss) -> CPU has seen two aces at 8,14
+[17:44:47]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 0] pairs=[0, 0] miss=[2, 1] total=3 matched=0 cleared=False winners=[] cursor=15 restarts=0 faceUp=[]
+[17:44:47]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 0] pairs=[0, 0] miss=[2, 1] total=3 matched=0 cleared=False winners=[] cursor=15 restarts=0 faceUp=['8:DA']
+[17:44:48]   cpu-watch: AwaitingFirst P2(CPU) score=[0, 100] pairs=[0, 1] miss=[2, 1] total=3 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=[]
+[17:44:48]   cpu-watch: AwaitingSecond P2(CPU) score=[0, 100] pairs=[0, 1] miss=[2, 1] total=3 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=['41:S7']
+[17:44:49]   cpu-watch: ShowingMismatch P2(CPU) score=[0, 90] pairs=[0, 1] miss=[2, 2] total=4 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=['22:SQ', '41:S7']
+[17:44:50]   cpu-watch: AwaitingFirst P1 score=[0, 90] pairs=[0, 1] miss=[2, 2] total=4 matched=1 cleared=False winners=[] cursor=15 restarts=0 faceUp=[]
+[17:44:51] screenshot M9: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-44-51-070_1ac3abe9e0de4193ac49b96f7a118df3.png
+[17:44:51] === E: 3 players Human, Human, CPU (M7) ===
+[17:44:54] configure (edit mode, Inspector values): Human,Human,Cpu fixed=True seed=12345
+[17:44:58] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[17:44:59] start: AwaitingFirst P1 score=[0, 0, 0] pairs=[0, 0, 0] miss=[0, 0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[17:45:00] screenshot M7: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-45-00-333_0a5a8f089448493e9aa38271c0425b36.png
+[17:45:12] after CPU turn: AwaitingFirst P1 score=[0, 0, 0] pairs=[0, 0, 0] miss=[1, 1, 1] total=3 matched=0 cleared=False winners=[] cursor=0 restarts=0 faceUp=[]
+[17:45:12] M7 turn order: P1 -> P2 -> P3 -> P1
+[17:45:12] === F: 4 CPUs (SC-003, 4 players), R during CPU turn (M6) ===
+[17:45:15] configure (edit mode, Inspector values): Cpu,Cpu,Cpu,Cpu fixed=True seed=12345
+[17:45:19] verification-only play session settings (runInBackground, input focus): True IgnoreFocus
+[17:45:22] CPU turn in progress: AwaitingSecond P2(CPU) score=[0, 100, 0, 0] pairs=[0, 1, 0, 0] miss=[1, 0, 0, 0] total=1 matched=1 cleared=False winners=[] cursor=0 restarts=0 faceUp=['32:C5']
+[17:45:22] M6 after R during CPU turn: AwaitingFirst P1(CPU) score=[0, 0, 0, 0] pairs=[0, 0, 0, 0] miss=[0, 0, 0, 0] total=0 matched=0 cleared=False winners=[] cursor=0 restarts=1 faceUp=[]
+[17:46:34] SC-003 end without human input after 72s: Cleared P3(CPU) score=[860, 450, 760, 370] pairs=[9, 5, 8, 4] miss=[5, 5, 4, 4] total=18 matched=26 cleared=True winners=[1] cursor=0 restarts=1 faceUp=[]
+    H10  S4  S5  D4  D5  S7  SA  DQ  DJ  H4  HK  H5  HQ
+     D7  H8  D9  SQ  SJ  D3  D8 C10 D10  H6  H7  S2  S3
+     C4  CQ  C6  DA  S6  D2  C3  S9  HJ  C8  CA  C9  H3
+     DK  D6  S8 S10  H2  H9  C5  CJ  HA  C7  CK  C2  SK
+[17:46:35] screenshot SC-003: C:/Users/koyo/Desktop/setup/workspace/ShinkeiSuijyaku/.unity/capture/image_game_2026-11-24_17-46-35-478_cc8886bb17334d29a9be8f7e9e4adfb5.png
+[17:46:35] === restore defaults: Human, Cpu, random seed ===
+[17:46:38] configure (edit mode, Inspector values): Human,Cpu fixed=False seed=12345
+[17:46:38] save_scene: Saved scene "MemoryMatch" to "Assets/Scenes/MemoryMatch.unity"
