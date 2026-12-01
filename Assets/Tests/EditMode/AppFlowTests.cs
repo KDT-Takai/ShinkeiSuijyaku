@@ -1,0 +1,218 @@
+using System.Linq;
+using NUnit.Framework;
+
+namespace MemoryMatch.Core.Tests
+{
+    // 004: FR-T01〜FR-T12 → T1〜T11
+    public class AppFlowTests
+    {
+        static AppFlow NewFlow() => new AppFlow(new MatchSetup());
+
+        static AppAction Go(AppFlow f, AppInput input, bool result = false) => f.Handle(input, result);
+
+        // --- US1 ---
+
+        [Test]
+        public void StartsAtTitle()
+        {
+            var f = NewFlow();
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+            Assert.AreEqual(0, f.Selection);
+        }
+
+        [Test]
+        public void Title_Menu()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Down);
+            Assert.AreEqual(AppAction.OpenSettings, Go(f, AppInput.Confirm));
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+
+            Go(f, AppInput.Down);
+            Go(f, AppInput.Down);
+            Assert.AreEqual(2, f.Selection, "stops at the last item");
+            Go(f, AppInput.Confirm);
+            Assert.AreEqual(AppScreen.HowTo, f.Screen);
+            Go(f, AppInput.Back);
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+
+            Go(f, AppInput.Up); Go(f, AppInput.Up);
+            Go(f, AppInput.Confirm);
+            Assert.AreEqual(AppScreen.Setup, f.Screen);
+        }
+
+        [Test]
+        public void Title_TabOpensSettings()
+        {
+            Assert.AreEqual(AppAction.OpenSettings, Go(NewFlow(), AppInput.Settings));
+        }
+
+        static AppFlow AtSetup()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Confirm);
+            Assert.AreEqual(AppScreen.Setup, f.Screen);
+            return f;
+        }
+
+        [Test]
+        public void Setup_RowsFollowTheSetup()
+        {
+            var f = AtSetup();
+            CollectionAssert.AreEqual(
+                new[] { SetupRow.Count, SetupRow.Seat1, SetupRow.Seat2, SetupRow.Level, SetupRow.Start, SetupRow.Back },
+                f.SetupRows.ToArray());
+
+            f.Setup.ToggleSeat(0); // all CPU → speed row appears
+            CollectionAssert.AreEqual(
+                new[] { SetupRow.Count, SetupRow.Seat1, SetupRow.Seat2, SetupRow.Level, SetupRow.Speed, SetupRow.Start, SetupRow.Back },
+                f.SetupRows.ToArray());
+        }
+
+        [Test]
+        public void Setup_LeftRightChangeValues()
+        {
+            var f = AtSetup();
+            Go(f, AppInput.Right);                 // count 3
+            Assert.AreEqual(3, f.Setup.PlayerCount);
+            Go(f, AppInput.Down);                  // Seat1
+            Go(f, AppInput.Right);                 // P1 → CPU
+            Assert.AreEqual(PlayerKind.Cpu, f.Setup.Seat(0));
+            Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Down); // Seat2, Seat3, Level
+            Assert.AreEqual(SetupRow.Level, f.SetupRows[f.Selection]);
+            Go(f, AppInput.Left);
+            Assert.AreEqual(CpuLevel.Weak, f.Setup.CpuLevel);
+            Go(f, AppInput.Down);                  // Speed (all CPU)
+            Assert.AreEqual(SetupRow.Speed, f.SetupRows[f.Selection]);
+            Go(f, AppInput.Confirm);               // confirm on a value row = right
+            Assert.AreEqual(2, f.Setup.SpectateSpeed);
+        }
+
+        [Test]
+        public void Setup_SelectionStaysInRangeWhenRowsShrink()
+        {
+            var f = AtSetup();
+            Go(f, AppInput.Right); Go(f, AppInput.Right);   // 4 players
+            for (int i = 0; i < 20; i++) Go(f, AppInput.Down);
+            Assert.AreEqual(SetupRow.Back, f.SetupRows[f.Selection]);
+            for (int i = 0; i < 20; i++) Go(f, AppInput.Up);
+            Go(f, AppInput.Left); Go(f, AppInput.Left);     // 2 players
+            for (int i = 0; i < 20; i++) Go(f, AppInput.Down);
+            Assert.That(f.Selection, Is.LessThan(f.SetupRows.Count));
+        }
+
+        [Test]
+        public void Setup_StartAndBack()
+        {
+            var f = AtSetup();
+            int start = f.SetupRows.ToList().IndexOf(SetupRow.Start);
+            for (int i = 0; i < start; i++) Go(f, AppInput.Down);
+            Assert.AreEqual(AppAction.StartMatch, Go(f, AppInput.Confirm));
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+
+            var g = AtSetup();
+            Go(g, AppInput.Back);
+            Assert.AreEqual(AppScreen.Title, g.Screen);
+
+            var h = AtSetup();
+            Assert.AreEqual(AppAction.None, h.Click(h.SetupRows.ToList().IndexOf(SetupRow.Back), false));
+            Assert.AreEqual(AppScreen.Title, h.Screen);
+        }
+
+        [Test]
+        public void Click_SelectsAndConfirms()
+        {
+            var f = NewFlow();
+            Assert.AreEqual(AppAction.OpenSettings, f.Click(1, false));
+            f.Click(0, false);
+            Assert.AreEqual(AppScreen.Setup, f.Screen);
+            f.Click(0, false);                      // count row: click = right
+            Assert.AreEqual(3, f.Setup.PlayerCount);
+        }
+
+        [Test]
+        public void MenuScreens_DoNotPassInputToTheGame()
+        {
+            var f = NewFlow();
+            foreach (var screen in new[] { AppScreen.Title, AppScreen.Setup, AppScreen.HowTo })
+            {
+                if (screen == AppScreen.Setup) Go(f, AppInput.Confirm);
+                if (screen == AppScreen.HowTo) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
+                Assert.AreEqual(screen, f.Screen);
+                Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Restart), screen.ToString());
+            }
+        }
+
+        static AppFlow Playing()
+        {
+            var f = AtSetup();
+            int start = f.SetupRows.ToList().IndexOf(SetupRow.Start);
+            for (int i = 0; i < start; i++) Go(f, AppInput.Down);
+            Go(f, AppInput.Confirm);
+            return f;
+        }
+
+        [Test]
+        public void Playing_PassesInputToTheGame()
+        {
+            var f = Playing();
+            Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Right));
+            Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Confirm));
+            Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Restart));
+            Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Settings));
+        }
+
+        // --- US2 ---
+
+        [Test]
+        public void Esc_PausesAndResumes()
+        {
+            var f = Playing();
+            Assert.AreEqual(AppAction.None, Go(f, AppInput.Back));
+            Assert.AreEqual(AppScreen.Paused, f.Screen);
+            Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Restart));
+            Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Settings));
+            Go(f, AppInput.Back);
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+        }
+
+        [Test]
+        public void Pause_Menu()
+        {
+            var f = Playing();
+            Go(f, AppInput.Back);
+            Assert.AreEqual(AppAction.None, Go(f, AppInput.Confirm), "continue");
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+
+            Go(f, AppInput.Back);
+            Go(f, AppInput.Down);
+            Assert.AreEqual(AppAction.Restart, Go(f, AppInput.Confirm));
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+
+            Go(f, AppInput.Back);
+            Assert.AreEqual(0, f.Selection, "the pause menu opens at 'continue'");
+            Go(f, AppInput.Down); Go(f, AppInput.Down);
+            Assert.AreEqual(AppAction.QuitMatch, Go(f, AppInput.Confirm));
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+        }
+
+        [Test]
+        public void ResultCard_Choices()
+        {
+            var f = Playing();
+            Assert.AreEqual(AppAction.None, Go(f, AppInput.Back, result: true), "Esc does not pause over the result card");
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+            Assert.AreEqual(0, f.Selection);
+            Assert.AreEqual(AppAction.Restart, Go(f, AppInput.Confirm, result: true));
+
+            Go(f, AppInput.Right, result: true);
+            Assert.AreEqual(1, f.Selection);
+            Assert.AreEqual(AppAction.QuitMatch, Go(f, AppInput.Confirm, result: true));
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+
+            var g = Playing();
+            Assert.AreEqual(AppAction.Restart, Go(g, AppInput.Restart, result: true));
+            Assert.AreEqual(AppAction.QuitMatch, g.Click(1, true));
+        }
+    }
+}

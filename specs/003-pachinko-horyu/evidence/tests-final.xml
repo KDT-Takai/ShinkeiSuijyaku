@@ -1,0 +1,1629 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="245" result="Passed" total="245" passed="245" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:53Z" duration="1.127204">
+  <test-suite type="TestSuite" id="1000" name="ShinkeiSuijyaku" fullname="ShinkeiSuijyaku" runstate="Runnable" testcasecount="245" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:53Z" duration="1.127204" total="245" passed="245" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1217" name="MemoryMatch.Core.Tests.dll" fullname="C:/Users/koyo/AppData/Local/Temp/claude/89eeab5402427a7f/a72ebc2f-1662-469b-a4dc-b6a101deac5e/scratchpad/shot/proj/Library/ScriptAssemblies/MemoryMatch.Core.Tests.dll" runstate="Runnable" testcasecount="191" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.181738" total="191" passed="191" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8008" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1218" name="MemoryMatch" fullname="MemoryMatch" runstate="Runnable" testcasecount="191" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.181463" total="191" passed="191" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1219" name="Core" fullname="MemoryMatch.Core" runstate="Runnable" testcasecount="191" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.181331" total="191" passed="191" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1220" name="Tests" fullname="MemoryMatch.Core.Tests" runstate="Runnable" testcasecount="191" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.181018" total="191" passed="191" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="ArtMathTests" fullname="MemoryMatch.Core.Tests.ArtMathTests" classname="MemoryMatch.Core.Tests.ArtMathTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.017534" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1007" name="CountUp_MovesMonotonically_InBothDirections" fullname="MemoryMatch.Core.Tests.ArtMathTests.CountUp_MovesMonotonically_InBothDirections" methodname="CountUp_MovesMonotonically_InBothDirections" classname="MemoryMatch.Core.Tests.ArtMathTests" runstate="Runnable" seed="1235260433" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.007303" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="CountUp_StartsAtFrom_EndsAtTo" fullname="MemoryMatch.Core.Tests.ArtMathTests.CountUp_StartsAtFrom_EndsAtTo" methodname="CountUp_StartsAtFrom_EndsAtTo" classname="MemoryMatch.Core.Tests.ArtMathTests" runstate="Runnable" seed="1621142549" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001867" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="Coverage_IsAboutHalfOnTheStraightEdge" fullname="MemoryMatch.Core.Tests.ArtMathTests.Coverage_IsAboutHalfOnTheStraightEdge" methodname="Coverage_IsAboutHalfOnTheStraightEdge" classname="MemoryMatch.Core.Tests.ArtMathTests" runstate="Runnable" seed="1882825519" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000556" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="Coverage_IsOneInside" fullname="MemoryMatch.Core.Tests.ArtMathTests.Coverage_IsOneInside" methodname="Coverage_IsOneInside" classname="MemoryMatch.Core.Tests.ArtMathTests" runstate="Runnable" seed="9936864" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000065" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="Coverage_IsZeroJustInsideTheSquareCorner_BecauseTheCornerIsRounded" fullname="MemoryMatch.Core.Tests.ArtMathTests.Coverage_IsZeroJustInsideTheSquareCorner_BecauseTheCornerIsRounded" methodname="Coverage_IsZeroJustInsideTheSquareCorner_BecauseTheCornerIsRounded" classname="MemoryMatch.Core.Tests.ArtMathTests" runstate="Runnable" seed="637656500" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000047" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="Coverage_IsZeroOutside" fullname="MemoryMatch.Core.Tests.ArtMathTests.Coverage_IsZeroOutside" methodname="Coverage_IsZeroOutside" classname="MemoryMatch.Core.Tests.ArtMathTests" runstate="Runnable" seed="96122727" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000042" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1008" name="BoardEventDetectorTests" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.010288" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1012" name="BothCardsInOneFrame_StillGivesMatch" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.BothCardsInOneFrame_StillGivesMatch" methodname="BothCardsInOneFrame_StillGivesMatch" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="1376868068" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.004636" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1018" name="Describe_GivesShortTextForVerification" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.Describe_GivesShortTextForVerification" methodname="Describe_GivesShortTextForVerification" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="1126602478" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000409" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="FirstFlip_IsFlipped" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.FirstFlip_IsFlipped" methodname="FirstFlip_IsFlipped" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="366726134" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000344" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1016" name="LastPair_IsMatchedThenCleared" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.LastPair_IsMatchedThenCleared" methodname="LastPair_IsMatchedThenCleared" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="814925271" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000549" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="Match_IsFlippedThenMatched_WithPlayerAndPlus100" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.Match_IsFlippedThenMatched_WithPlayerAndPlus100" methodname="Match_IsFlippedThenMatched_WithPlayerAndPlus100" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="387129441" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000871" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="Mismatch_IsMissed_WithZeroDeltaWhenScoreIsZero" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.Mismatch_IsMissed_WithZeroDeltaWhenScoreIsZero" methodname="Mismatch_IsMissed_WithZeroDeltaWhenScoreIsZero" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="1825159732" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000403" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1014" name="Mismatch_WithScore_HasMinus10" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.Mismatch_WithScore_HasMinus10" methodname="Mismatch_WithScore_HasMinus10" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="627094850" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000147" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1009" name="NoChange_NoEvents" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.NoChange_NoEvents" methodname="NoChange_NoEvents" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="563406610" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000227" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1015" name="ResolveMismatch_IsFlippedBackTwice_ThenTurnChanged" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.ResolveMismatch_IsFlippedBackTwice_ThenTurnChanged" methodname="ResolveMismatch_IsFlippedBackTwice_ThenTurnChanged" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="869744063" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001236" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1017" name="Restart_IsOnlyRestarted" fullname="MemoryMatch.Core.Tests.BoardEventDetectorTests.Restart_IsOnlyRestarted" methodname="Restart_IsOnlyRestarted" classname="MemoryMatch.Core.Tests.BoardEventDetectorTests" runstate="Runnable" seed="1982658783" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000147" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1019" name="BoardTests" fullname="MemoryMatch.Core.Tests.BoardTests" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.006825" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1022" name="BoardIs13ColumnsBy4Rows_52Cards_26Pairs" fullname="MemoryMatch.Core.Tests.BoardTests.BoardIs13ColumnsBy4Rows_52Cards_26Pairs" methodname="BoardIs13ColumnsBy4Rows_52Cards_26Pairs" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1336077248" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000213" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1038" name="CardCode_IsSuitLetterPlusRank" fullname="MemoryMatch.Core.Tests.BoardTests.CardCode_IsSuitLetterPlusRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000799" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1032" name="CardCode_IsSuitLetterPlusRank(0,&quot;SA&quot;)" fullname="MemoryMatch.Core.Tests.BoardTests.CardCode_IsSuitLetterPlusRank(0,&quot;SA&quot;)" methodname="CardCode_IsSuitLetterPlusRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1326531839" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000178" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1033" name="CardCode_IsSuitLetterPlusRank(22,&quot;H10&quot;)" fullname="MemoryMatch.Core.Tests.BoardTests.CardCode_IsSuitLetterPlusRank(22,&quot;H10&quot;)" methodname="CardCode_IsSuitLetterPlusRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1875283279" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1034" name="CardCode_IsSuitLetterPlusRank(38,&quot;DK&quot;)" fullname="MemoryMatch.Core.Tests.BoardTests.CardCode_IsSuitLetterPlusRank(38,&quot;DK&quot;)" methodname="CardCode_IsSuitLetterPlusRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="310157030" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1035" name="CardCode_IsSuitLetterPlusRank(45,&quot;C7&quot;)" fullname="MemoryMatch.Core.Tests.BoardTests.CardCode_IsSuitLetterPlusRank(45,&quot;C7&quot;)" methodname="CardCode_IsSuitLetterPlusRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="2099148458" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000019" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1036" name="CardCode_IsSuitLetterPlusRank(10,&quot;SJ&quot;)" fullname="MemoryMatch.Core.Tests.BoardTests.CardCode_IsSuitLetterPlusRank(10,&quot;SJ&quot;)" methodname="CardCode_IsSuitLetterPlusRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1541228005" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000018" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1037" name="CardCode_IsSuitLetterPlusRank(24,&quot;HQ&quot;)" fullname="MemoryMatch.Core.Tests.BoardTests.CardCode_IsSuitLetterPlusRank(24,&quot;HQ&quot;)" methodname="CardCode_IsSuitLetterPlusRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1699878064" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000018" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1031" name="CardId_EncodesSuitAndRank" fullname="MemoryMatch.Core.Tests.BoardTests.CardId_EncodesSuitAndRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000596" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1027" name="CardId_EncodesSuitAndRank(0,1,0)" fullname="MemoryMatch.Core.Tests.BoardTests.CardId_EncodesSuitAndRank(0,1,0)" methodname="CardId_EncodesSuitAndRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1374104954" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000196" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1028" name="CardId_EncodesSuitAndRank(1,10,22)" fullname="MemoryMatch.Core.Tests.BoardTests.CardId_EncodesSuitAndRank(1,10,22)" methodname="CardId_EncodesSuitAndRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1593861743" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1029" name="CardId_EncodesSuitAndRank(2,13,38)" fullname="MemoryMatch.Core.Tests.BoardTests.CardId_EncodesSuitAndRank(2,13,38)" methodname="CardId_EncodesSuitAndRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="481601031" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000021" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1030" name="CardId_EncodesSuitAndRank(3,7,45)" fullname="MemoryMatch.Core.Tests.BoardTests.CardId_EncodesSuitAndRank(3,7,45)" methodname="CardId_EncodesSuitAndRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="554846823" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000020" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1021" name="Next_StaysWithinRange" fullname="MemoryMatch.Core.Tests.BoardTests.Next_StaysWithinRange" methodname="Next_StaysWithinRange" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1488940759" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000648" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1039" name="SameRank_IsAPair_RegardlessOfSuit" fullname="MemoryMatch.Core.Tests.BoardTests.SameRank_IsAPair_RegardlessOfSuit" methodname="SameRank_IsAPair_RegardlessOfSuit" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1246124780" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000759" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="SameSeed_ProducesSameSequence" fullname="MemoryMatch.Core.Tests.BoardTests.SameSeed_ProducesSameSequence" methodname="SameSeed_ProducesSameSequence" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1829878758" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000177" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1023" name="Shuffle_ContainsEachOf52CardsExactlyOnce" fullname="MemoryMatch.Core.Tests.BoardTests.Shuffle_ContainsEachOf52CardsExactlyOnce" methodname="Shuffle_ContainsEachOf52CardsExactlyOnce" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="2091020602" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000521" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="Shuffle_DifferentSeeds_ProduceDifferentLayouts" fullname="MemoryMatch.Core.Tests.BoardTests.Shuffle_DifferentSeeds_ProduceDifferentLayouts" methodname="Shuffle_DifferentSeeds_ProduceDifferentLayouts" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1122928587" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001215" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1024" name="Shuffle_HasFourCardsOfEachRank" fullname="MemoryMatch.Core.Tests.BoardTests.Shuffle_HasFourCardsOfEachRank" methodname="Shuffle_HasFourCardsOfEachRank" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="1168414966" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000566" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="Shuffle_SameSeed_ProducesSameLayout" fullname="MemoryMatch.Core.Tests.BoardTests.Shuffle_SameSeed_ProducesSameLayout" methodname="Shuffle_SameSeed_ProducesSameLayout" classname="MemoryMatch.Core.Tests.BoardTests" runstate="Runnable" seed="356363581" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000125" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1040" name="CpuStrategyTests" fullname="MemoryMatch.Core.Tests.CpuStrategyTests" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.010166" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1047" name="Clear_ForgetsEverything" fullname="MemoryMatch.Core.Tests.CpuStrategyTests.Clear_ForgetsEverything" methodname="Clear_ForgetsEverything" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" seed="1668212344" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001603" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1043" name="KnownPair_IsMatchedFirst" fullname="MemoryMatch.Core.Tests.CpuStrategyTests.KnownPair_IsMatchedFirst" methodname="KnownPair_IsMatchedFirst" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" seed="1170115622" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001602" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1042" name="Memory_ForgetsMatchedCards" fullname="MemoryMatch.Core.Tests.CpuStrategyTests.Memory_ForgetsMatchedCards" methodname="Memory_ForgetsMatchedCards" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" seed="1642424860" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000258" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1041" name="Memory_RecordsOnlyRevealedCards" fullname="MemoryMatch.Core.Tests.CpuStrategyTests.Memory_RecordsOnlyRevealedCards" methodname="Memory_RecordsOnlyRevealedCards" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" seed="1905121980" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1044" name="PartnerOfFirstCard_IsChosenWhenRemembered" fullname="MemoryMatch.Core.Tests.CpuStrategyTests.PartnerOfFirstCard_IsChosenWhenRemembered" methodname="PartnerOfFirstCard_IsChosenWhenRemembered" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" seed="57631120" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="UnknownPartner_SecondIsAnotherUnseenCard_NotAPeek" fullname="MemoryMatch.Core.Tests.CpuStrategyTests.UnknownPartner_SecondIsAnotherUnseenCard_NotAPeek" methodname="UnknownPartner_SecondIsAnotherUnseenCard_NotAPeek" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" seed="311425326" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.004345" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="WithoutKnownPair_ChoosesUnseenFaceDownCard" fullname="MemoryMatch.Core.Tests.CpuStrategyTests.WithoutKnownPair_ChoosesUnseenFaceDownCard" methodname="WithoutKnownPair_ChoosesUnseenFaceDownCard" classname="MemoryMatch.Core.Tests.CpuStrategyTests" runstate="Runnable" seed="1500354467" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000916" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1048" name="CursorTests" fullname="MemoryMatch.Core.Tests.CursorTests" classname="MemoryMatch.Core.Tests.CursorTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001652" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1052" name="DoesNotLeaveBoard_AtTopLeftEdge" fullname="MemoryMatch.Core.Tests.CursorTests.DoesNotLeaveBoard_AtTopLeftEdge" methodname="DoesNotLeaveBoard_AtTopLeftEdge" classname="MemoryMatch.Core.Tests.CursorTests" runstate="Runnable" seed="778633976" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000171" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1053" name="DoesNotWrap_AtRightAndBottomEdge_Of13x4Board" fullname="MemoryMatch.Core.Tests.CursorTests.DoesNotWrap_AtRightAndBottomEdge_Of13x4Board" methodname="DoesNotWrap_AtRightAndBottomEdge_Of13x4Board" classname="MemoryMatch.Core.Tests.CursorTests" runstate="Runnable" seed="86437768" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000076" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1051" name="MovesRightAndDown_RowMajor" fullname="MemoryMatch.Core.Tests.CursorTests.MovesRightAndDown_RowMajor" methodname="MovesRightAndDown_RowMajor" classname="MemoryMatch.Core.Tests.CursorTests" runstate="Runnable" seed="1248794101" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1050" name="MoveTo_JumpsToIndex_AndIgnoresOutOfRange" fullname="MemoryMatch.Core.Tests.CursorTests.MoveTo_JumpsToIndex_AndIgnoresOutOfRange" methodname="MoveTo_JumpsToIndex_AndIgnoresOutOfRange" classname="MemoryMatch.Core.Tests.CursorTests" runstate="Runnable" seed="984204165" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000152" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="Reset_ReturnsToTopLeft" fullname="MemoryMatch.Core.Tests.CursorTests.Reset_ReturnsToTopLeft" methodname="Reset_ReturnsToTopLeft" classname="MemoryMatch.Core.Tests.CursorTests" runstate="Runnable" seed="435049284" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000107" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1049" name="StartsAtTopLeft" fullname="MemoryMatch.Core.Tests.CursorTests.StartsAtTopLeft" methodname="StartsAtTopLeft" classname="MemoryMatch.Core.Tests.CursorTests" runstate="Runnable" seed="274127754" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000054" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1055" name="EffectProfileTests" fullname="MemoryMatch.Core.Tests.EffectProfileTests" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.004025" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1063" name="ColourTables_AreAsSpecified_AndSumTo1000" fullname="MemoryMatch.Core.Tests.EffectProfileTests.ColourTables_AreAsSpecified_AndSumTo1000" methodname="ColourTables_AreAsSpecified_AndSumTo1000" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="1409771897" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000653" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1065" name="Expectation_DisplayValues" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Expectation_DisplayValues" methodname="Expectation_DisplayValues" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="231883548" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000113" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1064" name="HitToMissRatio_RisesWithTheColour" fullname="MemoryMatch.Core.Tests.EffectProfileTests.HitToMissRatio_RisesWithTheColour" methodname="HitToMissRatio_RisesWithTheColour" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="888047281" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000639" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1056" name="Modes_InSettingsOrder_DefaultNormal" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Modes_InSettingsOrder_DefaultNormal" methodname="Modes_InSettingsOrder_DefaultNormal" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="1951786462" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000399" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1066" name="Normalize_KeepsValidIndices_OtherwiseNormal" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Normalize_KeepsValidIndices_OtherwiseNormal" methodname="Normalize_KeepsValidIndices_OtherwiseNormal" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="2082772621" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000141" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="OffProfile_IsAllZero" fullname="MemoryMatch.Core.Tests.EffectProfileTests.OffProfile_IsAllZero" methodname="OffProfile_IsAllZero" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="1649758440" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000090" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1062" name="Profiles_MatchTheTable" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Profiles_MatchTheTable" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001072" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1057" name="Profiles_MatchTheTable(Off,0,0,0,False)" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Profiles_MatchTheTable(Off,0,0,0,False)" methodname="Profiles_MatchTheTable" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="9147268" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000272" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1058" name="Profiles_MatchTheTable(Normal,25,40,8,False)" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Profiles_MatchTheTable(Normal,25,40,8,False)" methodname="Profiles_MatchTheTable" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="526283237" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000070" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1059" name="Profiles_MatchTheTable(SakibareMode,50,40,8,False)" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Profiles_MatchTheTable(SakibareMode,50,40,8,False)" methodname="Profiles_MatchTheTable" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="1449737454" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000036" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1060" name="Profiles_MatchTheTable(SakiyomiChance,25,30,3,False)" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Profiles_MatchTheTable(SakiyomiChance,25,30,3,False)" methodname="Profiles_MatchTheTable" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="1697464554" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000054" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1061" name="Profiles_MatchTheTable(Merihari,10,30,5,True)" fullname="MemoryMatch.Core.Tests.EffectProfileTests.Profiles_MatchTheTable(Merihari,10,30,5,True)" methodname="Profiles_MatchTheTable" classname="MemoryMatch.Core.Tests.EffectProfileTests" runstate="Runnable" seed="915692721" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000053" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1068" name="GameSessionHoryuTests" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.010514" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1083" name="ChangingModeDuringAHold_LetsItFinish" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.ChangingModeDuringAHold_LetsItFinish" methodname="ChangingModeDuringAHold_LetsItFinish" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1831274775" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.003506" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1079" name="ConfirmingAMode_SwitchesTheProfile" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.ConfirmingAMode_SwitchesTheProfile" methodname="ConfirmingAMode_SwitchesTheProfile" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="264996581" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000151" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1080" name="ConfirmingOff_StopsEverything" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.ConfirmingOff_StopsEverything" methodname="ConfirmingOff_StopsEverything" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1367578872" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="FirstCard_IsNeverDrawn" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.FirstCard_IsNeverDrawn" methodname="FirstCard_IsNeverDrawn" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1078015642" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000077" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="Hold_KeepsTheCardFaceDown_AndRisesFromWhite" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.Hold_KeepsTheCardFaceDown_AndRisesFromWhite" methodname="Hold_KeepsTheCardFaceDown_AndRisesFromWhite" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1828476258" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000714" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1078" name="HoldDraws_DoNotChangeLayoutsOrSakibare" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.HoldDraws_DoNotChangeLayoutsOrSakibare" methodname="HoldDraws_DoNotChangeLayoutsOrSakibare" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1355996568" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001115" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1082" name="LoadSettings_AppliesModeAndDisplay_AndRestartKeepsThem" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.LoadSettings_AppliesModeAndDisplay_AndRestartKeepsThem" methodname="LoadSettings_AppliesModeAndDisplay_AndRestartKeepsThem" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="18892968" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000169" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1069" name="NoProfile_IsOff_NoHold" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.NoProfile_IsOff_NoHold" methodname="NoProfile_IsOff_NoHold" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="163845122" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000107" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1077" name="Normal_AllCpuGame_Finishes_WithSomeHolds" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.Normal_AllCpuGame_Finishes_WithSomeHolds" methodname="Normal_AllCpuGame_Finishes_WithSomeHolds" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="2005030158" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000510" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1076" name="Off_AllCpuGame_NoSakibareNoHold" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.Off_AllCpuGame_NoSakibareNoHold" methodname="Off_AllCpuGame_NoSakibareNoHold" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="158115746" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000505" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1075" name="Restart_DropsTheHold_AndKeepsTheCount" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.Restart_DropsTheHold_AndKeepsTheCount" methodname="Restart_DropsTheHold_AndKeepsTheCount" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="674424997" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000628" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1073" name="SakibareThenHold_InThatOrder" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.SakibareThenHold_InThatOrder" methodname="SakibareThenHold_InThatOrder" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1986681521" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000226" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1081" name="TogglingExpectation_DoesNotChangeTheProfile" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.TogglingExpectation_DoesNotChangeTheProfile" methodname="TogglingExpectation_DoesNotChangeTheProfile" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1594491472" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000177" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1074" name="WhileHeld_KeysAndClicksChangeNothing_AndCpuWaits" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.WhileHeld_KeysAndClicksChangeNothing_AndCpuWaits" methodname="WhileHeld_KeysAndClicksChangeNothing_AndCpuWaits" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="1488560466" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000557" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="WhiteHold_StaysWhite_ForItsDuration" fullname="MemoryMatch.Core.Tests.GameSessionHoryuTests.WhiteHold_StaysWhite_ForItsDuration" methodname="WhiteHold_StaysWhite_ForItsDuration" classname="MemoryMatch.Core.Tests.GameSessionHoryuTests" runstate="Runnable" seed="566712784" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000346" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1084" name="GameSessionSakibareTests" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.010375" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1089" name="AfterTheEffect_TheCardTurnsAndIsJudged" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.AfterTheEffect_TheCardTurnsAndIsJudged" methodname="AfterTheEffect_TheCardTurnsAndIsJudged" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="223404716" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1096" name="AllCpuGame_FinishesWithSakibare" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.AllCpuGame_FinishesWithSakibare" methodname="AllCpuGame_FinishesWithSakibare" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1608695916" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000485" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1095" name="AtZero_NothingIsEverHeld" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.AtZero_NothingIsEverHeld" methodname="AtZero_NothingIsEverHeld" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1250129629" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001077" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1103" name="ChangingTheModeDuringAnEffect_LetsItFinish_AndAppliesFromTheNextSecondCard" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.ChangingTheModeDuringAnEffect_LetsItFinish_AndAppliesFromTheNextSecondCard" methodname="ChangingTheModeDuringAnEffect_LetsItFinish_AndAppliesFromTheNextSecondCard" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="2022600708" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000160" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1092" name="Cpu_DoesNotFlipWhileHeld" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.Cpu_DoesNotFlipWhileHeld" methodname="Cpu_DoesNotFlipWhileHeld" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1768644271" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000264" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1085" name="DefaultRate_IsZero_SoExistingBehaviourIsUnchanged" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.DefaultRate_IsZero_SoExistingBehaviourIsUnchanged" methodname="DefaultRate_IsZero_SoExistingBehaviourIsUnchanged" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1101551066" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000122" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1090" name="EffectLength_FollowsTheKind" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.EffectLength_FollowsTheKind" methodname="EffectLength_FollowsTheKind" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="697400312" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000220" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1086" name="FirstCard_IsNeverDrawn" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.FirstCard_IsNeverDrawn" methodname="FirstCard_IsNeverDrawn" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1258097966" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.002595" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1091" name="HeldMiss_BecomesAMissAfterTheEffect" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.HeldMiss_BecomesAMissAfterTheEffect" methodname="HeldMiss_BecomesAMissAfterTheEffect" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1562526113" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000195" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1094" name="LastSakibare_IsRecorded_AndTheCountSurvivesRestart" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.LastSakibare_IsRecorded_AndTheCountSurvivesRestart" methodname="LastSakibare_IsRecorded_AndTheCountSurvivesRestart" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="899968035" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1093" name="Restart_DropsTheHeldCard" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.Restart_DropsTheHeldCard" methodname="Restart_DropsTheHeldCard" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1493624112" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000272" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1102" name="Restart_WorksWithSettingsOpen_AndKeepsMenuAndMode" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.Restart_WorksWithSettingsOpen_AndKeepsMenuAndMode" methodname="Restart_WorksWithSettingsOpen_AndKeepsMenuAndMode" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="974726657" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000252" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1097" name="SakibareDraws_DoNotChangeLayoutsAfterRestart" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.SakibareDraws_DoNotChangeLayoutsAfterRestart" methodname="SakibareDraws_DoNotChangeLayoutsAfterRestart" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="268602027" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1098" name="SameSeed_SameSakibare" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.SameSeed_SameSakibare" methodname="SameSeed_SameSakibare" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="976592959" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001006" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1087" name="SecondCard_OnAMatchAtHundred_IsHeldFaceDown" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.SecondCard_OnAMatchAtHundred_IsHeldFaceDown" methodname="SecondCard_OnAMatchAtHundred_IsHeldFaceDown" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1301769234" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000281" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1101" name="SettingsClick_SelectsAnOption_OnlyWhileOpen" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.SettingsClick_SelectsAnOption_OnlyWhileOpen" methodname="SettingsClick_SelectsAnOption_OnlyWhileOpen" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="804482436" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000118" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1099" name="ToggleSettings_OpensAndCloses" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.ToggleSettings_OpensAndCloses" methodname="ToggleSettings_OpensAndCloses" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="869389161" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000087" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1088" name="WhileHeld_KeysAndClicksChangeNothing" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.WhileHeld_KeysAndClicksChangeNothing" methodname="WhileHeld_KeysAndClicksChangeNothing" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="1240859040" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1100" name="WhileSettingsOpen_KeysDriveTheMenuNotTheBoard" fullname="MemoryMatch.Core.Tests.GameSessionSakibareTests.WhileSettingsOpen_KeysDriveTheMenuNotTheBoard" methodname="WhileSettingsOpen_KeysDriveTheMenuNotTheBoard" classname="MemoryMatch.Core.Tests.GameSessionSakibareTests" runstate="Runnable" seed="673130304" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000289" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1104" name="GameSessionTests" fullname="MemoryMatch.Core.Tests.GameSessionTests" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.006064" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1119" name="AfterClear_FlipAndArrowsAreIgnored" fullname="MemoryMatch.Core.Tests.GameSessionTests.AfterClear_FlipAndArrowsAreIgnored" methodname="AfterClear_FlipAndArrowsAreIgnored" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="320287426" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000185" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1118" name="AllCpu_PlaysToTheEndWithoutInput" fullname="MemoryMatch.Core.Tests.GameSessionTests.AllCpu_PlaysToTheEndWithoutInput" methodname="AllCpu_PlaysToTheEndWithoutInput" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="440105730" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000761" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1106" name="ArrowKeys_MoveCursor" fullname="MemoryMatch.Core.Tests.GameSessionTests.ArrowKeys_MoveCursor" methodname="ArrowKeys_MoveCursor" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="774227316" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000096" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1107" name="Click_MovesCursorAndFlipsThatCard" fullname="MemoryMatch.Core.Tests.GameSessionTests.Click_MovesCursorAndFlipsThatCard" methodname="Click_MovesCursorAndFlipsThatCard" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="721595343" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000093" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1108" name="Click_OutsideBoard_IsIgnored" fullname="MemoryMatch.Core.Tests.GameSessionTests.Click_OutsideBoard_IsIgnored" methodname="Click_OutsideBoard_IsIgnored" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="1847017880" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000084" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1114" name="CpuStepInterval_IsPointSixSeconds" fullname="MemoryMatch.Core.Tests.GameSessionTests.CpuStepInterval_IsPointSixSeconds" methodname="CpuStepInterval_IsPointSixSeconds" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="673966379" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000319" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1115" name="CpuTurn_FlipsOneCardPerInterval" fullname="MemoryMatch.Core.Tests.GameSessionTests.CpuTurn_FlipsOneCardPerInterval" methodname="CpuTurn_FlipsOneCardPerInterval" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="1594044776" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000235" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1116" name="CpuTurn_IgnoresHumanFlipAndArrows" fullname="MemoryMatch.Core.Tests.GameSessionTests.CpuTurn_IgnoresHumanFlipAndArrows" methodname="CpuTurn_IgnoresHumanFlipAndArrows" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="784734159" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000089" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1109" name="DuringMismatch_ClickIsIgnored" fullname="MemoryMatch.Core.Tests.GameSessionTests.DuringMismatch_ClickIsIgnored" methodname="DuringMismatch_ClickIsIgnored" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="1169026578" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000130" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1111" name="DuringMismatch_FlipAndArrowsAreIgnored" fullname="MemoryMatch.Core.Tests.GameSessionTests.DuringMismatch_FlipAndArrowsAreIgnored" methodname="DuringMismatch_FlipAndArrowsAreIgnored" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="852344565" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000102" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1105" name="Flip_TurnsCardUnderCursor" fullname="MemoryMatch.Core.Tests.GameSessionTests.Flip_TurnsCardUnderCursor" methodname="Flip_TurnsCardUnderCursor" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="292115638" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000080" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1117" name="HumanTurn_IsNotPlayedByCpu" fullname="MemoryMatch.Core.Tests.GameSessionTests.HumanTurn_IsNotPlayedByCpu" methodname="HumanTurn_IsNotPlayedByCpu" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="1280241326" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000079" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1112" name="Mismatch_IsResolvedAfterOneSecond_NotBefore" fullname="MemoryMatch.Core.Tests.GameSessionTests.Mismatch_IsResolvedAfterOneSecond_NotBefore" methodname="Mismatch_IsResolvedAfterOneSecond_NotBefore" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="1873674817" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000126" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1113" name="MismatchDelay_IsOneSecond" fullname="MemoryMatch.Core.Tests.GameSessionTests.MismatchDelay_IsOneSecond" methodname="MismatchDelay_IsOneSecond" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="593424231" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000047" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1110" name="OnCpuTurn_ClickIsIgnored" fullname="MemoryMatch.Core.Tests.GameSessionTests.OnCpuTurn_ClickIsIgnored" methodname="OnCpuTurn_ClickIsIgnored" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="219257937" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000069" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1123" name="Restart_AfterClear_ReturnsToInitialState" fullname="MemoryMatch.Core.Tests.GameSessionTests.Restart_AfterClear_ReturnsToInitialState" methodname="Restart_AfterClear_ReturnsToInitialState" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="185873914" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000668" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1122" name="Restart_DuringCpuTurn_ReturnsToInitialState" fullname="MemoryMatch.Core.Tests.GameSessionTests.Restart_DuringCpuTurn_ReturnsToInitialState" methodname="Restart_DuringCpuTurn_ReturnsToInitialState" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="443091697" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000221" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1121" name="Restart_DuringMismatch_ReturnsToInitialState_AndTimerIsReset" fullname="MemoryMatch.Core.Tests.GameSessionTests.Restart_DuringMismatch_ReturnsToInitialState_AndTimerIsReset" methodname="Restart_DuringMismatch_ReturnsToInitialState_AndTimerIsReset" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="1550562885" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000241" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1120" name="Restart_DuringPlay_ReturnsToInitialState" fullname="MemoryMatch.Core.Tests.GameSessionTests.Restart_DuringPlay_ReturnsToInitialState" methodname="Restart_DuringPlay_ReturnsToInitialState" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="458403527" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000170" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1124" name="SameSeed_SameLayout_AlsoAfterSameNumberOfRestarts" fullname="MemoryMatch.Core.Tests.GameSessionTests.SameSeed_SameLayout_AlsoAfterSameNumberOfRestarts" methodname="SameSeed_SameLayout_AlsoAfterSameNumberOfRestarts" classname="MemoryMatch.Core.Tests.GameSessionTests" runstate="Runnable" seed="626784646" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000239" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1125" name="HoryuTests" fullname="MemoryMatch.Core.Tests.HoryuTests" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.079051" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1141" name="ColorAt_RisesOneStepEvery045Seconds_AndStopsAtTheFinal" fullname="MemoryMatch.Core.Tests.HoryuTests.ColorAt_RisesOneStepEvery045Seconds_AndStopsAtTheFinal" methodname="ColorAt_RisesOneStepEvery045Seconds_AndStopsAtTheFinal" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="747057600" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000150" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1133" name="Draw_FollowsTheProfileTables" fullname="MemoryMatch.Core.Tests.HoryuTests.Draw_FollowsTheProfileTables" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.016449" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1127" name="Draw_FollowsTheProfileTables(Normal,True)" fullname="MemoryMatch.Core.Tests.HoryuTests.Draw_FollowsTheProfileTables(Normal,True)" methodname="Draw_FollowsTheProfileTables" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="429572645" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.006800" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1128" name="Draw_FollowsTheProfileTables(Normal,False)" fullname="MemoryMatch.Core.Tests.HoryuTests.Draw_FollowsTheProfileTables(Normal,False)" methodname="Draw_FollowsTheProfileTables" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="1022445229" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.003479" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1129" name="Draw_FollowsTheProfileTables(SakiyomiChance,True)" fullname="MemoryMatch.Core.Tests.HoryuTests.Draw_FollowsTheProfileTables(SakiyomiChance,True)" methodname="Draw_FollowsTheProfileTables" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="224546554" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000560" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1130" name="Draw_FollowsTheProfileTables(SakiyomiChance,False)" fullname="MemoryMatch.Core.Tests.HoryuTests.Draw_FollowsTheProfileTables(SakiyomiChance,False)" methodname="Draw_FollowsTheProfileTables" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="1147611720" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.002596" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1131" name="Draw_FollowsTheProfileTables(Merihari,True)" fullname="MemoryMatch.Core.Tests.HoryuTests.Draw_FollowsTheProfileTables(Merihari,True)" methodname="Draw_FollowsTheProfileTables" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="1637072635" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000521" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1132" name="Draw_FollowsTheProfileTables(Merihari,False)" fullname="MemoryMatch.Core.Tests.HoryuTests.Draw_FollowsTheProfileTables(Merihari,False)" methodname="Draw_FollowsTheProfileTables" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="1334098913" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001694" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1140" name="Duration_PerFinalColour" fullname="MemoryMatch.Core.Tests.HoryuTests.Duration_PerFinalColour" methodname="Duration_PerFinalColour" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="798952944" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000574" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1138" name="HigherColours_HitMoreOften" fullname="MemoryMatch.Core.Tests.HoryuTests.HigherColours_HitMoreOften" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.017982" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1135" name="HigherColours_HitMoreOften(10)" fullname="MemoryMatch.Core.Tests.HoryuTests.HigherColours_HitMoreOften(10)" methodname="HigherColours_HitMoreOften" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="860935715" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.006089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1136" name="HigherColours_HitMoreOften(30)" fullname="MemoryMatch.Core.Tests.HoryuTests.HigherColours_HitMoreOften(30)" methodname="HigherColours_HitMoreOften" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="1018303937" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.005038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1137" name="HigherColours_HitMoreOften(60)" fullname="MemoryMatch.Core.Tests.HoryuTests.HigherColours_HitMoreOften(60)" methodname="HigherColours_HitMoreOften" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="1719676399" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.006190" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1134" name="Merihari_NeverShowsGekiatsuOnAMiss" fullname="MemoryMatch.Core.Tests.HoryuTests.Merihari_NeverShowsGekiatsuOnAMiss" methodname="Merihari_NeverShowsGekiatsuOnAMiss" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="773537529" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.041452" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1139" name="SameSeed_SameDraws" fullname="MemoryMatch.Core.Tests.HoryuTests.SameSeed_SameDraws" methodname="SameSeed_SameDraws" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="1343886171" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000929" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1126" name="ZeroRate_NeverFires_AndDoesNotConsumeRandom" fullname="MemoryMatch.Core.Tests.HoryuTests.ZeroRate_NeverFires_AndDoesNotConsumeRandom" methodname="ZeroRate_NeverFires_AndDoesNotConsumeRandom" classname="MemoryMatch.Core.Tests.HoryuTests" runstate="Runnable" seed="66777072" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000498" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1142" name="MemoryRulesTests" fullname="MemoryMatch.Core.Tests.MemoryRulesTests" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.009709" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1160" name="All26PairsMatched_IsCleared_AndFurtherFlipsRejected" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.All26PairsMatched_IsCleared_AndFurtherFlipsRejected" methodname="All26PairsMatched_IsCleared_AndFurtherFlipsRejected" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="618167562" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000611" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1177" name="CanFlip_IsFalseAfterClear" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.CanFlip_IsFalseAfterClear" methodname="CanFlip_IsFalseAfterClear" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1323589489" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000123" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1176" name="CanFlip_MatchesWhatTryFlipAccepts" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.CanFlip_MatchesWhatTryFlipAccepts" methodname="CanFlip_MatchesWhatTryFlipAccepts" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1258291766" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000217" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1166" name="CardRevealed_IsRaisedWithCardId_WhenCardTurnsFaceUp" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.CardRevealed_IsRaisedWithCardId_WhenCardTurnsFaceUp" methodname="CardRevealed_IsRaisedWithCardId_WhenCardTurnsFaceUp" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1588409438" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001165" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1163" name="Cleared_WinnerHasHighestScore" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.Cleared_WinnerHasHighestScore" methodname="Cleared_WinnerHasHighestScore" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="2133983092" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000780" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1154" name="CountersArePerPlayer" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.CountersArePerPlayer" methodname="CountersArePerPlayer" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="2005275617" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000139" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1148" name="DifferentRank_SameSuit_IsAMiss" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.DifferentRank_SameSuit_IsAMiss" methodname="DifferentRank_SameSuit_IsAMiss" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="466703793" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000073" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1151" name="DuringMismatch_FurtherFlipsAreRejected" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.DuringMismatch_FurtherFlipsAreRejected" methodname="DuringMismatch_FurtherFlipsAreRejected" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1617154964" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000074" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1145" name="FirstFlip_TurnsCardFaceUp_AndAwaitsSecond" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.FirstFlip_TurnsCardFaceUp_AndAwaitsSecond" methodname="FirstFlip_TurnsCardFaceUp_AndAwaitsSecond" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="2087713202" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000092" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1143" name="InitialState_52FaceDown_AllCountersZero_Player1First" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.InitialState_52FaceDown_AllCountersZero_Player1First" methodname="InitialState_52FaceDown_AllCountersZero_Player1First" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1724935166" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000228" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1161" name="ManyMisses_NeverEndTheGame" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.ManyMisses_NeverEndTheGame" methodname="ManyMisses_NeverEndTheGame" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1335162361" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000163" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1156" name="MatchedCard_IsRejected" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.MatchedCard_IsRejected" methodname="MatchedCard_IsRejected" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="545326106" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000067" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1149" name="Mismatch_IsJudgedImmediately_MissPlus1_ScoreFloorZero" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.Mismatch_IsJudgedImmediately_MissPlus1_ScoreFloorZero" methodname="Mismatch_IsJudgedImmediately_MissPlus1_ScoreFloorZero" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="598461285" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000126" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1150" name="Mismatch_Minus10FromPositiveScore" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.Mismatch_Minus10FromPositiveScore" methodname="Mismatch_Minus10FromPositiveScore" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="339001293" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000059" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1159" name="OutOfRangeIndex_IsRejected" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.OutOfRangeIndex_IsRejected" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000488" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1157" name="OutOfRangeIndex_IsRejected(-1)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.OutOfRangeIndex_IsRejected(-1)" methodname="OutOfRangeIndex_IsRejected" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="609221681" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000083" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1158" name="OutOfRangeIndex_IsRejected(52)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.OutOfRangeIndex_IsRejected(52)" methodname="OutOfRangeIndex_IsRejected" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1346407701" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000028" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1170" name="PlayerCountOutsideTwoToFour_Throws" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountOutsideTwoToFour_Throws" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001100" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1167" name="PlayerCountOutsideTwoToFour_Throws(0)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountOutsideTwoToFour_Throws(0)" methodname="PlayerCountOutsideTwoToFour_Throws" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="662145898" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000684" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1168" name="PlayerCountOutsideTwoToFour_Throws(1)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountOutsideTwoToFour_Throws(1)" methodname="PlayerCountOutsideTwoToFour_Throws" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1418256595" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000073" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1169" name="PlayerCountOutsideTwoToFour_Throws(5)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountOutsideTwoToFour_Throws(5)" methodname="PlayerCountOutsideTwoToFour_Throws" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="246791831" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000032" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1174" name="PlayerCountTwoToFour_IsAccepted" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountTwoToFour_IsAccepted" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000510" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1171" name="PlayerCountTwoToFour_IsAccepted(2)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountTwoToFour_IsAccepted(2)" methodname="PlayerCountTwoToFour_IsAccepted" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="95954877" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000155" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1172" name="PlayerCountTwoToFour_IsAccepted(3)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountTwoToFour_IsAccepted(3)" methodname="PlayerCountTwoToFour_IsAccepted" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1247318637" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000033" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1173" name="PlayerCountTwoToFour_IsAccepted(4)" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.PlayerCountTwoToFour_IsAccepted(4)" methodname="PlayerCountTwoToFour_IsAccepted" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1565925311" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000023" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1179" name="Queries_DoNotChangeState_OrRevealCards" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.Queries_DoNotChangeState_OrRevealCards" methodname="Queries_DoNotChangeState_OrRevealCards" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1231842928" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000168" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1175" name="Reset_ClearsAllCounters" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.Reset_ClearsAllCounters" methodname="Reset_ClearsAllCounters" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1201787220" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000161" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1153" name="ResolveMismatch_OutsideShowingMismatch_DoesNothing" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.ResolveMismatch_OutsideShowingMismatch_DoesNothing" methodname="ResolveMismatch_OutsideShowingMismatch_DoesNothing" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="386896901" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000106" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1152" name="ResolveMismatch_TurnsBothFaceDown_AndPassesTurn" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.ResolveMismatch_TurnsBothFaceDown_AndPassesTurn" methodname="ResolveMismatch_TurnsBothFaceDown_AndPassesTurn" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="2030250679" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000108" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1155" name="SameCardAsSecond_IsRejected" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.SameCardAsSecond_IsRejected" methodname="SameCardAsSecond_IsRejected" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1999620746" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000060" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1147" name="SameRank_DifferentColourSuits_IsAlsoAMatch" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.SameRank_DifferentColourSuits_IsAlsoAMatch" methodname="SameRank_DifferentColourSuits_IsAlsoAMatch" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1700899150" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000047" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1146" name="SameRank_Match_StaysFaceUp_Plus100_PairPlus1_SamePlayerContinues" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.SameRank_Match_StaysFaceUp_Plus100_PairPlus1_SamePlayerContinues" methodname="SameRank_Match_StaysFaceUp_Plus100_PairPlus1_SamePlayerContinues" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="668588330" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000158" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1144" name="ScoreConstants_MatchTheWorkshopSpec" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.ScoreConstants_MatchTheWorkshopSpec" methodname="ScoreConstants_MatchTheWorkshopSpec" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="451412750" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000048" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1162" name="ThreePlayers_TurnRotatesInOrder_AndWrapsToPlayer1" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.ThreePlayers_TurnRotatesInOrder_AndWrapsToPlayer1" methodname="ThreePlayers_TurnRotatesInOrder_AndWrapsToPlayer1" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1379302069" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1164" name="TiedTopScores_AreADraw" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.TiedTopScores_AreADraw" methodname="TiedTopScores_AreADraw" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="1389489774" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000160" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1165" name="VisibleCard_HidesFaceDownCards" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.VisibleCard_HidesFaceDownCards" methodname="VisibleCard_HidesFaceDownCards" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="571595340" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000070" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1178" name="WouldMatch_TellsWhetherTheSecondCardMakesAPair" fullname="MemoryMatch.Core.Tests.MemoryRulesTests.WouldMatch_TellsWhetherTheSecondCardMakesAPair" methodname="WouldMatch_TellsWhetherTheSecondCardMakesAPair" classname="MemoryMatch.Core.Tests.MemoryRulesTests" runstate="Runnable" seed="2116323339" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000078" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1180" name="PipLayoutTests" fullname="MemoryMatch.Core.Tests.PipLayoutTests" classname="MemoryMatch.Core.Tests.PipLayoutTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.003195" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1186" name="Ace_IsOneCentrePip" fullname="MemoryMatch.Core.Tests.PipLayoutTests.Ace_IsOneCentrePip" methodname="Ace_IsOneCentrePip" classname="MemoryMatch.Core.Tests.PipLayoutTests" runstate="Runnable" seed="1230525294" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000538" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1182" name="FaceCards_HaveNoPips" fullname="MemoryMatch.Core.Tests.PipLayoutTests.FaceCards_HaveNoPips" methodname="FaceCards_HaveNoPips" classname="MemoryMatch.Core.Tests.PipLayoutTests" runstate="Runnable" seed="831647527" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000101" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1185" name="Layouts_AreLeftRightSymmetric" fullname="MemoryMatch.Core.Tests.PipLayoutTests.Layouts_AreLeftRightSymmetric" methodname="Layouts_AreLeftRightSymmetric" classname="MemoryMatch.Core.Tests.PipLayoutTests" runstate="Runnable" seed="38624917" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000726" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1181" name="NumberCards_HaveOnePipPerRank" fullname="MemoryMatch.Core.Tests.PipLayoutTests.NumberCards_HaveOnePipPerRank" methodname="NumberCards_HaveOnePipPerRank" classname="MemoryMatch.Core.Tests.PipLayoutTests" runstate="Runnable" seed="259060543" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000109" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1183" name="Pips_StayInsideTheUnitBox_AndDoNotOverlap" fullname="MemoryMatch.Core.Tests.PipLayoutTests.Pips_StayInsideTheUnitBox_AndDoNotOverlap" methodname="Pips_StayInsideTheUnitBox_AndDoNotOverlap" classname="MemoryMatch.Core.Tests.PipLayoutTests" runstate="Runnable" seed="2041897389" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000521" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1184" name="PipsBelowTheMiddle_AreUpsideDown" fullname="MemoryMatch.Core.Tests.PipLayoutTests.PipsBelowTheMiddle_AreUpsideDown" methodname="PipsBelowTheMiddle_AreUpsideDown" classname="MemoryMatch.Core.Tests.PipLayoutTests" runstate="Runnable" seed="2077209498" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000461" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1187" name="RankingTests" fullname="MemoryMatch.Core.Tests.RankingTests" classname="MemoryMatch.Core.Tests.RankingTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001214" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1190" name="AllTied_AreAllFirst" fullname="MemoryMatch.Core.Tests.RankingTests.AllTied_AreAllFirst" methodname="AllTied_AreAllFirst" classname="MemoryMatch.Core.Tests.RankingTests" runstate="Runnable" seed="380125464" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000266" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1191" name="Order_ListsPlayersBestFirst_TiesByPlayerNumber" fullname="MemoryMatch.Core.Tests.RankingTests.Order_ListsPlayersBestFirst_TiesByPlayerNumber" methodname="Order_ListsPlayersBestFirst_TiesByPlayerNumber" classname="MemoryMatch.Core.Tests.RankingTests" runstate="Runnable" seed="353668577" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000322" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1188" name="Places_AreByDescendingScore" fullname="MemoryMatch.Core.Tests.RankingTests.Places_AreByDescendingScore" methodname="Places_AreByDescendingScore" classname="MemoryMatch.Core.Tests.RankingTests" runstate="Runnable" seed="1453576163" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000068" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1189" name="TiedScores_ShareAPlace_AndTheNextPlaceIsSkipped" fullname="MemoryMatch.Core.Tests.RankingTests.TiedScores_ShareAPlace_AndTheNextPlaceIsSkipped" methodname="TiedScores_ShareAPlace_AndTheNextPlaceIsSkipped" classname="MemoryMatch.Core.Tests.RankingTests" runstate="Runnable" seed="1817525611" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000049" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1192" name="SakibareTests" fullname="MemoryMatch.Core.Tests.SakibareTests" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.006517" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1195" name="Draw_AtHundred_OnAMatch_AlwaysFires" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_AtHundred_OnAMatch_AlwaysFires" methodname="Draw_AtHundred_OnAMatch_AlwaysFires" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1681581786" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000525" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1204" name="Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.002761" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1202" name="Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually(10)" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually(10)" methodname="Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1308303435" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001805" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1203" name="Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually(25)" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually(25)" methodname="Draw_AtLowRates_StillPicksPuchunAndPokyunAboutEqually" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1262710955" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000622" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1194" name="Draw_AtZero_IsAlwaysNone_AndDoesNotConsumeRandom" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_AtZero_IsAlwaysNone_AndDoesNotConsumeRandom" methodname="Draw_AtZero_IsAlwaysNone_AndDoesNotConsumeRandom" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1402865298" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000428" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1200" name="Draw_FiresAtTheExpectedRate" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_FiresAtTheExpectedRate" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000710" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1196" name="Draw_FiresAtTheExpectedRate(25,True,25)" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_FiresAtTheExpectedRate(25,True,25)" methodname="Draw_FiresAtTheExpectedRate" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="339175513" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000239" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1197" name="Draw_FiresAtTheExpectedRate(50,True,50)" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_FiresAtTheExpectedRate(50,True,50)" methodname="Draw_FiresAtTheExpectedRate" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1910280799" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000043" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1198" name="Draw_FiresAtTheExpectedRate(100,False,20)" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_FiresAtTheExpectedRate(100,False,20)" methodname="Draw_FiresAtTheExpectedRate" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="31261784" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000031" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1199" name="Draw_FiresAtTheExpectedRate(50,False,10)" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_FiresAtTheExpectedRate(50,False,10)" methodname="Draw_FiresAtTheExpectedRate" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="35017997" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000025" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1205" name="Draw_IsReproducibleWithTheSameSeed" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_IsReproducibleWithTheSameSeed" methodname="Draw_IsReproducibleWithTheSameSeed" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="745006849" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000721" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1201" name="Draw_PicksPuchunAndPokyunAboutEqually" fullname="MemoryMatch.Core.Tests.SakibareTests.Draw_PicksPuchunAndPokyunAboutEqually" methodname="Draw_PicksPuchunAndPokyunAboutEqually" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1686696340" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000278" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1206" name="Duration_PerKind" fullname="MemoryMatch.Core.Tests.SakibareTests.Duration_PerKind" methodname="Duration_PerKind" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1478548386" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000069" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1193" name="MissRate_IsOneFifthOfTheRate" fullname="MemoryMatch.Core.Tests.SakibareTests.MissRate_IsOneFifthOfTheRate" methodname="MissRate_IsOneFifthOfTheRate" classname="MemoryMatch.Core.Tests.SakibareTests" runstate="Runnable" seed="1921230995" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000188" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1207" name="SettingsMenuTests" fullname="MemoryMatch.Core.Tests.SettingsMenuTests" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001769" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1212" name="Confirm_OnAModeRow_SetsTheMode" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.Confirm_OnAModeRow_SetsTheMode" methodname="Confirm_OnAModeRow_SetsTheMode" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="656695793" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000121" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1213" name="Confirm_OnTheExpectationRow_FlipsTheDisplay_AndKeepsTheMode" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.Confirm_OnTheExpectationRow_FlipsTheDisplay_AndKeepsTheMode" methodname="Confirm_OnTheExpectationRow_FlipsTheDisplay_AndKeepsTheMode" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="1986943646" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000108" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1209" name="InvalidMode_BecomesNormal" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.InvalidMode_BecomesNormal" methodname="InvalidMode_BecomesNormal" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="1938804110" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000148" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1211" name="Move_StopsAtBothEnds_IncludingTheExpectationRow" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.Move_StopsAtBothEnds_IncludingTheExpectationRow" methodname="Move_StopsAtBothEnds_IncludingTheExpectationRow" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="526470870" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000110" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1216" name="ReopeningAfterMovingWithoutConfirm_StartsAtTheConfirmedMode" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.ReopeningAfterMovingWithoutConfirm_StartsAtTheConfirmedMode" methodname="ReopeningAfterMovingWithoutConfirm_StartsAtTheConfirmedMode" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="284567910" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1214" name="SelectAt_SelectsAndConfirms_IgnoringOutOfRange" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.SelectAt_SelectsAndConfirms_IgnoringOutOfRange" methodname="SelectAt_SelectsAndConfirms_IgnoringOutOfRange" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="992997298" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1208" name="StartsClosed_WithTheGivenValues" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.StartsClosed_WithTheGivenValues" methodname="StartsClosed_WithTheGivenValues" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="494087748" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000061" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1210" name="Toggle_OpensAtTheCurrentMode_AndCloses" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.Toggle_OpensAtTheCurrentMode_AndCloses" methodname="Toggle_OpensAtTheCurrentMode_AndCloses" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="1659252571" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000077" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1215" name="WhileClosed_MoveConfirmAndSelectDoNothing" fullname="MemoryMatch.Core.Tests.SettingsMenuTests.WhileClosed_MoveConfirmAndSelectDoNothing" methodname="WhileClosed_MoveConfirmAndSelectDoNothing" classname="MemoryMatch.Core.Tests.SettingsMenuTests" runstate="Runnable" seed="896371540" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000068" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1279" name="UnityCliBridge.Editor.dll" fullname="C:/Users/koyo/AppData/Local/Temp/claude/89eeab5402427a7f/a72ebc2f-1662-469b-a4dc-b6a101deac5e/scratchpad/shot/proj/Library/ScriptAssemblies/UnityCliBridge.Editor.dll" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:53Z" duration="0.940051" total="54" passed="54" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8008" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1280" name="UnityCliBridge" fullname="UnityCliBridge" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:53Z" duration="0.939839" total="54" passed="54" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1281" name="Tests" fullname="UnityCliBridge.Tests" runstate="Runnable" testcasecount="54" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:53Z" duration="0.937261" total="54" passed="54" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1221" name="AnimatorStateHandlerTests" fullname="UnityCliBridge.Tests.AnimatorStateHandlerTests" classname="UnityCliBridge.Tests.AnimatorStateHandlerTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.073685" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1225" name="GetAnimatorRuntimeInfo_NotInPlayMode_ReturnsError" fullname="UnityCliBridge.Tests.AnimatorStateHandlerTests.GetAnimatorRuntimeInfo_NotInPlayMode_ReturnsError" methodname="GetAnimatorRuntimeInfo_NotInPlayMode_ReturnsError" classname="UnityCliBridge.Tests.AnimatorStateHandlerTests" runstate="Runnable" seed="172150492" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.066540" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1223" name="GetAnimatorState_WithInvalidGameObject_ReturnsError" fullname="UnityCliBridge.Tests.AnimatorStateHandlerTests.GetAnimatorState_WithInvalidGameObject_ReturnsError" methodname="GetAnimatorState_WithInvalidGameObject_ReturnsError" classname="UnityCliBridge.Tests.AnimatorStateHandlerTests" runstate="Runnable" seed="1529903338" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.002772" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1226" name="GetAnimatorState_WithoutAnimatorComponent_ReturnsError" fullname="UnityCliBridge.Tests.AnimatorStateHandlerTests.GetAnimatorState_WithoutAnimatorComponent_ReturnsError" methodname="GetAnimatorState_WithoutAnimatorComponent_ReturnsError" classname="UnityCliBridge.Tests.AnimatorStateHandlerTests" runstate="Runnable" seed="459829434" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000481" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1224" name="GetAnimatorState_WithoutGameObjectName_ReturnsError" fullname="UnityCliBridge.Tests.AnimatorStateHandlerTests.GetAnimatorState_WithoutGameObjectName_ReturnsError" methodname="GetAnimatorState_WithoutGameObjectName_ReturnsError" classname="UnityCliBridge.Tests.AnimatorStateHandlerTests" runstate="Runnable" seed="897657492" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1222" name="GetAnimatorState_WithValidGameObject_ReturnsSuccess" fullname="UnityCliBridge.Tests.AnimatorStateHandlerTests.GetAnimatorState_WithValidGameObject_ReturnsSuccess" methodname="GetAnimatorState_WithValidGameObject_ReturnsSuccess" classname="UnityCliBridge.Tests.AnimatorStateHandlerTests" runstate="Runnable" seed="1755408328" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.002627" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Animator is not playing an AnimatorController
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1227" name="ComponentHandlerTests" fullname="UnityCliBridge.Tests.ComponentHandlerTests" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:53Z" duration="0.225884" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1231" name="AddComponent_DuplicateUniqueComponent_ShouldFail" fullname="UnityCliBridge.Tests.ComponentHandlerTests.AddComponent_DuplicateUniqueComponent_ShouldFail" methodname="AddComponent_DuplicateUniqueComponent_ShouldFail" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="1620834797" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.001881" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1230" name="AddComponent_ToNonExistentGameObject_ShouldFail" fullname="UnityCliBridge.Tests.ComponentHandlerTests.AddComponent_ToNonExistentGameObject_ShouldFail" methodname="AddComponent_ToNonExistentGameObject_ShouldFail" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="980316677" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:52Z" duration="0.000294" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1229" name="AddComponent_WithInvalidType_ShouldFail" fullname="UnityCliBridge.Tests.ComponentHandlerTests.AddComponent_WithInvalidType_ShouldFail" methodname="AddComponent_WithInvalidType_ShouldFail" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="808605155" result="Passed" start-time="2026-12-01 08:44:52Z" end-time="2026-12-01 08:44:53Z" duration="0.179024" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1228" name="AddComponent_WithValidType_ShouldSucceed" fullname="UnityCliBridge.Tests.ComponentHandlerTests.AddComponent_WithValidType_ShouldSucceed" methodname="AddComponent_WithValidType_ShouldSucceed" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="1101540457" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.014120" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1243" name="ConvertValue_SimpleTypes_ShouldConvert" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ConvertValue_SimpleTypes_ShouldConvert" methodname="ConvertValue_SimpleTypes_ShouldConvert" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="678436222" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002072" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1244" name="ConvertValue_UnityTypes_ShouldConvert" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ConvertValue_UnityTypes_ShouldConvert" methodname="ConvertValue_UnityTypes_ShouldConvert" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="533185341" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000787" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1239" name="ListComponents_ShouldReturnAllComponents" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ListComponents_ShouldReturnAllComponents" methodname="ListComponents_ShouldReturnAllComponents" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="492653447" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.004819" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1240" name="ListComponents_WithProperties_ShouldIncludeValues" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ListComponents_WithProperties_ShouldIncludeValues" methodname="ListComponents_WithProperties_ShouldIncludeValues" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="2104012523" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.004365" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1237" name="ModifyComponent_InvalidPropertyType_ShouldFail" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ModifyComponent_InvalidPropertyType_ShouldFail" methodname="ModifyComponent_InvalidPropertyType_ShouldFail" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="374137774" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001768" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][ComponentHandler] Failed to set property mass: Input string was not in a correct format.
+]]></output>
+            </test-case>
+            <test-case id="1238" name="ModifyComponent_NonExistentProperty_ShouldFail" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ModifyComponent_NonExistentProperty_ShouldFail" methodname="ModifyComponent_NonExistentProperty_ShouldFail" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="1878796279" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000370" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1236" name="ModifyComponent_ValidProperties_ShouldSucceed" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ModifyComponent_ValidProperties_ShouldSucceed" methodname="ModifyComponent_ValidProperties_ShouldSucceed" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="1665546606" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.003254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1232" name="RemoveComponent_ExistingComponent_ShouldSucceed" fullname="UnityCliBridge.Tests.ComponentHandlerTests.RemoveComponent_ExistingComponent_ShouldSucceed" methodname="RemoveComponent_ExistingComponent_ShouldSucceed" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="2132778336" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002765" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1233" name="RemoveComponent_NonExistentComponent_ShouldReturnFalse" fullname="UnityCliBridge.Tests.ComponentHandlerTests.RemoveComponent_NonExistentComponent_ShouldReturnFalse" methodname="RemoveComponent_NonExistentComponent_ShouldReturnFalse" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="690295677" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001226" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1234" name="RemoveComponent_Transform_ShouldFail" fullname="UnityCliBridge.Tests.ComponentHandlerTests.RemoveComponent_Transform_ShouldFail" methodname="RemoveComponent_Transform_ShouldFail" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="1467534038" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000223" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1235" name="RemoveComponent_WithIndex_ShouldRemoveSpecificInstance" fullname="UnityCliBridge.Tests.ComponentHandlerTests.RemoveComponent_WithIndex_ShouldRemoveSpecificInstance" methodname="RemoveComponent_WithIndex_ShouldRemoveSpecificInstance" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="1736558721" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000978" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1242" name="ResolveComponentType_FullName_ShouldResolve" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ResolveComponentType_FullName_ShouldResolve" methodname="ResolveComponentType_FullName_ShouldResolve" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="1364463308" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002793" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1241" name="ResolveComponentType_ShortName_ShouldResolve" fullname="UnityCliBridge.Tests.ComponentHandlerTests.ResolveComponentType_ShortName_ShouldResolve" methodname="ResolveComponentType_ShortName_ShouldResolve" classname="UnityCliBridge.Tests.ComponentHandlerTests" runstate="Runnable" seed="265510531" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000185" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestSuite" id="1282" name="Helpers" fullname="UnityCliBridge.Tests.Helpers" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.011510" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1275" name="EditorStateResponseTests" fullname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests" classname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.008739" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1278" name="EditorState_ShouldReturnBooleanValues" fullname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests.EditorState_ShouldReturnBooleanValues" methodname="EditorState_ShouldReturnBooleanValues" classname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests" runstate="Runnable" seed="1218722652" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.007542" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1276" name="SuccessResult_ShouldIncludeEditorState" fullname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests.SuccessResult_ShouldIncludeEditorState" methodname="SuccessResult_ShouldIncludeEditorState" classname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests" runstate="Runnable" seed="72003271" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000279" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1277" name="SuccessResultWithId_ShouldIncludeEditorState" fullname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests.SuccessResultWithId_ShouldIncludeEditorState" methodname="SuccessResultWithId_ShouldIncludeEditorState" classname="UnityCliBridge.Tests.Helpers.EditorStateResponseTests" runstate="Runnable" seed="173867885" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000232" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1245" name="InputSystemHandlerTests" fullname="UnityCliBridge.Tests.InputSystemHandlerTests" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.625582" total="29" passed="29" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1265" name="CreateInputSequence_AppliesDelayAndProcessesScheduledRelease" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.CreateInputSequence_AppliesDelayAndProcessesScheduledRelease" methodname="CreateInputSequence_AppliesDelayAndProcessesScheduledRelease" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1980619044" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.220215" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating key press: A (Keyboard)
+[unity-cli-bridge][InputSystemHandler] Simulating key release: A (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1264" name="CreateInputSequence_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.CreateInputSequence_Success" methodname="CreateInputSequence_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="490904304" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.110849" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating key press: W (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1271" name="GetCurrentInputState_FlushesScheduledReleases" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.GetCurrentInputState_FlushesScheduledReleases" methodname="GetCurrentInputState_FlushesScheduledReleases" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="2053155143" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.131304" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1268" name="GetCurrentInputState_ReflectsGamepadSimulation" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.GetCurrentInputState_ReflectsGamepadSimulation" methodname="GetCurrentInputState_ReflectsGamepadSimulation" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1845419500" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.003397" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1267" name="GetCurrentInputState_ReflectsMouseSimulation" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.GetCurrentInputState_ReflectsMouseSimulation" methodname="GetCurrentInputState_ReflectsMouseSimulation" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1242426097" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001488" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1269" name="GetCurrentInputState_ReflectsTouchSimulation" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.GetCurrentInputState_ReflectsTouchSimulation" methodname="GetCurrentInputState_ReflectsTouchSimulation" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="608919807" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.005855" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1270" name="GetCurrentInputState_ReflectsTypedKeyboardText" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.GetCurrentInputState_ReflectsTypedKeyboardText" methodname="GetCurrentInputState_ReflectsTypedKeyboardText" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="573864234" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.003239" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating text input: "Hi" (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1266" name="GetCurrentInputState_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.GetCurrentInputState_Success" methodname="GetCurrentInputState_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1143412203" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001032" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1256" name="SimulateGamepadInput_Button_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateGamepadInput_Button_Success" methodname="SimulateGamepadInput_Button_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1603455077" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002374" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1260" name="SimulateGamepadInput_ButtonHoldSeconds_Releases" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateGamepadInput_ButtonHoldSeconds_Releases" methodname="SimulateGamepadInput_ButtonHoldSeconds_Releases" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1879273471" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.101532" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1259" name="SimulateGamepadInput_DPad_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateGamepadInput_DPad_Success" methodname="SimulateGamepadInput_DPad_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="396704938" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002337" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1257" name="SimulateGamepadInput_Stick_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateGamepadInput_Stick_Success" methodname="SimulateGamepadInput_Stick_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1722175583" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001958" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1258" name="SimulateGamepadInput_Trigger_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateGamepadInput_Trigger_Success" methodname="SimulateGamepadInput_Trigger_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1737991070" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001779" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1250" name="SimulateKeyboardInput_BatchedActions_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateKeyboardInput_BatchedActions_Success" methodname="SimulateKeyboardInput_BatchedActions_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="675942181" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.003521" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating key press: A (Keyboard)
+[unity-cli-bridge][InputSystemHandler] Simulating key press: D (Keyboard)
+[unity-cli-bridge][InputSystemHandler] Simulating key release: A (Keyboard)
+[unity-cli-bridge][InputSystemHandler] Simulating key release: D (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1272" name="SimulateKeyboardInput_InvalidAction_ReturnsError" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateKeyboardInput_InvalidAction_ReturnsError" methodname="SimulateKeyboardInput_InvalidAction_ReturnsError" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1037845007" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001233" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1249" name="SimulateKeyboardInput_KeyCombo_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateKeyboardInput_KeyCombo_Success" methodname="SimulateKeyboardInput_KeyCombo_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="567758267" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.003952" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating key combo: LeftCtrl+C (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1273" name="SimulateKeyboardInput_MissingKey_ReturnsError" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateKeyboardInput_MissingKey_ReturnsError" methodname="SimulateKeyboardInput_MissingKey_ReturnsError" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="354582417" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001036" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1246" name="SimulateKeyboardInput_PressKey_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateKeyboardInput_PressKey_Success" methodname="SimulateKeyboardInput_PressKey_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1588232032" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001358" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating key press: A (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1247" name="SimulateKeyboardInput_ReleaseKey_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateKeyboardInput_ReleaseKey_Success" methodname="SimulateKeyboardInput_ReleaseKey_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="579833073" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001607" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating key press: A (Keyboard)
+[unity-cli-bridge][InputSystemHandler] Simulating key release: A (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1248" name="SimulateKeyboardInput_TypeText_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateKeyboardInput_TypeText_Success" methodname="SimulateKeyboardInput_TypeText_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1116913365" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002207" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[unity-cli-bridge][InputSystemHandler] Simulating text input: "Hello" (Keyboard)
+]]></output>
+            </test-case>
+            <test-case id="1255" name="SimulateMouseInput_ButtonAction_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateMouseInput_ButtonAction_Success" methodname="SimulateMouseInput_ButtonAction_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="30695444" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001037" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1252" name="SimulateMouseInput_Click_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateMouseInput_Click_Success" methodname="SimulateMouseInput_Click_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1032145273" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002086" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1253" name="SimulateMouseInput_Drag_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateMouseInput_Drag_Success" methodname="SimulateMouseInput_Drag_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1998422507" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002468" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1274" name="SimulateMouseInput_InvalidButton_ReturnsError" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateMouseInput_InvalidButton_ReturnsError" methodname="SimulateMouseInput_InvalidButton_ReturnsError" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1060347189" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.000957" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1251" name="SimulateMouseInput_Move_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateMouseInput_Move_Success" methodname="SimulateMouseInput_Move_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1798900473" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.003374" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1254" name="SimulateMouseInput_Scroll_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateMouseInput_Scroll_Success" methodname="SimulateMouseInput_Scroll_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="405545914" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.001871" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1263" name="SimulateTouchInput_Pinch_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateTouchInput_Pinch_Success" methodname="SimulateTouchInput_Pinch_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1361211999" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002918" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1262" name="SimulateTouchInput_Swipe_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateTouchInput_Swipe_Success" methodname="SimulateTouchInput_Swipe_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="845796866" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002736" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1261" name="SimulateTouchInput_Tap_Success" fullname="UnityCliBridge.Tests.InputSystemHandlerTests.SimulateTouchInput_Tap_Success" methodname="SimulateTouchInput_Tap_Success" classname="UnityCliBridge.Tests.InputSystemHandlerTests" runstate="Runnable" seed="1222298911" result="Passed" start-time="2026-12-01 08:44:53Z" end-time="2026-12-01 08:44:53Z" duration="0.002488" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/koyo/AppData/Local/Temp/claude/89eeab5402427a7f/a72ebc2f-1662-469b-a4dc-b6a101deac5e/scratchpad/shot/out/red_kind/tests.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

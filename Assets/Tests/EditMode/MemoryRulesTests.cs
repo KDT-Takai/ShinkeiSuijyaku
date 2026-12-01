@@ -350,5 +350,69 @@ namespace MemoryMatch.Core.Tests
             Assert.AreEqual(0, game.MatchedPairs);
             Assert.AreEqual(TurnPhase.AwaitingFirst, game.Phase);
         }
+
+        // --- 002: 先バレ用の問い合わせ（FR-S01, FR-S03, FR-S08） ---
+
+        [Test]
+        public void CanFlip_MatchesWhatTryFlipAccepts()
+        {
+            var game = NewGame();
+            Assert.IsTrue(game.CanFlip(0));
+            Assert.IsFalse(game.CanFlip(-1));
+            Assert.IsFalse(game.CanFlip(Board.CardCount));
+
+            game.TryFlip(0);
+            Assert.IsFalse(game.CanFlip(0), "same card as the first");
+            Assert.IsTrue(game.CanFlip(1));
+
+            game.TryFlip(1); // pair 0 matched
+            Assert.IsFalse(game.CanFlip(0), "matched");
+            Assert.IsFalse(game.CanFlip(1), "matched");
+
+            game.TryFlip(2);
+            game.TryFlip(4); // miss: ranks 2 and 3
+            Assert.AreEqual(TurnPhase.ShowingMismatch, game.Phase);
+            Assert.IsFalse(game.CanFlip(6), "while showing a mismatch");
+        }
+
+        [Test]
+        public void CanFlip_IsFalseAfterClear()
+        {
+            var game = NewGame();
+            for (int pair = 0; pair < Board.PairCount; pair++) TakePair(game, pair);
+            Assert.IsTrue(game.IsFinished);
+            Assert.IsFalse(game.CanFlip(0));
+        }
+
+        [Test]
+        public void WouldMatch_TellsWhetherTheSecondCardMakesAPair()
+        {
+            var game = NewGame();
+            Assert.IsFalse(game.WouldMatch(1), "no first card yet");
+
+            game.TryFlip(0);
+            Assert.IsTrue(game.WouldMatch(1));
+            Assert.IsFalse(game.WouldMatch(2));
+            Assert.IsFalse(game.WouldMatch(0), "the first card itself");
+        }
+
+        [Test]
+        public void Queries_DoNotChangeState_OrRevealCards()
+        {
+            var game = NewGame();
+            int revealed = 0;
+            game.CardRevealed += (_, __) => revealed++;
+            game.TryFlip(0);
+            revealed = 0;
+
+            game.CanFlip(1);
+            game.WouldMatch(1);
+            game.WouldMatch(2);
+
+            Assert.AreEqual(0, revealed);
+            Assert.AreEqual(CardState.FaceDown, game.States[1]);
+            Assert.AreEqual(-1, game.VisibleCard(1));
+            Assert.AreEqual(TurnPhase.AwaitingSecond, game.Phase);
+        }
     }
 }

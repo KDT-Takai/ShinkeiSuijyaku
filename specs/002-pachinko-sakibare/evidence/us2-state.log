@@ -1,0 +1,11 @@
+[start] settingsOpen=False settingsSelection=2 sakibareRate=25 cursorIndex=0 restartCount=0 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-tab] settingsOpen=True settingsSelection=2 sakibareRate=25 cursorIndex=0 restartCount=0 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-down] settingsOpen=True settingsSelection=3 sakibareRate=25 cursorIndex=0 restartCount=0 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-space] settingsOpen=True settingsSelection=3 sakibareRate=50 cursorIndex=0 restartCount=0 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-left-right] settingsOpen=True settingsSelection=3 sakibareRate=50 cursorIndex=0 restartCount=0 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-r] settingsOpen=True settingsSelection=3 sakibareRate=50 cursorIndex=0 restartCount=1 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-tab-close] settingsOpen=False settingsSelection=3 sakibareRate=50 cursorIndex=0 restartCount=1 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-click-tab] settingsOpen=True settingsSelection=3 sakibareRate=50 cursorIndex=0 restartCount=1 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-click-100] settingsOpen=True settingsSelection=4 sakibareRate=100 cursorIndex=0 restartCount=1 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[after-click-close] settingsOpen=False settingsSelection=4 sakibareRate=100 cursorIndex=0 restartCount=1 phase=AwaitingFirst sakibareActive=False lastSakibare='' sakibareCount=0 faceUp=0
+[pokyun-mid] settingsOpen=False settingsSelection=4 sakibareRate=100 cursorIndex=4 restartCount=1 phase=AwaitingSecond sakibareActive=True lastSakibare='Pokyun 36 P2' sakibareCount=2 faceUp=1

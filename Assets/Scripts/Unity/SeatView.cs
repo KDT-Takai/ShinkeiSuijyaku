@@ -104,11 +104,11 @@ namespace MemoryMatch.Unity
                 if (t >= 1f) countTime = -1f;
                 score.text = shownScore.ToString();
             }
-            float a = current ? 1f : 0.62f;
+            float a = current ? 1f : 0.82f;
             var soft = CardArt.TextSoft;
             title.color = new Color(soft.r, soft.g, soft.b, a);
-            score.color = new Color(soft.r, soft.g, soft.b, current ? 1f : 0.8f);
-            misses.color = new Color(soft.r, soft.g, soft.b, 0.55f);
+            score.color = new Color(soft.r, soft.g, soft.b, current ? 1f : 0.9f);
+            misses.color = new Color(soft.r, soft.g, soft.b, 0.85f);
         }
 
         public static SeatView Create(string name, Transform parent)
@@ -118,30 +118,30 @@ namespace MemoryMatch.Unity
             var view = go.AddComponent<SeatView>();
 
             view.dot = UiText.Sprite("Dot", go.transform, null, Color.white, 5);
-            view.dot.transform.localPosition = new Vector3(-1.62f, 0.47f, 0f);
-            view.dot.transform.localScale = new Vector3(0.11f, 0.11f, 1f);
+            view.dot.transform.localPosition = new Vector3(-1.9f, 0.62f, 0f);
+            view.dot.transform.localScale = new Vector3(0.15f, 0.15f, 1f);
 
-            view.title = UiText.Create("Title", go.transform, "", 34, TextAnchor.MiddleLeft, 5, CardArt.TextSoft);
+            view.title = UiText.Create("Title", go.transform, "", 46, TextAnchor.MiddleLeft, 5, CardArt.TextSoft);
             view.title.richText = true;
-            view.title.transform.localPosition = new Vector3(-1.48f, 0.47f, 0f);
-            view.status = UiText.Create("Status", go.transform, "", 30, TextAnchor.MiddleRight, 5, CardArt.Gold, FontRole.Mincho);
-            view.status.transform.localPosition = new Vector3(1.75f, 0.47f, 0f);
-            view.score = UiText.Create("Score", go.transform, "0", 84, TextAnchor.MiddleLeft, 5, CardArt.TextSoft, FontRole.Serif);
-            view.score.transform.localPosition = new Vector3(-1.66f, -0.12f, 0f);
-            view.misses = UiText.Create("Misses", go.transform, "", 28, TextAnchor.MiddleLeft, 5, CardArt.TextSoft);
-            view.misses.transform.localPosition = new Vector3(-1.62f, -0.62f, 0f);
+            view.title.transform.localPosition = new Vector3(-1.72f, 0.62f, 0f);
+            view.status = UiText.Create("Status", go.transform, "", 40, TextAnchor.MiddleRight, 5, CardArt.Gold);
+            view.status.transform.localPosition = new Vector3(0.7f, -0.78f, 0f);
+            view.score = UiText.Create("Score", go.transform, "0", 100, TextAnchor.MiddleLeft, 5, CardArt.TextSoft, FontRole.Serif);
+            view.score.transform.localPosition = new Vector3(-1.94f, -0.1f, 0f);
+            view.misses = UiText.Create("Misses", go.transform, "", 40, TextAnchor.MiddleLeft, 5, CardArt.TextSoft);
+            view.misses.transform.localPosition = new Vector3(-1.9f, -0.78f, 0f);
 
             view.pile = new GameObject("Pile").transform;
             view.pile.SetParent(go.transform, false);
-            view.pile.localPosition = new Vector3(1.25f, -0.12f, 0f);
+            view.pile.localPosition = new Vector3(1.5f, -0.05f, 0f);
             view.pile.localScale = new Vector3(0.5f, 0.5f, 1f);
             for (int i = 0; i < PileLayers; i++)
             {
                 view.pileCards[i] = UiText.Sprite($"PileCard{i}", view.pile, null, Color.white, 6 + i);
             }
-            view.pileTop = UiText.Create("PileTop", view.pile, "", 64, TextAnchor.MiddleCenter, 6 + PileLayers, CardArt.Ink, FontRole.Serif);
-            view.pileCount = UiText.Create("PileCount", go.transform, "", 28, TextAnchor.MiddleCenter, 5, CardArt.TextSoft);
-            view.pileCount.transform.localPosition = new Vector3(1.25f, -0.62f, 0f);
+            view.pileTop = UiText.Create("PileTop", view.pile, "", 84, TextAnchor.MiddleCenter, 6 + PileLayers, CardArt.Ink, FontRole.Serif);
+            view.pileCount = UiText.Create("PileCount", go.transform, "", 40, TextAnchor.MiddleCenter, 5, CardArt.TextSoft);
+            view.pileCount.transform.localPosition = new Vector3(1.5f, -0.78f, 0f);
             return view;
         }
     }

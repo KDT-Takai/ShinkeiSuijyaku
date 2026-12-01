@@ -12,8 +12,14 @@ namespace MemoryMatch.Unity
     /// </summary>
     public sealed class CardView : MonoBehaviour
     {
-        public const float Width = 0.86f;
-        public const float Height = 1.2f;
+        public const float Width = 1.18f;
+        public const float Height = 1.64f;
+        // Half the spread of the suit marks on A–10 (PipLayout's unit box maps to this).
+        const float PipSpreadX = 0.235f;
+        const float PipSpreadY = 0.47f;
+        const int AceSuitSize = 120;
+        const int FaceSuitSize = 46;
+        const int PipSize = 44;
         public const float FlipDuration = 0.26f;
         const float FlyDuration = 0.55f;
         const float PileScale = 0.5f;
@@ -34,6 +40,11 @@ namespace MemoryMatch.Unity
         public TextMesh suitTopLeft;
         public TextMesh rankBottomRight;
         public TextMesh suitBottomRight;
+        public TextMesh[] pips = new TextMesh[10];
+        public TextMesh faceRank;
+        public SpriteRenderer faceFrame;
+        /// <summary>Red halo for the Pokyun pre-notice (002 FR-S02).</summary>
+        public SpriteRenderer glow;
 
         CardState shownState = CardState.FaceDown;
         int shownCard = -1;
@@ -59,6 +70,9 @@ namespace MemoryMatch.Unity
             back.sprite = CardArt.Back;
             shadow.sprite = CardArt.Shadow;
             slot.sprite = CardArt.Slot;
+            faceFrame.sprite = CardArt.FaceFrame;
+            glow.sprite = CardArt.Glow;
+            HidePokyun();
             slot.color = new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.13f);
             ResetBody();
             Draw(CardState.FaceDown, -1);
@@ -92,6 +106,25 @@ namespace MemoryMatch.Unity
             flyTo = target;
             flyAngle = UnityEngine.Random.Range(-9f, 9f);
             onArrive = arrived;
+        }
+
+        /// <summary>
+        /// Pokyun: the face-down card's edge lights up red (002 FR-S02). <paramref name="elapsed"/> is seconds
+        /// since the pre-notice started: a sharp flash, then a quick pulse until it ends.
+        /// </summary>
+        public void ShowPokyun(float elapsed)
+        {
+            float flash = Mathf.Clamp01(elapsed / 0.06f);
+            float pulse = 0.8f + 0.2f * Mathf.Cos(elapsed * Mathf.PI * 2f * 3.5f);
+            glow.enabled = true;
+            glow.color = new Color(CardArt.GlowRed.r, CardArt.GlowRed.g, CardArt.GlowRed.b, flash * pulse);
+            float s = 1f + 0.05f * pulse;
+            glow.transform.localScale = new Vector3(s, s, 1f);
+        }
+
+        public void HidePokyun()
+        {
+            glow.enabled = false;
         }
 
         /// <summary>Shows a state at once on the table, cancelling all motion (used on restart).</summary>
@@ -203,22 +236,49 @@ namespace MemoryMatch.Unity
 
             back.enabled = !up;
             face.enabled = up;
-            centerSuit.gameObject.SetActive(up);
+            int rankValue = up ? Card.Rank(card) : 0;
+            bool isFace = rankValue > 10;
+            var layout = PipLayout.For(rankValue);
+
             rankTopLeft.gameObject.SetActive(up);
             suitTopLeft.gameObject.SetActive(up);
             rankBottomRight.gameObject.SetActive(up);
             suitBottomRight.gameObject.SetActive(up);
+            // The ace's single mark is drawn large; J, Q and K show a framed letter with the suit under it.
+            centerSuit.gameObject.SetActive(rankValue == 1 || isFace);
+            faceRank.gameObject.SetActive(isFace);
+            faceFrame.enabled = isFace;
+            for (int i = 0; i < pips.Length; i++)
+            {
+                pips[i].gameObject.SetActive(rankValue > 1 && i < layout.Length);
+            }
             if (!up) return;
 
             var ink = Card.IsRed(card) ? CardArt.CardRed : CardArt.Ink;
             string suit = SuitGlyphs[Card.Suit(card)];
             string rank = Card.RankLabel(card);
-            centerSuit.text = suit;
             rankTopLeft.text = rank;
             rankBottomRight.text = rank;
             suitTopLeft.text = suit;
             suitBottomRight.text = suit;
-            centerSuit.color = rankTopLeft.color = rankBottomRight.color = suitTopLeft.color = suitBottomRight.color = ink;
+            rankTopLeft.color = rankBottomRight.color = suitTopLeft.color = suitBottomRight.color = ink;
+
+            centerSuit.text = suit;
+            centerSuit.color = ink;
+            centerSuit.fontSize = (rankValue == 1 ? AceSuitSize : FaceSuitSize) * 2;
+            centerSuit.transform.localPosition = new Vector3(0f, rankValue == 1 ? 0f : -0.3f, 0f);
+            faceRank.text = rank;
+            faceRank.color = ink;
+
+            if (rankValue == 1) return;
+            for (int i = 0; i < layout.Length; i++)
+            {
+                var pip = pips[i];
+                pip.text = suit;
+                pip.color = ink;
+                pip.transform.localPosition = new Vector3(layout[i].X * PipSpreadX, layout[i].Y * PipSpreadY, 0f);
+                pip.transform.localRotation = layout[i].Flipped ? Quaternion.Euler(0f, 0f, 180f) : Quaternion.identity;
+            }
         }
 
         /// <summary>Builds the card object and its parts (used by the scene builder).</summary>
@@ -235,27 +295,35 @@ namespace MemoryMatch.Unity
             view.body = bodyGo.transform;
             view.sorting = bodyGo.AddComponent<SortingGroup>();
 
-            view.shadow = UiText.Sprite("Shadow", view.body, null, new Color(0f, 0f, 0f, 0.5f), 0);
+            view.shadow = UiText.Sprite("Shadow", view.body, null, new Color(0f, 0f, 0f, 0.5f), -1);
+            view.glow = UiText.Sprite("Glow", view.body, null, Color.clear, 0);
             view.back = UiText.Sprite("Back", view.body, null, Color.white, 1);
             view.face = UiText.Sprite("Face", view.body, null, Color.white, 1);
 
-            float left = -Width / 2f + 0.085f;
-            float top = Height / 2f - 0.07f;
-            view.rankTopLeft = UiText.Create("RankTL", view.body, "", 30, TextAnchor.UpperCenter, 2, CardArt.Ink, FontRole.Serif);
+            float left = -Width / 2f + 0.115f;
+            float top = Height / 2f - 0.08f;
+            view.rankTopLeft = UiText.Create("RankTL", view.body, "", 40, TextAnchor.UpperCenter, 2, CardArt.Ink, FontRole.Serif);
             view.rankTopLeft.transform.localPosition = new Vector3(left, top, 0f);
-            view.suitTopLeft = UiText.Create("SuitTL", view.body, "", 22, TextAnchor.UpperCenter, 2, CardArt.Ink);
-            view.suitTopLeft.transform.localPosition = new Vector3(left, top - 0.2f, 0f);
+            view.suitTopLeft = UiText.Create("SuitTL", view.body, "", 30, TextAnchor.UpperCenter, 2, CardArt.Ink);
+            view.suitTopLeft.transform.localPosition = new Vector3(left, top - 0.25f, 0f);
 
             var br = new GameObject("CornerBR").transform;
             br.SetParent(view.body, false);
             br.localRotation = Quaternion.Euler(0f, 0f, 180f);
-            view.rankBottomRight = UiText.Create("RankBR", br, "", 30, TextAnchor.UpperCenter, 2, CardArt.Ink, FontRole.Serif);
+            view.rankBottomRight = UiText.Create("RankBR", br, "", 40, TextAnchor.UpperCenter, 2, CardArt.Ink, FontRole.Serif);
             view.rankBottomRight.transform.localPosition = new Vector3(left, top, 0f);
-            view.suitBottomRight = UiText.Create("SuitBR", br, "", 22, TextAnchor.UpperCenter, 2, CardArt.Ink);
-            view.suitBottomRight.transform.localPosition = new Vector3(left, top - 0.2f, 0f);
+            view.suitBottomRight = UiText.Create("SuitBR", br, "", 30, TextAnchor.UpperCenter, 2, CardArt.Ink);
+            view.suitBottomRight.transform.localPosition = new Vector3(left, top - 0.25f, 0f);
 
-            view.centerSuit = UiText.Create("CenterSuit", view.body, "", 92, TextAnchor.MiddleCenter, 2, CardArt.Ink);
-            view.centerSuit.transform.localPosition = new Vector3(0f, -0.02f, 0f);
+            for (int i = 0; i < view.pips.Length; i++)
+            {
+                view.pips[i] = UiText.Create($"Pip{i}", view.body, "", PipSize, TextAnchor.MiddleCenter, 2, CardArt.Ink);
+            }
+
+            view.faceFrame = UiText.Sprite("FaceFrame", view.body, null, CardArt.Gold, 2);
+            view.faceRank = UiText.Create("FaceRank", view.body, "", 88, TextAnchor.MiddleCenter, 2, CardArt.Ink, FontRole.Serif);
+            view.faceRank.transform.localPosition = new Vector3(0f, 0.12f, 0f);
+            view.centerSuit = UiText.Create("CenterSuit", view.body, "", AceSuitSize, TextAnchor.MiddleCenter, 2, CardArt.Ink);
             return view;
         }
     }

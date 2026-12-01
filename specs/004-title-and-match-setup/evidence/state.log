@@ -1,0 +1,19 @@
+[T1 start] screen=Title sel=0 setup=2|H,C|Normal|x1 spectating=False speed=1 timeScale=1 restart=0 cleared=False result=False settingsOpen=False matched=0 scores=0,0 keys=0
+[T5 howto] screen=HowTo sel=0 setup=2|H,C|Normal|x1 spectating=False speed=1 timeScale=1 restart=0 cleared=False result=False settingsOpen=False matched=0 scores=0,0 keys=3
+[T5 back] screen=Title sel=2 setup=2|H,C|Normal|x1 spectating=False speed=1 timeScale=1 restart=0 cleared=False result=False settingsOpen=False matched=0 scores=0,0 keys=4
+[T6 settings] screen=Title sel=1 setup=2|H,C|Normal|x1 spectating=False speed=1 timeScale=1 restart=0 cleared=False result=False settingsOpen=True matched=0 scores=0,0 keys=6
+[T2 setup] screen=Setup sel=0 setup=2|H,C|Normal|x1 spectating=False speed=1 timeScale=1 restart=0 cleared=False result=False settingsOpen=False matched=0 scores=0,0 keys=1
+[T4 setup all CPU] screen=Setup sel=5 setup=3|C,C,C|Weak|x4 spectating=False speed=4 timeScale=1 restart=0 cleared=False result=False settingsOpen=False matched=0 scores=0,0 keys=11
+[T3/T4 started] screen=Playing sel=0 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=4 restart=0 cleared=False result=False settingsOpen=False matched=0 scores=0,0,0 keys=13
+[T7 paused] screen=Paused sel=0 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=0 restart=0 cleared=False result=False settingsOpen=False matched=1 scores=0,90,0 keys=14
+SC-004 unchanged while paused: True
+[T8 continue] screen=Playing sel=0 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=4 restart=0 cleared=False result=False settingsOpen=False matched=1 scores=0,90,0 keys=15
+[T9 restart (expect restart+1 and Playing): before=0] screen=Playing sel=0 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=4 restart=1 cleared=False result=False settingsOpen=False matched=0 scores=0,0,0 keys=18
+[T11 result] screen=Playing sel=0 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=4 restart=1 cleared=True result=True settingsOpen=False matched=26 scores=800,790,660 keys=18
+[T11 result selection] screen=Playing sel=1 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=4 restart=1 cleared=True result=True settingsOpen=False matched=26 scores=800,790,660 keys=19
+[T11 to title] screen=Title sel=0 setup=3|C,C,C|Weak|x4 spectating=False speed=4 timeScale=1 restart=1 cleared=True result=False settingsOpen=False matched=26 scores=800,790,660 keys=20
+[T2 setup remembered] screen=Setup sel=0 setup=3|C,C,C|Weak|x4 spectating=False speed=4 timeScale=1 restart=1 cleared=True result=False settingsOpen=False matched=26 scores=800,790,660 keys=21
+[restarted spectate] screen=Playing sel=0 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=4 restart=0 cleared=False result=False settingsOpen=False matched=0 scores=0,0,0 keys=28
+[T11 again (expect restart 1, not cleared)] screen=Playing sel=0 setup=3|C,C,C|Weak|x4 spectating=True speed=4 timeScale=4 restart=1 cleared=False result=False settingsOpen=False matched=0 scores=0,0,0 keys=29
+[T10 to title] screen=Title sel=0 setup=3|C,C,C|Weak|x4 spectating=False speed=4 timeScale=1 restart=1 cleared=False result=False settingsOpen=False matched=0 scores=0,0,0 keys=33
+errors=0

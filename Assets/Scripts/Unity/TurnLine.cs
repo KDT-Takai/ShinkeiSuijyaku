@@ -43,7 +43,7 @@ namespace MemoryMatch.Unity
             var go = new GameObject("TurnLine");
             var view = go.AddComponent<TurnLine>();
             view.line = UiText.Sprite("Line", go.transform, null, CardArt.Gold, 5);
-            view.line.transform.localScale = new Vector3(3.5f, 0.03f, 1f);
+            view.line.transform.localScale = new Vector3(4.1f, 0.035f, 1f);
             return view;
         }
     }

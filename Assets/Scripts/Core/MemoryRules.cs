@@ -56,13 +56,21 @@ namespace MemoryMatch.Core
         public PlayerKind CurrentPlayerKind => players[CurrentPlayer];
         public bool IsFinished => Phase == TurnPhase.Cleared;
 
+        /// <summary>Whether <see cref="TryFlip"/> would accept this position now. Changes nothing.</summary>
+        public bool CanFlip(int index) =>
+            (Phase == TurnPhase.AwaitingFirst || Phase == TurnPhase.AwaitingSecond) &&
+            index >= 0 && index < Board.CardCount && states[index] == CardState.FaceDown;
+
+        /// <summary>
+        /// Whether flipping this position as the second card would make a pair (002 FR-S04).
+        /// Changes nothing and reveals nothing; the answer stays inside Core and is never published.
+        /// </summary>
+        public bool WouldMatch(int index) =>
+            Phase == TurnPhase.AwaitingSecond && CanFlip(index) && Card.IsPair(layout[FirstIndex], layout[index]);
+
         public FlipResult TryFlip(int index)
         {
-            if (Phase != TurnPhase.AwaitingFirst && Phase != TurnPhase.AwaitingSecond)
-            {
-                return FlipResult.Rejected;
-            }
-            if (index < 0 || index >= Board.CardCount || states[index] != CardState.FaceDown)
+            if (!CanFlip(index))
             {
                 return FlipResult.Rejected;
             }

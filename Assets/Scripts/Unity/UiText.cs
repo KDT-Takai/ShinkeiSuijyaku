@@ -11,8 +11,8 @@ namespace MemoryMatch.Unity
     {
         static readonly Dictionary<FontRole, string[]> OsFonts = new Dictionary<FontRole, string[]>
         {
-            { FontRole.Gothic, new[] { "Yu Gothic UI", "Meiryo UI", "Meiryo", "MS Gothic", "Arial" } },
-            { FontRole.Mincho, new[] { "Yu Mincho", "MS Mincho", "Yu Gothic UI", "Times New Roman" } },
+            { FontRole.Gothic, new[] { "Yu Gothic UI Semibold", "BIZ UDPGothic", "Meiryo UI", "Yu Gothic UI", "MS Gothic", "Arial" } },
+            { FontRole.Mincho, new[] { "Yu Mincho Demibold", "BIZ UDPMincho Medium", "Yu Mincho", "MS Mincho", "Yu Gothic UI Semibold" } },
             { FontRole.Serif, new[] { "Georgia", "Times New Roman", "Yu Mincho" } },
         };
 

@@ -15,9 +15,15 @@ namespace MemoryMatch.Unity
     {
         const float ResultDelay = 1.4f;
         const float SeatY = 4.75f;
+        /// <summary>Where the chosen custom mode and expectation display are kept between launches (003 FR-H17).</summary>
+        public const string CustomKey = "MemoryMatch.Custom";
+        public const string ShowExpectationKey = "MemoryMatch.ShowExpectation";
+        /// <summary>The last match setup (004 FR-T06).</summary>
+        public const string MatchSetupKey = "MemoryMatch.MatchSetup";
 
-        [Header("Setup")]
-        public PlayerKind[] playerKinds = { PlayerKind.Human, PlayerKind.Cpu };
+        const string PlayHelp = "矢印キー　移動　　·　　Space／クリック　めくる　　·　　R　やり直し　　·　　Tab　設定　　·　　Esc　メニュー";
+
+        [Header("Setup（人数・席・CPU の強さはタイトルの「はじめる」で選ぶ。シード固定は検証用）")]
         public bool useFixedSeed;
         public int seed = 12345;
 
@@ -29,6 +35,19 @@ namespace MemoryMatch.Unity
         public ResultCardView resultCard;
         public TextMesh info;
         public TextMesh help;
+        public SakibareView sakibareView;
+        public SettingsPanelView settingsPanel;
+        public HoryuView horyuView;
+        public MenuView menuView;
+        public AudioSource audioSource;
+
+        [Header("先バレの効果音（空なら無音）")]
+        public AudioClip puchunSound;
+        public AudioClip pokyunSound;
+
+        [Header("保留の効果音（空なら無音）")]
+        public AudioClip horyuAppearSound;
+        public AudioClip horyuRiseSound;
 
         [Header("State (read-only, for unity-cli)")]
         public string configError = "";
@@ -53,43 +72,91 @@ namespace MemoryMatch.Unity
         public string pileText = "";
         public int cardsInMotion;
         public bool resultPanelVisible;
+        public int sakibareRate;
+        public bool settingsOpen;
+        public int settingsSelection;
+        public bool sakibareActive;
+        public string lastSakibare = "";
+        public int sakibareCount;
+        public string customMode = "";
+        public bool showExpectation;
+        public bool horyuActive;
+        public string horyuColor = "";
+        public string lastHoryu = "";
+        public int horyuCount;
+        public string screen = "";
+        public int menuSelection;
+        public string setupText = "";
+        public bool spectating;
+        public int speed = 1;
 
         readonly List<InputAction> actions = new List<InputAction>();
         // Keys and clicks arrive from Input System callbacks; they are applied in order in Update.
-        readonly Queue<Action<GameSession>> pendingCommands = new Queue<Action<GameSession>>();
+        readonly Queue<Action> pendingCommands = new Queue<Action>();
         GameSession session;
+        AppFlow app;
+        SettingsMenu sharedSettings;
         BoardSnapshot previous;
         float resultTimer = -1f;
+        int shownSakibareCount;
+        int glowingCard = -1;
+        CustomMode savedMode;
+        bool savedShowExpectation;
+        int shownHoryuCount;
+        bool wasHoryuActive;
+        int horyuRestartCount;
+        HoryuColor shownHoryuColor;
+        float horyuSinceStart;
+        float horyuSinceRise;
 
         void Awake()
         {
-            if (help != null) help.text = "矢印キー　移動　　·　　Space／クリック　めくる　　·　　R　やり直し";
-            seedInUse = useFixedSeed ? seed : Environment.TickCount;
-            try
-            {
-                session = new GameSession(playerKinds, seedInUse);
-                configError = "";
-            }
-            catch (ArgumentException e)
-            {
-                session = null;
-                configError = e.Message;
-            }
-
-            LayoutSeats();
-            if (resultCard != null) resultCard.Hide();
-            if (session != null) previous = Capture();
+            savedMode = CustomModes.Normalize(PlayerPrefs.GetInt(CustomKey, (int)CustomModes.Default));
+            savedShowExpectation = PlayerPrefs.GetInt(ShowExpectationKey, 0) == 1;
+            sharedSettings = new SettingsMenu(savedMode, savedShowExpectation);
+            app = new AppFlow(MatchSetup.Parse(PlayerPrefs.GetString(MatchSetupKey, "")));
+            NewMatch();
             Publish();
+        }
+
+        /// <summary>A fresh match from the current setup (004 FR-T07): new session, table and seats reset.</summary>
+        void NewMatch()
+        {
+            var setup = app.Setup;
+            seedInUse = useFixedSeed ? seed : Environment.TickCount;
+            session = new GameSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel);
+            session.UseSettings(sharedSettings);
+            configError = "";
+
+            resultTimer = -1f;
+            if (resultCard != null) resultCard.Hide();
+            if (sakibareView != null) sakibareView.Hide();
+            if (horyuView != null) horyuView.Hide();
+            if (glowingCard >= 0 && cards[glowingCard] != null) cards[glowingCard].HidePokyun();
+            glowingCard = -1;
+            shownSakibareCount = shownHoryuCount = 0;
+            wasHoryuActive = false;
+            foreach (var seat in seats) if (seat != null) seat.ResetPile();
+            LayoutSeats();
+            for (int i = 0; i < cards.Length; i++)
+            {
+                if (cards[i] != null) cards[i].Snap(session.Game.States[i], session.Game.VisibleCard(i));
+            }
+            previous = Capture();
         }
 
         void OnEnable()
         {
-            Bind("<Keyboard>/upArrow", InputCommand.Up);
-            Bind("<Keyboard>/downArrow", InputCommand.Down);
-            Bind("<Keyboard>/leftArrow", InputCommand.Left);
-            Bind("<Keyboard>/rightArrow", InputCommand.Right);
-            Bind("<Keyboard>/space", InputCommand.Flip);
-            Bind("<Keyboard>/r", InputCommand.Restart);
+            Bind("<Keyboard>/upArrow", AppInput.Up);
+            Bind("<Keyboard>/downArrow", AppInput.Down);
+            Bind("<Keyboard>/leftArrow", AppInput.Left);
+            Bind("<Keyboard>/rightArrow", AppInput.Right);
+            Bind("<Keyboard>/space", AppInput.Confirm);
+            Bind("<Keyboard>/enter", AppInput.Confirm);
+            Bind("<Keyboard>/numpadEnter", AppInput.Confirm);
+            Bind("<Keyboard>/escape", AppInput.Back);
+            Bind("<Keyboard>/r", AppInput.Restart);
+            Bind("<Keyboard>/tab", AppInput.Settings);
 
             var click = new InputAction("Click", InputActionType.Button, "<Mouse>/leftButton");
             click.AddBinding("<Touchscreen>/primaryTouch/press");
@@ -100,9 +167,108 @@ namespace MemoryMatch.Unity
 
         void OnClick(InputAction.CallbackContext context)
         {
-            if (!(context.control.device is Pointer pointer)) return;
-            int index = CardAt(pointer.position.ReadValue());
-            if (index >= 0) pendingCommands.Enqueue(s => s.HandleClick(index));
+            if (!(context.control.device is Pointer pointer) || Camera.main == null) return;
+            Vector2 screenPoint = pointer.position.ReadValue();
+            Vector2 world = Camera.main.ScreenToWorldPoint(new Vector3(screenPoint.x, screenPoint.y, -Camera.main.transform.position.z));
+            pendingCommands.Enqueue(() => HandleClickAt(screenPoint, world));
+        }
+
+        bool SettingsAvailable => app.Screen == AppScreen.Title || app.Screen == AppScreen.Playing;
+        bool ResultShown => resultCard != null && resultCard.Visible;
+
+        void HandleClickAt(Vector2 screenPoint, Vector2 world)
+        {
+            if (settingsPanel != null && SettingsAvailable)
+            {
+                if (settingsPanel.HitTab(world))
+                {
+                    ToggleSettings();
+                    return;
+                }
+                int option = settingsPanel.OptionAt(world);
+                if (option >= 0)
+                {
+                    if (app.Screen == AppScreen.Playing) session.HandleSettingsClick(option);
+                    else sharedSettings.SelectAt(option);
+                    return;
+                }
+                if (settingsPanel.Covers(world)) return;
+            }
+            if (app.Screen != AppScreen.Playing)
+            {
+                int row = menuView != null ? menuView.RowAt(world) : -1;
+                if (row >= 0) Apply(app.Click(row, false), AppInput.Confirm);
+                return;
+            }
+            if (ResultShown)
+            {
+                int option = resultCard.OptionAt(world);
+                if (option >= 0) Apply(app.Click(option, true), AppInput.Confirm);
+                return;
+            }
+            int index = CardAt(screenPoint);
+            if (index >= 0) session.HandleClick(index);
+        }
+
+        void ToggleSettings()
+        {
+            if (app.Screen == AppScreen.Playing) session.HandleInput(InputCommand.ToggleSettings);
+            else sharedSettings.Toggle();
+        }
+
+        /// <summary>Keys go to the open settings screen first, then to the screen flow (004 research R1).</summary>
+        void HandleKey(AppInput input)
+        {
+            if (sharedSettings.IsOpen && SettingsAvailable)
+            {
+                if (app.Screen == AppScreen.Playing)
+                {
+                    session.HandleInput(input == AppInput.Back ? InputCommand.ToggleSettings : ToCommand(input));
+                    return;
+                }
+                switch (input)
+                {
+                    case AppInput.Up: sharedSettings.Move(-1); break;
+                    case AppInput.Down: sharedSettings.Move(1); break;
+                    case AppInput.Confirm: sharedSettings.Confirm(); break;
+                    case AppInput.Settings: case AppInput.Back: sharedSettings.Toggle(); break;
+                }
+                return;
+            }
+            Apply(app.Handle(input, ResultShown), input);
+        }
+
+        void Apply(AppAction action, AppInput input)
+        {
+            switch (action)
+            {
+                case AppAction.PassToGame: session.HandleInput(ToCommand(input)); break;
+                case AppAction.StartMatch:
+                    PlayerPrefs.SetString(MatchSetupKey, app.Setup.Serialize());
+                    PlayerPrefs.Save();
+                    NewMatch();
+                    break;
+                case AppAction.Restart: session.HandleInput(InputCommand.Restart); break;
+                case AppAction.QuitMatch:
+                    resultTimer = -1f;
+                    if (resultCard != null) resultCard.Hide();
+                    break;
+                case AppAction.OpenSettings: sharedSettings.Toggle(); break;
+            }
+        }
+
+        static InputCommand ToCommand(AppInput input)
+        {
+            switch (input)
+            {
+                case AppInput.Up: return InputCommand.Up;
+                case AppInput.Down: return InputCommand.Down;
+                case AppInput.Left: return InputCommand.Left;
+                case AppInput.Right: return InputCommand.Right;
+                case AppInput.Restart: return InputCommand.Restart;
+                case AppInput.Settings: return InputCommand.ToggleSettings;
+                default: return InputCommand.Flip;
+            }
         }
 
         /// <summary>Card index under a screen point, or -1. Hit-tests each card's place on the table.</summary>
@@ -142,8 +308,12 @@ namespace MemoryMatch.Unity
                 return;
             }
 
-            while (pendingCommands.Count > 0) pendingCommands.Dequeue()(session);
-            session.Tick(Time.deltaTime);
+            while (pendingCommands.Count > 0) pendingCommands.Dequeue()();
+
+            // Spectating speed and pause act on the game's time (004 research R3).
+            bool playing = app.Screen == AppScreen.Playing;
+            Time.timeScale = playing ? app.Setup.EffectiveSpeed : app.Screen == AppScreen.Paused ? 0f : 1f;
+            if (playing) session.Tick(Time.deltaTime);
 
             var now = Capture();
             foreach (var e in BoardEventDetector.Diff(previous, now)) Handle(e);
@@ -159,16 +329,117 @@ namespace MemoryMatch.Unity
                 }
             }
 
+            if (menuView != null) menuView.Show(app, sharedSettings.Mode);
+            if (settingsPanel != null) settingsPanel.gameObject.SetActive(SettingsAvailable);
+            if (resultCard != null && ResultShown) resultCard.SetSelection(app.Selection);
+            bool watching = app.Setup.AllCpu && (playing || app.Screen == AppScreen.Paused);
+            if (help != null) help.text = watching ? $"観戦中　×{app.Setup.EffectiveSpeed}　　·　　Esc　メニュー" : PlayHelp;
+
             Render();
+            RenderSakibare();
+            RenderHoryu();
+            RenderSettings();
             Publish();
+        }
+
+        /// <summary>Draws the settings screen and saves the choices when they change (002 FR-S09, 003 FR-H15〜FR-H17).</summary>
+        void RenderSettings()
+        {
+            var menu = session.Settings;
+            if (settingsPanel != null) settingsPanel.Set(menu.IsOpen, menu.Selection, menu.Mode, menu.ShowExpectation);
+            if (menu.Mode != savedMode || menu.ShowExpectation != savedShowExpectation)
+            {
+                savedMode = menu.Mode;
+                savedShowExpectation = menu.ShowExpectation;
+                PlayerPrefs.SetInt(CustomKey, (int)savedMode);
+                PlayerPrefs.SetInt(ShowExpectationKey, savedShowExpectation ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
+
+        /// <summary>
+        /// Draws the hold above the board (003 FR-H11〜FR-H14): hides 「残り N 組」 while it shows, pops on each
+        /// colour step, and plays the optional sounds. The final colour is never shown or logged before it is reached.
+        /// </summary>
+        void RenderHoryu()
+        {
+            bool active = session.IsHoryuActive;
+            if (session.HoryuCount != shownHoryuCount)
+            {
+                shownHoryuCount = session.HoryuCount;
+                horyuRestartCount = session.RestartCount;
+                shownHoryuColor = HoryuColor.White;
+                horyuSinceStart = horyuSinceRise = 0f;
+                lastEffect = $"Horyu {session.PendingIndex} {PlayerName(session.Game.CurrentPlayer)}";
+                effectCount++;
+                Play(horyuAppearSound);
+            }
+
+            if (active)
+            {
+                var color = session.HoryuColor;
+                if (color != shownHoryuColor)
+                {
+                    shownHoryuColor = color;
+                    horyuSinceRise = 0f;
+                    Play(horyuRiseSound);
+                }
+                horyuSinceStart += Time.deltaTime;
+                horyuSinceRise += Time.deltaTime;
+                if (horyuView != null) horyuView.Show(color, horyuSinceStart, horyuSinceRise, session.Settings.ShowExpectation);
+                if (info != null) info.gameObject.SetActive(false);
+            }
+            else
+            {
+                if (wasHoryuActive && session.HasLastHoryu && session.RestartCount == horyuRestartCount)
+                {
+                    lastEffect = $"HoryuEnd {session.LastHoryuColor} {session.LastHoryuCard} {PlayerName(session.LastHoryuPlayer)}";
+                    effectCount++;
+                }
+                if (horyuView != null) horyuView.Hide();
+                if (info != null) info.gameObject.SetActive(true);
+            }
+            wasHoryuActive = active;
+        }
+
+        void Play(AudioClip clip)
+        {
+            if (clip != null && audioSource != null) audioSource.PlayOneShot(clip);
+        }
+
+        /// <summary>Draws the running pre-notice (002 FR-S02) and starts its sound once (FR-S15).</summary>
+        void RenderSakibare()
+        {
+            if (session.SakibareCount != shownSakibareCount)
+            {
+                shownSakibareCount = session.SakibareCount;
+                lastEffect = $"Sakibare {session.LastSakibareKind} {session.LastSakibareCard} {PlayerName(session.LastSakibarePlayer)}";
+                effectCount++;
+                var clip = session.LastSakibareKind == SakibareKind.Puchun ? puchunSound : pokyunSound;
+                if (clip != null && audioSource != null) audioSource.PlayOneShot(clip);
+            }
+
+            bool puchun = session.IsSakibareActive && session.PendingKind == SakibareKind.Puchun;
+            bool pokyun = session.IsSakibareActive && session.PendingKind == SakibareKind.Pokyun;
+
+            if (sakibareView != null)
+            {
+                if (puchun) sakibareView.ShowPuchun(session.PendingElapsed);
+                else sakibareView.Hide();
+            }
+
+            int target = pokyun ? session.PendingIndex : -1;
+            if (glowingCard >= 0 && glowingCard != target && cards[glowingCard] != null) cards[glowingCard].HidePokyun();
+            glowingCard = target;
+            if (target >= 0 && cards[target] != null) cards[target].ShowPokyun(session.PendingElapsed);
         }
 
         BoardSnapshot Capture() => BoardSnapshot.From(session.Game, session.RestartCount);
 
-        void Bind(string binding, InputCommand command)
+        void Bind(string binding, AppInput input)
         {
-            var action = new InputAction(command.ToString(), InputActionType.Button, binding);
-            action.performed += _ => pendingCommands.Enqueue(s => s.HandleInput(command));
+            var action = new InputAction(binding, InputActionType.Button, binding);
+            action.performed += _ => pendingCommands.Enqueue(() => HandleKey(input));
             action.Enable();
             actions.Add(action);
         }
@@ -231,7 +502,7 @@ namespace MemoryMatch.Unity
         void LayoutSeats()
         {
             int count = session != null ? session.Game.Players.Count : 0;
-            float spacing = count <= 2 ? 8.0f : count == 3 ? 5.2f : 4.0f;
+            float spacing = count <= 2 ? 8.4f : count == 3 ? 6.0f : 4.7f;
             for (int i = 0; i < seats.Length; i++)
             {
                 if (seats[i] == null) continue;
@@ -265,7 +536,7 @@ namespace MemoryMatch.Unity
 
             if (turnLine != null && seats[rules.CurrentPlayer] != null)
             {
-                turnLine.MoveTo(seats[rules.CurrentPlayer].transform.position + new Vector3(0f, -0.88f, 0f));
+                turnLine.MoveTo(seats[rules.CurrentPlayer].transform.position + new Vector3(0f, -1.12f, 0f));
                 turnLine.SetVisible(!rules.IsFinished);
             }
 
@@ -323,6 +594,35 @@ namespace MemoryMatch.Unity
             foreach (var c in cards) if (c != null && c.IsMoving) moving++;
             cardsInMotion = moving;
             resultPanelVisible = resultCard != null && resultCard.Visible;
+
+            // 004 contracts/app-state.md
+            screen = app.Screen.ToString();
+            menuSelection = app.Selection;
+            var setup = app.Setup;
+            var used = new List<string>();
+            foreach (var kind in setup.Players()) used.Add(kind == PlayerKind.Human ? "H" : "C");
+            setupText = $"{setup.PlayerCount}|{string.Join(",", used)}|{setup.CpuLevel}|x{setup.EffectiveSpeed}";
+            spectating = setup.AllCpu && (app.Screen == AppScreen.Playing || app.Screen == AppScreen.Paused);
+            speed = setup.EffectiveSpeed;
+
+            // 002 contracts/sakibare-state.md. Whether the held card will match is never published (FR-S08).
+            sakibareRate = session.SakibareRate;
+            settingsOpen = session.Settings.IsOpen;
+            settingsSelection = session.Settings.Selection;
+            customMode = session.Settings.Mode.ToString();
+            showExpectation = session.Settings.ShowExpectation;
+            // 003 contracts/horyu-state.md: only the colour shown now; the final colour once the hold has ended.
+            horyuActive = session.IsHoryuActive;
+            horyuColor = horyuActive ? session.HoryuColor.ToString() : "";
+            horyuCount = session.HoryuCount;
+            lastHoryu = session.HasLastHoryu
+                ? $"{session.LastHoryuColor} {session.LastHoryuCard} {PlayerName(session.LastHoryuPlayer)}"
+                : "";
+            sakibareActive = session.IsSakibareActive;
+            sakibareCount = session.SakibareCount;
+            lastSakibare = session.SakibareCount == 0
+                ? ""
+                : $"{session.LastSakibareKind} {session.LastSakibareCard} {PlayerName(session.LastSakibarePlayer)}";
         }
 
         string PlayerName(int index) => $"P{index + 1}";

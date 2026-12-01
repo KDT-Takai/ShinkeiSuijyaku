@@ -11,9 +11,9 @@ namespace MemoryMatch.EditorTools
     {
         public const string ScenePath = "Assets/Scenes/MemoryMatch.unity";
 
-        const float SpacingX = 1.0f;
-        const float SpacingY = 1.4f;
-        const float BoardOffsetY = -1.0f;
+        const float SpacingX = 1.32f;
+        const float SpacingY = 1.8f;
+        const float BoardOffsetY = -1.5f;
 
         [MenuItem("MemoryMatch/Build Scene")]
         public static void Build()
@@ -27,6 +27,8 @@ namespace MemoryMatch.EditorTools
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = CardArt.FeltEdge;
             camera.transform.position = new Vector3(0f, 0f, -10f);
+            camera.gameObject.AddComponent<AudioListener>();
+            camera.gameObject.AddComponent<CameraFit>();
 
             TableView.Create();
             var game = new GameObject("Game").AddComponent<MemoryGame>();
@@ -47,19 +49,25 @@ namespace MemoryMatch.EditorTools
             var seats = new SeatView[MemoryRules.MaxPlayers];
             for (int i = 0; i < seats.Length; i++) seats[i] = SeatView.Create($"Seat_P{i + 1}", seatRoot);
 
-            var info = UiText.Create("Info", null, "", 30, TextAnchor.MiddleCenter, 5,
-                new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.7f), FontRole.Mincho);
-            info.transform.position = new Vector3(0f, 3.25f, 0f);
+            var info = UiText.Create("Info", null, "", 48, TextAnchor.MiddleCenter, 5,
+                new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.92f), FontRole.Mincho);
+            info.transform.position = new Vector3(0f, 2.62f, 0f);
 
-            var help = UiText.Create("Help", null, "Arrows: move   Space: flip   R: restart", 28, TextAnchor.LowerCenter, 5,
-                new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.5f));
-            help.transform.position = new Vector3(0f, -5.65f, 0f);
+            var help = UiText.Create("Help", null, "Arrows: move   Space: flip   R: restart", 40, TextAnchor.LowerCenter, 5,
+                new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.85f));
+            help.transform.position = new Vector3(0f, -5.78f, 0f);
 
             game.cards = cards;
             game.cursor = CursorView.Create();
             game.seats = seats;
             game.turnLine = TurnLine.Create();
             game.resultCard = ResultCardView.Create();
+            game.sakibareView = SakibareView.Create();
+            game.settingsPanel = SettingsPanelView.Create();
+            game.horyuView = HoryuView.Create();
+            game.menuView = MenuView.Create();
+            game.audioSource = game.gameObject.AddComponent<AudioSource>();
+            game.audioSource.playOnAwake = false;
             game.info = info;
             game.help = help;
 
