@@ -5,8 +5,10 @@ namespace MemoryMatch.Unity
 {
     /// <summary>
     /// The menu that slides out from the right edge of the screen while playing (007 FR-E02〜FR-E04).
-    /// Hidden until the mouse reaches the edge; stays out while the mouse is over it. Holds no rules: it only says
-    /// which item a world point hits.
+    /// Hidden until the mouse reaches the edge; stays out while the mouse is over it. While hidden, a small tab with
+    /// three gold lines stays at the edge so players can see where the menu is (no words, only the mark); it pulses
+    /// for a moment when a match starts and brightens as the mouse comes near. Holds no rules: it only says which
+    /// item a world point hits.
     /// </summary>
     public sealed class SideMenuView : MonoBehaviour
     {
@@ -17,6 +19,12 @@ namespace MemoryMatch.Unity
         /// <summary>Share of the screen width at the right edge that opens the menu.</summary>
         const float EdgeShare = 0.03f;
         const int Order = 110;
+        const float TabWidth = 0.72f;
+        const float TabHeight = 1.5f;
+        // How much of the tab shows on screen; the rest hangs off the edge, so only its left corners are round.
+        const float TabVisible = 0.56f;
+        const float NearDistance = 2.2f;
+        const float IntroSeconds = 2.6f;
 
         static readonly string[] Names = { "ルール", "やり直す", "タイトルへ" };
         static readonly Color Felt = new Color(0.06f, 0.15f, 0.11f, 0.95f);
@@ -25,11 +33,19 @@ namespace MemoryMatch.Unity
         public SpriteRenderer edge;
         public RoundRect highlight;
         public TextMesh[] labels = new TextMesh[ItemCount];
+        public Transform tab;
+        public RoundRect tabFill;
+        public RoundRect tabLine;
+        public SpriteRenderer[] tabBars = new SpriteRenderer[3];
 
         // 0 = hidden, 1 = fully out.
         float shown;
         bool open;
         int hover = -1;
+        // Seconds since the menu became usable (a match started); drives the pulse of the tab.
+        float intro = IntroSeconds;
+        bool wasAllowed;
+        float glow;
 
         /// <summary>Whether the menu is (or is becoming) out.</summary>
         public bool IsOpen => open;
@@ -57,11 +73,14 @@ namespace MemoryMatch.Unity
                 float x = pointer.Value.x;
                 bool atEdge = x >= right - Mathf.Max(0.25f, halfWidth * 2f * EdgeShare);
                 bool overPanel = open && x >= right - Width;
-                open = atEdge || overPanel;
+                bool overTab = x >= right - TabVisible && Mathf.Abs(pointer.Value.y - cam.transform.position.y) <= TabHeight / 2f;
+                open = atEdge || overPanel || overTab;
             }
 
             float step = Time.unscaledDeltaTime / SlideSeconds;
             shown = Mathf.Clamp01(shown + (open ? step : -step));
+            TickTab(allowed, pointer, cam, right);
+
             gameObject.SetActive(shown > 0f);
             if (shown <= 0f)
             {
@@ -83,11 +102,37 @@ namespace MemoryMatch.Unity
             }
         }
 
+        void TickTab(bool allowed, Vector2? pointer, Camera cam, float right)
+        {
+            // The menu itself starts inactive, so its Awake may not have run yet.
+            if (tabBars[0].sprite == null) foreach (var bar in tabBars) bar.sprite = CardArt.Pixel;
+            if (allowed && !wasAllowed) intro = 0f;
+            wasAllowed = allowed;
+            float fade = allowed ? 1f - Ease.OutCubic(shown) : 0f;
+            tab.gameObject.SetActive(fade > 0f);
+            if (fade <= 0f) return;
+
+            intro += Time.unscaledDeltaTime;
+            float target = 0f;
+            if (pointer != null) target = Mathf.Clamp01(1f - (right - pointer.Value.x) / NearDistance);
+            // Two soft pulses right after the match starts.
+            if (intro < IntroSeconds) target = Mathf.Max(target, Mathf.Sin(intro / IntroSeconds * Mathf.PI * 4f - Mathf.PI / 2f) * 0.5f + 0.5f);
+            glow = Mathf.MoveTowards(glow, target, Time.unscaledDeltaTime * 4f);
+
+            float peek = 0.1f * glow;
+            tab.position = new Vector3(right - TabVisible - peek + TabWidth / 2f, cam.transform.position.y, -2f);
+            tabFill.Color = Deco.WithAlpha(Felt, 0.95f * fade);
+            tabLine.Color = Deco.WithAlpha(CardArt.Gold, Mathf.Lerp(0.45f, 1f, glow) * fade);
+            foreach (var bar in tabBars) bar.color = Deco.WithAlpha(CardArt.Gold, Mathf.Lerp(0.6f, 1f, glow) * fade);
+        }
+
         /// <summary>Hides at once (a new match, the title).</summary>
         public void Close()
         {
             open = false;
             shown = 0f;
+            wasAllowed = false;
+            tab.gameObject.SetActive(false);
             gameObject.SetActive(false);
         }
 
@@ -129,6 +174,17 @@ namespace MemoryMatch.Unity
                     CardArt.TextSoft, FontRole.Mincho);
                 view.labels[i].transform.localPosition = new Vector3(0f, ItemY(i), 0f);
             }
+            view.tab = new GameObject("SideMenuTab").transform;
+            view.tabFill = RoundRect.Create("Fill", view.tab, Felt, Order, false, TabWidth, TabHeight);
+            view.tabLine = RoundRect.Create("Line", view.tab, CardArt.Gold, Order + 1, true, TabWidth, TabHeight);
+            float barX = -TabWidth / 2f + TabVisible / 2f;
+            for (int i = 0; i < view.tabBars.Length; i++)
+            {
+                view.tabBars[i] = UiText.Sprite($"Bar{i}", view.tab, null, CardArt.Gold, Order + 1);
+                view.tabBars[i].transform.localPosition = new Vector3(barX, (1 - i) * 0.16f, 0f);
+                view.tabBars[i].transform.localScale = new Vector3(0.26f, 0.035f, 1f);
+            }
+            view.tab.gameObject.SetActive(false);
             go.SetActive(false);
             return view;
         }
