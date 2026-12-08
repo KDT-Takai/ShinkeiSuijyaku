@@ -18,7 +18,6 @@ namespace MemoryMatch.Unity
         /// <summary>The last match setup (004 FR-T06).</summary>
         public const string MatchSetupKey = "MemoryMatch.MatchSetup";
 
-        const string PlayHelp = "矢印キー　移動　　·　　Space／クリック　めくる　　·　　R　やり直し　　·　　Esc　メニュー";
 
         [Header("Setup（人数・席・CPU の強さはタイトルの「はじめる」で選ぶ。シード固定は検証用）")]
         public bool useFixedSeed;
@@ -31,7 +30,6 @@ namespace MemoryMatch.Unity
         public TurnLine turnLine;
         public ResultCardView resultCard;
         public TextMesh info;
-        public TextMesh help;
         public MenuView menuView;
         public MenuButtonView menuButton;
 
@@ -277,8 +275,6 @@ namespace MemoryMatch.Unity
             if (menuView != null) menuView.Show(app);
             if (menuButton != null) menuButton.Show(playing && !ResultShown, menuButtonHover);
             if (resultCard != null && ResultShown) resultCard.SetSelection(app.Selection);
-            bool watching = app.Setup.AllCpu && (playing || app.Screen == AppScreen.Paused);
-            if (help != null) help.text = watching ? $"観戦中　×{app.Setup.EffectiveSpeed}　　·　　Esc　メニュー" : PlayHelp;
 
             Render();
             Publish();

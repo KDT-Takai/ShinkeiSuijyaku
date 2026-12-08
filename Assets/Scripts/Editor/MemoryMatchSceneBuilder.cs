@@ -53,10 +53,6 @@ namespace MemoryMatch.EditorTools
                 new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.92f), FontRole.Mincho);
             info.transform.position = new Vector3(0f, 2.62f, 0f);
 
-            var help = UiText.Create("Help", null, "Arrows: move   Space: flip   R: restart", 40, TextAnchor.LowerCenter, 5,
-                new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.85f));
-            help.transform.position = new Vector3(0f, -5.78f, 0f);
-
             game.cards = cards;
             game.cursor = CursorView.Create();
             game.seats = seats;
@@ -65,7 +61,6 @@ namespace MemoryMatch.EditorTools
             game.menuView = MenuView.Create();
             game.menuButton = MenuButtonView.Create();
             game.info = info;
-            game.help = help;
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

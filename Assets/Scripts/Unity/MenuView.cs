@@ -35,7 +35,6 @@ namespace MemoryMatch.Unity
         public TextMesh suits;
         public TextMesh heading;
         public TextMesh body;
-        public TextMesh footer;
         public SpriteRenderer highlight;
         public TextMesh[] labels = new TextMesh[MaxRows];
         public TextMesh[] values = new TextMesh[MaxRows];
@@ -80,29 +79,24 @@ namespace MemoryMatch.Unity
             {
                 case AppScreen.Title:
                     SetRows(TitleItems, null, -0.9f, flow.Selection);
-                    footer.text = "上下キー　選ぶ　　·　　Enter／Space／クリック　決定";
                     break;
                 case AppScreen.Setup:
                     heading.text = "対戦の設定";
                     heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
                     ShowSetup(flow);
-                    footer.text = "上下　選ぶ　　·　　左右／‹ › をクリック　変える　　·　　Enter　決定　　·　　Esc　もどる";
                     break;
                 case AppScreen.HowTo:
                     heading.text = "あそびかた";
                     heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
                     body.text = HowToText;
                     SetRows(BackItem, null, -4.3f, 0);
-                    footer.text = "Enter／Esc／クリック　もどる";
                     break;
                 case AppScreen.Paused:
                     heading.text = "一時停止";
                     heading.transform.localPosition = new Vector3(0f, 2.2f, 0f);
                     SetRows(PauseItems, null, 0.9f, flow.Selection);
-                    footer.text = "Esc　つづける　　·　　クリック　決定";
                     break;
             }
-            footer.transform.localPosition = new Vector3(0f, paused ? -2.9f : -5.3f, 0f);
         }
 
         void ShowSetup(AppFlow flow)
@@ -230,8 +224,6 @@ namespace MemoryMatch.Unity
             view.body = UiText.Create("Body", go.transform, "", 40, TextAnchor.UpperCenter, Order + 3, CardArt.TextSoft);
             view.body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
             view.body.lineSpacing = 1.2f;
-            view.footer = UiText.Create("Footer", go.transform, "", 38, TextAnchor.MiddleCenter, Order + 3,
-                new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.85f));
 
             view.highlight = UiText.Sprite("Highlight", go.transform, null, new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.16f), Order + 2);
             for (int i = 0; i < MaxRows; i++)
