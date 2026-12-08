@@ -19,8 +19,10 @@ namespace MemoryMatch.Unity
 
         public SpriteRenderer cover;
         public SpriteRenderer dim;
-        public SpriteRenderer panel;
-        public SpriteRenderer panelEdge;
+        public FramedPanel panel;
+        // A gold hairline with a diamond in the middle, under the heading.
+        public Transform ornament;
+        public SpriteRenderer[] ornamentLines = new SpriteRenderer[2];
         public TextMesh title;
         public TextMesh subtitle;
         public TextMesh suits;
@@ -29,7 +31,7 @@ namespace MemoryMatch.Unity
         public RulesView rules;
         public TitleView choices;
         public SetupView setup;
-        public SpriteRenderer highlight;
+        public RoundRect highlight;
         public TextMesh[] labels = new TextMesh[MaxRows];
         public TextMesh[] values = new TextMesh[MaxRows];
 
@@ -43,7 +45,7 @@ namespace MemoryMatch.Unity
         void Awake()
         {
             cover.sprite = CardArt.Felt;
-            foreach (var r in new[] { dim, panel, panelEdge, highlight }) r.sprite = CardArt.Pixel;
+            foreach (var r in new[] { dim, ornamentLines[0], ornamentLines[1] }) r.sprite = CardArt.Pixel;
         }
 
         public void Hide() => gameObject.SetActive(false);
@@ -65,11 +67,10 @@ namespace MemoryMatch.Unity
             bool overTable = paused || (onRules && !flow.RulesFromTitle);
             cover.enabled = !overTable;
             dim.enabled = overTable;
-            panel.enabled = panelEdge.enabled = paused || onRules;
+            panel.gameObject.SetActive(paused || onRules);
             panel.transform.localPosition = new Vector3(0f, onRules ? 0f : 0.2f, 0f);
-            panel.transform.localScale = onRules ? new Vector3(19.6f, 11.4f, 1f) : new Vector3(6.4f, 6.4f, 1f);
-            panelEdge.transform.localPosition = new Vector3(0f, onRules ? 5.7f : 3.4f, 0f);
-            panelEdge.transform.localScale = new Vector3(onRules ? 19.6f : 6.4f, 0.03f, 1f);
+            if (onRules) panel.Layout(19.6f, 11.4f);
+            else panel.Layout(6.4f, 6.4f);
             if (onRules) rules.Show(flow.RulesMode, flow.RulesFromTitle);
             else rules.Hide();
             if (flow.Screen == AppScreen.Title) choices.Show(flow.Selection);
@@ -82,6 +83,7 @@ namespace MemoryMatch.Unity
             heading.gameObject.SetActive(flow.Screen != AppScreen.Title && !flow.RulesFromTitle);
             body.gameObject.SetActive(false);
 
+            ornament.gameObject.SetActive(flow.Screen == AppScreen.Setup || paused);
             switch (flow.Screen)
             {
                 case AppScreen.Title:
@@ -90,6 +92,7 @@ namespace MemoryMatch.Unity
                 case AppScreen.Setup:
                     heading.text = flow.Mode == GameMode.Poker ? "ポーカー衰弱" : "クラシック";
                     heading.transform.localPosition = new Vector3(0f, setup.HeadingY, 0f);
+                    ornament.localPosition = new Vector3(0f, setup.HeadingY - 0.65f, 0f);
                     SetRows(new string[0], null, 0f, 0);
                     break;
                 case AppScreen.Rules:
@@ -99,7 +102,8 @@ namespace MemoryMatch.Unity
                     break;
                 case AppScreen.Paused:
                     heading.text = "一時停止";
-                    heading.transform.localPosition = new Vector3(0f, 2.2f, 0f);
+                    heading.transform.localPosition = new Vector3(0f, 2.45f, 0f);
+                    ornament.localPosition = new Vector3(0f, 1.8f, 0f);
                     SetRows(PauseItems, null, 0.9f, flow.Selection);
                     break;
             }
@@ -123,7 +127,7 @@ namespace MemoryMatch.Unity
                 labels[i].text = names[i];
                 labels[i].anchor = isValue ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
                 labels[i].transform.localPosition = new Vector3(isValue ? -3.2f : 0f, y, 0f);
-                labels[i].color = selected ? (Color)CardArt.Gold : CardArt.TextSoft;
+                labels[i].color = selected ? (isValue ? (Color)CardArt.Gold : CardArt.Ink) : CardArt.TextSoft;
                 if (isValue)
                 {
                     values[i].text = vals[i];
@@ -134,8 +138,8 @@ namespace MemoryMatch.Unity
             highlight.gameObject.SetActive(names.Length > 0);
             if (names.Length > 0)
             {
-                highlight.transform.localPosition = new Vector3(0f, RowY(Mathf.Clamp(selection, 0, names.Length - 1)), 0f);
-                highlight.transform.localScale = new Vector3(twoColumns ? 8.4f : 5.0f, RowStep - 0.1f, 1f);
+                // The chosen row is an ivory chip, like a card turned face up.
+                highlight.Place(0f, RowY(Mathf.Clamp(selection, 0, names.Length - 1)), twoColumns ? 8.4f : 4.4f, RowStep - 0.12f);
             }
         }
 
@@ -196,13 +200,20 @@ namespace MemoryMatch.Unity
             var view = go.AddComponent<MenuView>();
             view.cover = UiText.Sprite("Cover", go.transform, null, Color.white, Order);
             view.dim = UiText.Sprite("Dim", go.transform, null, new Color(0f, 0f, 0f, 0.6f), Order);
-            var felt = new Color(0.07f, 0.17f, 0.13f, 0.97f);
-            view.panel = UiText.Sprite("Panel", go.transform, null, felt, Order + 1);
+            view.panel = FramedPanel.Create("Panel", go.transform, Order + 1, "♠");
             view.panel.transform.localPosition = new Vector3(0f, 0.2f, 0f);
-            view.panel.transform.localScale = new Vector3(6.4f, 6.4f, 1f);
-            view.panelEdge = UiText.Sprite("PanelEdge", go.transform, null, CardArt.Gold, Order + 1);
-            view.panelEdge.transform.localPosition = new Vector3(0f, 3.4f, 0f);
-            view.panelEdge.transform.localScale = new Vector3(6.4f, 0.03f, 1f);
+            view.panel.Layout(6.4f, 6.4f);
+            view.panel.gameObject.SetActive(false);
+
+            view.ornament = new GameObject("Ornament").transform;
+            view.ornament.SetParent(go.transform, false);
+            for (int i = 0; i < 2; i++)
+            {
+                view.ornamentLines[i] = UiText.Sprite($"Line{i}", view.ornament, null, Deco.GoldDim, Order + 3);
+                view.ornamentLines[i].transform.localPosition = new Vector3(i == 0 ? -1.05f : 1.05f, 0f, 0f);
+                view.ornamentLines[i].transform.localScale = new Vector3(1.6f, 0.025f, 1f);
+            }
+            UiText.Create("Diamond", view.ornament, "♦", 40, TextAnchor.MiddleCenter, Order + 3, CardArt.Gold);
 
             view.title = UiText.Create("Title", go.transform, "神経衰弱", 200, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
             view.title.transform.localPosition = new Vector3(0f, 4.15f, 0f);
@@ -214,7 +225,7 @@ namespace MemoryMatch.Unity
             view.suits.transform.localPosition = new Vector3(0f, 0.75f, 0f);
 
             view.heading = UiText.Create("Heading", go.transform, "", 80, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
-            view.body = UiText.Create("Body", go.transform, "", 38, TextAnchor.UpperCenter, Order + 3, CardArt.TextSoft);
+            view.body = UiText.Create("Body", go.transform, "", 38, TextAnchor.UpperCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
             view.body.richText = true;
 
             view.rules = RulesView.Create(go.transform);
@@ -223,12 +234,12 @@ namespace MemoryMatch.Unity
             view.body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
             view.body.lineSpacing = 1.2f;
 
-            view.highlight = UiText.Sprite("Highlight", go.transform, null, new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.16f), Order + 2);
+            view.highlight = RoundRect.Create("Highlight", go.transform, CardArt.Ivory, Order + 2, false);
             for (int i = 0; i < MaxRows; i++)
             {
-                view.labels[i] = UiText.Create($"Row{i}", go.transform, "", 56, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft);
+                view.labels[i] = UiText.Create($"Row{i}", go.transform, "", 58, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
                 view.labels[i].richText = true;
-                view.values[i] = UiText.Create($"Value{i}", go.transform, "", 56, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft);
+                view.values[i] = UiText.Create($"Value{i}", go.transform, "", 56, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
             }
             go.SetActive(false);
             return view;

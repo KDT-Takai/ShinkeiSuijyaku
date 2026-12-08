@@ -153,7 +153,7 @@ namespace MemoryMatch.Unity
             var go = new GameObject("Rules");
             go.transform.SetParent(parent, false);
             var view = go.AddComponent<RulesView>();
-            view.intro = UiText.Create("Intro", go.transform, "", 52, TextAnchor.UpperCenter, Order, CardArt.TextSoft);
+            view.intro = UiText.Create("Intro", go.transform, "", 52, TextAnchor.UpperCenter, Order, CardArt.TextSoft, FontRole.Mincho);
             view.intro.transform.localPosition = new Vector3(0f, 4.35f, 0f);
             view.intro.lineSpacing = 1.25f;
             for (int t = 0; t < 2; t++)
@@ -166,7 +166,7 @@ namespace MemoryMatch.Unity
             for (int i = 0; i < MaxRows; i++)
             {
                 view.titles[i] = UiText.Create($"Title{i}", go.transform, "", 68, TextAnchor.MiddleLeft, Order, CardArt.Gold, FontRole.Mincho);
-                view.details[i] = UiText.Create($"Detail{i}", go.transform, "", 54, TextAnchor.MiddleLeft, Order, CardArt.TextSoft);
+                view.details[i] = UiText.Create($"Detail{i}", go.transform, "", 54, TextAnchor.MiddleLeft, Order, CardArt.TextSoft, FontRole.Mincho);
             }
             for (int i = 0; i < view.cards.Length; i++)
             {

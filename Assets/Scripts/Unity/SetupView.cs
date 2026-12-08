@@ -24,26 +24,23 @@ namespace MemoryMatch.Unity
         const float StartHeight = 0.86f;
 
         static readonly string[] LevelNames = { "弱い", "普通", "強い" };
-        static readonly Color PanelColor = new Color(0.05f, 0.13f, 0.10f, 0.92f);
-        static readonly Color FrameColor = new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.25f);
-        static readonly Color OptionIdle = new Color(1f, 1f, 1f, 0.06f);
-        static readonly Color RowFocus = new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.08f);
-        static readonly Color Ink = new Color(0.08f, 0.1f, 0.09f, 1f);
-        static readonly Color SoftDim = new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.7f);
+        static readonly Color RowFocus = new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.07f);
+        static readonly Color Ink = CardArt.Ink;
+        static readonly Color SoftDim = Deco.SoftDim;
 
-        public SpriteRenderer frame;
-        public SpriteRenderer panel;
-        public SpriteRenderer focus;
-        public SpriteRenderer marker;
+        public FramedPanel panel;
+        public RoundRect focus;
+        public TextMesh marker;
         public TextMesh[] labels = new TextMesh[MaxRows];
-        public SpriteRenderer[] chips = new SpriteRenderer[MaxRows];
-        public SpriteRenderer[] options = new SpriteRenderer[MaxRows * MaxOptions];
+        public RoundRect[] chips = new RoundRect[MaxRows];
+        public RoundRect[] options = new RoundRect[MaxRows * MaxOptions];
+        public RoundRect[] optionLines = new RoundRect[MaxRows * MaxOptions];
         public TextMesh[] optionTexts = new TextMesh[MaxRows * MaxOptions];
-        public SpriteRenderer startFrame;
-        public SpriteRenderer startFill;
+        public RoundRect startLine;
+        public RoundRect startFill;
         public TextMesh startText;
+        public RoundRect backFill;
         public TextMesh backText;
-        public SpriteRenderer backLine;
 
         // Layout of what is on screen, for hit tests.
         float top;
@@ -51,13 +48,6 @@ namespace MemoryMatch.Unity
         int startRow = -1;
         int backRow = -1;
         readonly int[] optionCounts = new int[MaxRows];
-
-        void Awake()
-        {
-            foreach (var r in new[] { frame, panel, focus, marker, startFrame, startFill, backLine }) r.sprite = CardArt.Pixel;
-            foreach (var r in chips) r.sprite = CardArt.Pixel;
-            foreach (var r in options) r.sprite = CardArt.Pixel;
-        }
 
         /// <summary>Where the screen heading goes: just above the panel, which is centred on screen.</summary>
         public float HeadingY { get; private set; } = 4.7f;
@@ -72,14 +62,13 @@ namespace MemoryMatch.Unity
             rowCount = rows.Count;
             int valueRows = rowCount - 2;
             // Panel holds the value rows, then a gap, the start button and もどる.
-            float height = valueRows * RowStep + 2.6f;
+            float height = valueRows * RowStep + 2.85f;
             float panelTop = -0.4f + height / 2f;
-            HeadingY = panelTop + 0.85f;
-            top = panelTop - 0.75f;
+            HeadingY = panelTop + 1.25f;
+            top = panelTop - 0.98f;
             float centerY = panelTop - height / 2f;
-            panel.transform.localPosition = frame.transform.localPosition = new Vector3(0f, centerY, 0f);
-            panel.transform.localScale = new Vector3(PanelWidth, height, 1f);
-            frame.transform.localScale = new Vector3(PanelWidth + 0.07f, height + 0.07f, 1f);
+            panel.transform.localPosition = new Vector3(0f, centerY, 0f);
+            panel.Layout(PanelWidth, height);
 
             int selected = flow.Selection;
             startRow = backRow = -1;
@@ -88,12 +77,13 @@ namespace MemoryMatch.Unity
                 var row = i < rowCount ? rows[i] : SetupRow.Back;
                 bool valueRow = i < rowCount && row != SetupRow.Start && row != SetupRow.Back;
                 labels[i].gameObject.SetActive(valueRow);
-                chips[i].enabled = false;
+                chips[i].gameObject.SetActive(false);
                 optionCounts[i] = valueRow ? flow.OptionCount(row) : 0;
                 for (int o = 0; o < MaxOptions; o++)
                 {
                     bool used = o < optionCounts[i];
                     options[i * MaxOptions + o].gameObject.SetActive(used);
+                    optionLines[i * MaxOptions + o].gameObject.SetActive(used);
                     optionTexts[i * MaxOptions + o].gameObject.SetActive(used);
                 }
                 if (i < rowCount && row == SetupRow.Start) startRow = i;
@@ -108,8 +98,8 @@ namespace MemoryMatch.Unity
                 labels[i].transform.localPosition = new Vector3(LabelX, y, 0f);
                 if (row >= SetupRow.Seat1 && row <= SetupRow.Seat4)
                 {
-                    chips[i].enabled = true;
-                    chips[i].color = Palette.Players[row - SetupRow.Seat1];
+                    chips[i].gameObject.SetActive(true);
+                    chips[i].Color = Palette.Players[row - SetupRow.Seat1];
                     chips[i].transform.localPosition = new Vector3(LabelX + 0.2f, y, 0f);
                     labels[i].transform.localPosition = new Vector3(LabelX + 0.65f, y, 0f);
                 }
@@ -123,9 +113,12 @@ namespace MemoryMatch.Unity
                     var text = optionTexts[i * MaxOptions + o];
                     float x = OptionX(o, count);
                     bool chosen = o == current;
-                    seg.transform.localPosition = new Vector3(x, y, 0f);
-                    seg.transform.localScale = new Vector3(width, RowHeight - 0.12f, 1f);
-                    seg.color = chosen ? (Color)CardArt.Gold : OptionIdle;
+                    // The chosen value is an ivory chip, like a card turned face up; the rest are hairline outlines.
+                    seg.Place(x, y, width, RowHeight - 0.1f);
+                    seg.Color = chosen ? CardArt.Ivory : Color.clear;
+                    var line = optionLines[i * MaxOptions + o];
+                    line.Place(x, y, width, RowHeight - 0.1f);
+                    line.Color = chosen ? Color.clear : on ? Deco.GoldDim : Deco.GoldFaint;
                     text.text = OptionName(row, o, setup);
                     text.color = chosen ? Ink : on ? CardArt.TextSoft : SoftDim;
                     text.transform.localPosition = new Vector3(x, y, 0f);
@@ -134,29 +127,31 @@ namespace MemoryMatch.Unity
 
             // Focus band and marker on the selected value row.
             bool focusValue = selected >= 0 && selected < rowCount && selected != startRow && selected != backRow;
-            focus.enabled = marker.enabled = focusValue;
+            focus.gameObject.SetActive(focusValue);
+            marker.gameObject.SetActive(focusValue);
             if (focusValue)
             {
-                focus.transform.localPosition = new Vector3(0f, RowY(selected), 0f);
-                focus.transform.localScale = new Vector3(PanelWidth - 0.4f, RowHeight, 1f);
-                marker.transform.localPosition = new Vector3(-PanelWidth / 2f + 0.2f, RowY(selected), 0f);
+                focus.Place(0f, RowY(selected), PanelWidth - 0.5f, RowHeight + 0.04f);
+                marker.transform.localPosition = new Vector3(-PanelWidth / 2f + 0.5f, RowY(selected), 0f);
             }
 
-            // Start button: gold frame, filled when selected.
+            // Start: a gold-lined button that turns into an ivory card when chosen.
             float startY = RowY(startRow) - 0.35f;
             bool onStart = selected == startRow;
-            startFrame.transform.localPosition = startFill.transform.localPosition = new Vector3(0f, startY, 0f);
-            startFill.color = onStart ? (Color)CardArt.Gold : PanelColor;
+            startLine.Place(0f, startY, StartWidth, StartHeight);
+            startFill.Place(0f, startY, StartWidth, StartHeight);
+            startLine.Color = onStart ? Color.clear : (Color)CardArt.Gold;
+            startFill.Color = onStart ? CardArt.Ivory : Color.clear;
             startText.text = setup.Solo ? "ひとりではじめる" : setup.AllCpu ? "観戦をはじめる" : "対戦をはじめる";
             startText.color = onStart ? Ink : (Color)CardArt.Gold;
             startText.transform.localPosition = new Vector3(0f, startY, 0f);
 
             float backY = startY - 1.05f;
             bool onBack = selected == backRow;
-            backText.color = onBack ? (Color)CardArt.Gold : SoftDim;
+            backText.color = onBack ? Ink : SoftDim;
             backText.transform.localPosition = new Vector3(0f, backY, 0f);
-            backLine.enabled = onBack;
-            backLine.transform.localPosition = new Vector3(0f, backY - 0.36f, 0f);
+            backFill.Place(0f, backY, 2.6f, 0.66f);
+            backFill.Color = onBack ? CardArt.Ivory : Color.clear;
         }
 
         static string LabelFor(SetupRow row)
@@ -228,34 +223,29 @@ namespace MemoryMatch.Unity
             var go = new GameObject("Setup");
             go.transform.SetParent(parent, false);
             var view = go.AddComponent<SetupView>();
-            view.frame = UiText.Sprite("Frame", go.transform, null, FrameColor, Order);
-            view.panel = UiText.Sprite("Panel", go.transform, null, PanelColor, Order + 1);
-            view.focus = UiText.Sprite("Focus", go.transform, null, RowFocus, Order + 2);
-            view.marker = UiText.Sprite("Marker", go.transform, null, CardArt.Gold, Order + 3);
-            view.marker.transform.localScale = new Vector3(0.06f, RowHeight - 0.2f, 1f);
+            view.panel = FramedPanel.Create("Panel", go.transform, Order, "♦", true);
+            view.focus = RoundRect.Create("Focus", go.transform, RowFocus, Order + 2, false);
+            view.marker = UiText.Create("Marker", go.transform, "♦", 34, TextAnchor.MiddleCenter, Order + 4, CardArt.Gold);
             for (int i = 0; i < MaxRows; i++)
             {
                 view.labels[i] = UiText.Create($"Label{i}", go.transform, "", 60, TextAnchor.MiddleLeft, Order + 4,
                     CardArt.TextSoft, FontRole.Mincho);
-                view.chips[i] = UiText.Sprite($"Chip{i}", go.transform, null, Color.white, Order + 4);
-                view.chips[i].transform.localScale = new Vector3(0.32f, 0.32f, 1f);
+                view.chips[i] = RoundRect.Create($"Chip{i}", go.transform, Color.white, Order + 4, false, 0.44f, 0.44f);
                 for (int o = 0; o < MaxOptions; o++)
                 {
-                    view.options[i * MaxOptions + o] = UiText.Sprite($"Option{i}_{o}", go.transform, null, OptionIdle, Order + 3);
-                    view.optionTexts[i * MaxOptions + o] = UiText.Create($"OptionText{i}_{o}", go.transform, "", 52,
-                        TextAnchor.MiddleCenter, Order + 4, CardArt.TextSoft);
+                    view.options[i * MaxOptions + o] = RoundRect.Create($"Option{i}_{o}", go.transform, Color.clear, Order + 3, false);
+                    view.optionLines[i * MaxOptions + o] = RoundRect.Create($"OptionLine{i}_{o}", go.transform, Deco.GoldFaint, Order + 3, true);
+                    view.optionTexts[i * MaxOptions + o] = UiText.Create($"OptionText{i}_{o}", go.transform, "", 54,
+                        TextAnchor.MiddleCenter, Order + 4, CardArt.TextSoft, FontRole.Mincho);
                 }
             }
-            view.startFrame = UiText.Sprite("StartFrame", go.transform, null, CardArt.Gold, Order + 2);
-            view.startFrame.transform.localScale = new Vector3(StartWidth + 0.07f, StartHeight + 0.07f, 1f);
-            view.startFill = UiText.Sprite("StartFill", go.transform, null, PanelColor, Order + 3);
-            view.startFill.transform.localScale = new Vector3(StartWidth, StartHeight, 1f);
+            view.startLine = RoundRect.Create("StartLine", go.transform, CardArt.Gold, Order + 3, true, StartWidth, StartHeight);
+            view.startFill = RoundRect.Create("StartFill", go.transform, Color.clear, Order + 3, false, StartWidth, StartHeight);
             view.startText = UiText.Create("StartText", go.transform, "", 64, TextAnchor.MiddleCenter, Order + 4,
                 CardArt.Gold, FontRole.Mincho);
-            view.backText = UiText.Create("BackText", go.transform, "もどる", 56, TextAnchor.MiddleCenter, Order + 4,
+            view.backFill = RoundRect.Create("BackFill", go.transform, Color.clear, Order + 3, false);
+            view.backText = UiText.Create("BackText", go.transform, "もどる", 54, TextAnchor.MiddleCenter, Order + 4,
                 CardArt.TextSoft, FontRole.Mincho);
-            view.backLine = UiText.Sprite("BackLine", go.transform, null, CardArt.Gold, Order + 4);
-            view.backLine.transform.localScale = new Vector3(1.5f, 0.035f, 1f);
             go.SetActive(false);
             return view;
         }

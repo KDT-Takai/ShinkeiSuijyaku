@@ -23,7 +23,7 @@ namespace MemoryMatch.Unity
 
         public SpriteRenderer panel;
         public SpriteRenderer edge;
-        public SpriteRenderer highlight;
+        public RoundRect highlight;
         public TextMesh[] labels = new TextMesh[ItemCount];
 
         // 0 = hidden, 1 = fully out.
@@ -38,7 +38,6 @@ namespace MemoryMatch.Unity
         {
             panel.sprite = CardArt.Pixel;
             edge.sprite = CardArt.Pixel;
-            highlight.sprite = CardArt.Pixel;
         }
 
         /// <summary>
@@ -77,10 +76,10 @@ namespace MemoryMatch.Unity
 
             hover = open && pointer != null ? ItemAt(pointer.Value) : -1;
             highlight.gameObject.SetActive(hover >= 0);
-            if (hover >= 0) highlight.transform.localPosition = new Vector3(0f, ItemY(hover), 0f);
+            if (hover >= 0) highlight.Place(0f, ItemY(hover), Width - 0.4f, ItemStep - 0.16f);
             for (int i = 0; i < ItemCount; i++)
             {
-                labels[i].color = i == hover ? (Color)CardArt.Gold : CardArt.TextSoft;
+                labels[i].color = i == hover ? CardArt.Ink : CardArt.TextSoft;
             }
         }
 
@@ -122,9 +121,8 @@ namespace MemoryMatch.Unity
             view.panel = UiText.Sprite("Panel", go.transform, null, Felt, Order);
             view.edge = UiText.Sprite("Edge", go.transform, null, CardArt.Gold, Order + 1);
             view.edge.transform.localPosition = new Vector3(-Width / 2f, 0f, 0f);
-            view.highlight = UiText.Sprite("Highlight", go.transform, null,
-                new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.16f), Order + 1);
-            view.highlight.transform.localScale = new Vector3(Width - 0.3f, ItemStep - 0.12f, 1f);
+            view.highlight = RoundRect.Create("Highlight", go.transform, CardArt.Ivory, Order + 1, false,
+                Width - 0.4f, ItemStep - 0.16f);
             for (int i = 0; i < ItemCount; i++)
             {
                 view.labels[i] = UiText.Create($"Item{i}", go.transform, Names[i], 54, TextAnchor.MiddleCenter, Order + 2,

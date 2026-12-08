@@ -17,7 +17,6 @@ namespace MemoryMatch.Unity
         const float PanelHeight = 4.9f;
         const float PanelStep = 5.4f;
         const float PanelY = -0.8f;
-        const float Edge = 0.035f;
         const float ArtY = 0.6f;
         const float CardScale = 0.78f;
         const int MaxCards = 5;
@@ -32,12 +31,9 @@ namespace MemoryMatch.Unity
             new[] { "", "", "", "HA" },
         };
 
-        static readonly Color PanelColor = new Color(0.05f, 0.13f, 0.10f, 0.92f);
-        static readonly Color FrameIdle = new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.25f);
-        static readonly Color CaptionIdle = new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.6f);
+        static readonly string[] Suits = { "♥", "♠", "♣" };
 
-        public SpriteRenderer[] frames = new SpriteRenderer[ItemCount];
-        public SpriteRenderer[] panels = new SpriteRenderer[ItemCount];
+        public FramedPanel[] panels = new FramedPanel[ItemCount];
         public TextMesh[] names = new TextMesh[ItemCount];
         public TextMesh[] captions = new TextMesh[ItemCount];
         public CardView[] cards = new CardView[ItemCount * MaxCards];
@@ -46,12 +42,6 @@ namespace MemoryMatch.Unity
         // How far each panel is "chosen" (0..1), eased toward the selection; only lifts the cards.
         readonly float[] chosen = new float[ItemCount];
         bool dealt;
-
-        void Awake()
-        {
-            foreach (var r in frames) r.sprite = CardArt.Pixel;
-            foreach (var r in panels) r.sprite = CardArt.Pixel;
-        }
 
         public void Hide() => gameObject.SetActive(false);
 
@@ -67,9 +57,9 @@ namespace MemoryMatch.Unity
             for (int m = 0; m < ItemCount; m++)
             {
                 bool on = m == selected;
-                frames[m].color = on ? (Color)CardArt.Gold : FrameIdle;
+                panels[m].SetGlow(on ? 1f : 0f);
                 names[m].color = on ? (Color)CardArt.Gold : CardArt.TextSoft;
-                captions[m].color = on ? CardArt.TextSoft : CaptionIdle;
+                captions[m].color = on ? CardArt.TextSoft : Deco.SoftDim;
             }
             Layout();
         }
@@ -151,17 +141,15 @@ namespace MemoryMatch.Unity
             for (int m = 0; m < ItemCount; m++)
             {
                 float x = PanelX(m);
-                view.frames[m] = UiText.Sprite($"Frame{m}", go.transform, null, FrameIdle, Order);
-                view.frames[m].transform.localPosition = new Vector3(x, PanelY, 0f);
-                view.frames[m].transform.localScale = new Vector3(PanelWidth + Edge * 2f, PanelHeight + Edge * 2f, 1f);
-                view.panels[m] = UiText.Sprite($"Panel{m}", go.transform, null, PanelColor, Order + 1);
+                view.panels[m] = FramedPanel.Create($"Panel{m}", go.transform, Order, Suits[m], m == 0);
                 view.panels[m].transform.localPosition = new Vector3(x, PanelY, 0f);
-                view.panels[m].transform.localScale = new Vector3(PanelWidth, PanelHeight, 1f);
+                view.panels[m].Layout(PanelWidth, PanelHeight);
+                view.panels[m].SetGlow(0f);
                 view.names[m] = UiText.Create($"Name{m}", go.transform, Names[m], 80, TextAnchor.MiddleCenter, Order + 2,
                     CardArt.TextSoft, FontRole.Mincho);
                 view.names[m].transform.localPosition = new Vector3(x, PanelY - 1.2f, 0f);
                 view.captions[m] = UiText.Create($"Caption{m}", go.transform, Captions[m], 46, TextAnchor.MiddleCenter, Order + 2,
-                    CardArt.TextSoft);
+                    CardArt.TextSoft, FontRole.Mincho);
                 view.captions[m].transform.localPosition = new Vector3(x, PanelY - 1.85f, 0f);
                 for (int i = 0; i < MaxCards; i++)
                 {

@@ -30,6 +30,12 @@ namespace MemoryMatch.Unity
         public static Sprite Felt => felt != null ? felt : felt = MakeFelt();
         public static Sprite Pixel => pixel != null ? pixel : pixel = MakePixel();
         public static Sprite Panel => panel != null ? panel : panel = MakePanel(11.0f, 7.4f);
+        /// <summary>Rounded rectangle for 9-sliced UI (filled), see <see cref="RoundRect"/>.</summary>
+        public static Sprite RoundFill => roundFill != null ? roundFill : roundFill = MakeRound(false);
+        /// <summary>Rounded rectangle outline for 9-sliced UI, a hairline.</summary>
+        public static Sprite RoundLine => roundLine != null ? roundLine : roundLine = MakeRound(true);
+        static Sprite roundFill, roundLine;
+
         /// <summary>Thin frame around the centre of J, Q and K.</summary>
         public static Sprite FaceFrame => faceFrame != null ? faceFrame : faceFrame = MakeOutline(CardView.Width - 0.5f, CardView.Height - 0.56f, 0.05f, 3f);
 
@@ -140,6 +146,27 @@ namespace MemoryMatch.Unity
                 px[y * w + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(a));
             }
             return ToSprite(tex, px);
+        }
+
+        // 64 px at 100 px per unit: corners of 0.18 units, outline of 0.03 units, at any size via 9-slicing.
+        static Sprite MakeRound(bool outline)
+        {
+            const int size = 64;
+            const float radius = 18f;
+            const float line = 3f;
+            var tex = NewTexture(size, size);
+            var px = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+            for (int x = 0; x < size; x++)
+            {
+                float a = Cover(x, y, size, size, radius);
+                if (outline) a -= Cover(x, y, size, size, radius, line);
+                px[y * size + x] = new Color(1f, 1f, 1f, Mathf.Clamp01(a));
+            }
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
+                new Vector4(22f, 22f, 22f, 22f));
         }
 
         static Sprite MakePanel(float wu, float hu)

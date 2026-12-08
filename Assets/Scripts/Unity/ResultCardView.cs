@@ -152,15 +152,15 @@ namespace MemoryMatch.Unity
                 float y = 0.82f - i * 0.86f;
                 view.places[i] = UiText.Create($"Place{i}", view.card, "", 64, TextAnchor.MiddleCenter, 203, ink, FontRole.Serif);
                 view.places[i].transform.localPosition = new Vector3(-3.7f, y, 0f);
-                view.names[i] = UiText.Create($"Name{i}", view.card, "", 50, TextAnchor.MiddleLeft, 203, ink);
+                view.names[i] = UiText.Create($"Name{i}", view.card, "", 50, TextAnchor.MiddleLeft, 203, ink, FontRole.Mincho);
                 view.names[i].transform.localPosition = new Vector3(-2.9f, y, 0f);
                 view.scores[i] = UiText.Create($"Score{i}", view.card, "", 62, TextAnchor.MiddleRight, 203, ink, FontRole.Serif);
                 view.scores[i].transform.localPosition = new Vector3(2.4f, y, 0f);
-                view.pairs[i] = UiText.Create($"Pairs{i}", view.card, "", 44, TextAnchor.MiddleRight, 203, ink);
+                view.pairs[i] = UiText.Create($"Pairs{i}", view.card, "", 44, TextAnchor.MiddleRight, 203, ink, FontRole.Mincho);
                 view.pairs[i].transform.localPosition = new Vector3(4.1f, y, 0f);
             }
 
-            view.footer = UiText.Create("Footer", view.card, "", 44, TextAnchor.MiddleCenter, 203, new Color(ink.r, ink.g, ink.b, 0.85f));
+            view.footer = UiText.Create("Footer", view.card, "", 44, TextAnchor.MiddleCenter, 203, new Color(ink.r, ink.g, ink.b, 0.85f), FontRole.Mincho);
             view.footer.transform.localPosition = new Vector3(0f, -2.95f, 0f);
             string[] labels = { "もう一度", "タイトルへ" };
             for (int i = 0; i < 2; i++)

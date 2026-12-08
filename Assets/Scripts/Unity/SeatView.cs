@@ -125,14 +125,14 @@ namespace MemoryMatch.Unity
             view.dot.transform.localPosition = new Vector3(-1.9f, 0.62f, 0f);
             view.dot.transform.localScale = new Vector3(0.15f, 0.15f, 1f);
 
-            view.title = UiText.Create("Title", go.transform, "", 46, TextAnchor.MiddleLeft, 5, CardArt.TextSoft);
+            view.title = UiText.Create("Title", go.transform, "", 46, TextAnchor.MiddleLeft, 5, CardArt.TextSoft, FontRole.Mincho);
             view.title.richText = true;
             view.title.transform.localPosition = new Vector3(-1.72f, 0.62f, 0f);
-            view.status = UiText.Create("Status", go.transform, "", 40, TextAnchor.MiddleRight, 5, CardArt.Gold);
+            view.status = UiText.Create("Status", go.transform, "", 40, TextAnchor.MiddleRight, 5, CardArt.Gold, FontRole.Mincho);
             view.status.transform.localPosition = new Vector3(0.7f, -0.78f, 0f);
             view.score = UiText.Create("Score", go.transform, "0", 100, TextAnchor.MiddleLeft, 5, CardArt.TextSoft, FontRole.Serif);
             view.score.transform.localPosition = new Vector3(-1.94f, -0.1f, 0f);
-            view.misses = UiText.Create("Misses", go.transform, "", 40, TextAnchor.MiddleLeft, 5, CardArt.TextSoft);
+            view.misses = UiText.Create("Misses", go.transform, "", 40, TextAnchor.MiddleLeft, 5, CardArt.TextSoft, FontRole.Mincho);
             view.misses.transform.localPosition = new Vector3(-1.9f, -0.78f, 0f);
 
             view.pile = new GameObject("Pile").transform;
@@ -144,7 +144,7 @@ namespace MemoryMatch.Unity
                 view.pileCards[i] = UiText.Sprite($"PileCard{i}", view.pile, null, Color.white, 6 + i);
             }
             view.pileTop = UiText.Create("PileTop", view.pile, "", 84, TextAnchor.MiddleCenter, 6 + PileLayers, CardArt.Ink, FontRole.Serif);
-            view.pileCount = UiText.Create("PileCount", go.transform, "", 40, TextAnchor.MiddleCenter, 5, CardArt.TextSoft);
+            view.pileCount = UiText.Create("PileCount", go.transform, "", 40, TextAnchor.MiddleCenter, 5, CardArt.TextSoft, FontRole.Mincho);
             view.pileCount.transform.localPosition = new Vector3(1.5f, -0.78f, 0f);
             return view;
         }

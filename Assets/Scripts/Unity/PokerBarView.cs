@@ -18,18 +18,12 @@ namespace MemoryMatch.Unity
         static readonly Color Felt = new Color(0.07f, 0.17f, 0.13f, 0.92f);
 
         public TextMesh hand;
-        public SpriteRenderer[] plates = new SpriteRenderer[2];
-        public SpriteRenderer[] edges = new SpriteRenderer[2];
+        public RoundRect[] plates = new RoundRect[2];
+        public RoundRect[] edges = new RoundRect[2];
         public TextMesh[] labels = new TextMesh[2];
 
         bool buttonsShown;
         bool callEnabled;
-
-        void Awake()
-        {
-            foreach (var r in plates) r.sprite = CardArt.Pixel;
-            foreach (var r in edges) r.sprite = CardArt.Pixel;
-        }
 
         /// <summary>
         /// Draws the bar. <paramref name="handText"/> is empty when nothing is to be said; the buttons show only while
@@ -50,10 +44,11 @@ namespace MemoryMatch.Unity
                 plates[i].gameObject.SetActive(buttons);
                 edges[i].gameObject.SetActive(buttons);
                 labels[i].gameObject.SetActive(buttons);
-                plates[i].color = lit ? new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.3f) : Felt;
-                edges[i].color = enabled ? (Color)CardArt.Gold : new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.3f);
+                // Under the mouse a button turns into an ivory card; otherwise felt with a gold hairline.
+                plates[i].Color = lit ? CardArt.Ivory : Felt;
+                edges[i].Color = lit ? Color.clear : enabled ? (Color)CardArt.Gold : Deco.GoldDim;
                 var soft = CardArt.TextSoft;
-                labels[i].color = lit ? (Color)CardArt.Gold : enabled ? soft : new Color(soft.r, soft.g, soft.b, 0.35f);
+                labels[i].color = lit ? CardArt.Ink : enabled ? (Color)CardArt.Gold : new Color(soft.r, soft.g, soft.b, 0.35f);
             }
         }
 
@@ -81,12 +76,10 @@ namespace MemoryMatch.Unity
             for (int i = 0; i < 2; i++)
             {
                 var x = ButtonX[i];
-                view.plates[i] = UiText.Sprite($"Plate{i}", go.transform, null, Felt, Order);
+                view.plates[i] = RoundRect.Create($"Plate{i}", go.transform, Felt, Order, false, ButtonWidth, ButtonHeight);
                 view.plates[i].transform.localPosition = new Vector3(x, 0f, 0f);
-                view.plates[i].transform.localScale = new Vector3(ButtonWidth, ButtonHeight, 1f);
-                view.edges[i] = UiText.Sprite($"Edge{i}", go.transform, null, CardArt.Gold, Order + 1);
-                view.edges[i].transform.localPosition = new Vector3(x, -ButtonHeight / 2f, 0f);
-                view.edges[i].transform.localScale = new Vector3(ButtonWidth, 0.03f, 1f);
+                view.edges[i] = RoundRect.Create($"Edge{i}", go.transform, CardArt.Gold, Order + 1, true, ButtonWidth, ButtonHeight);
+                view.edges[i].transform.localPosition = new Vector3(x, 0f, 0f);
                 view.labels[i] = UiText.Create($"Label{i}", go.transform, names[i], 44, TextAnchor.MiddleCenter, Order + 2,
                     CardArt.TextSoft, FontRole.Mincho);
                 view.labels[i].transform.localPosition = new Vector3(x, 0f, 0f);
