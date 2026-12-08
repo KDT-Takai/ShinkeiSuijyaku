@@ -35,7 +35,7 @@ namespace MemoryMatch.Unity
         public ResultCardView resultCard;
         public TextMesh info;
         public MenuView menuView;
-        public MenuButtonView menuButton;
+        public SideMenuView sideMenu;
         public PokerBarView pokerBar;
 
         [Header("State (read-only, for unity-cli)")]
@@ -75,6 +75,8 @@ namespace MemoryMatch.Unity
         public int bestScore;
         public bool newBest;
         public string handsText = "";
+        // 007
+        public bool sideMenuOpen;
 
         readonly List<InputAction> actions = new List<InputAction>();
         // Keys and clicks arrive from Input System callbacks; they are applied in order in Update.
@@ -85,7 +87,7 @@ namespace MemoryMatch.Unity
         float resultTimer = -1f;
         Vector2 lastPointer;
         bool pointerSeen;
-        bool menuButtonHover;
+        Vector2? pointerWorld;
         int pokerHover = -1;
         string flashText = "";
         float flashTimer;
@@ -169,9 +171,11 @@ namespace MemoryMatch.Unity
                 if (option >= 0) Apply(app.Click(option, true), AppInput.Confirm);
                 return;
             }
-            if (menuButton != null && menuButton.Hit(world))
+            // The right-edge menu takes every click on it, so cards under it never flip (007 FR-E04).
+            if (sideMenu != null && sideMenu.Covers(world))
             {
-                Apply(app.Handle(AppInput.Back, false), AppInput.Back);
+                int item = sideMenu.ItemAt(world);
+                if (item >= 0) Apply(app.Side(SideMenuView.ToItem(item), false), AppInput.Confirm);
                 return;
             }
             int button = pokerBar != null ? pokerBar.ButtonAt(world) : -1;
@@ -194,11 +198,13 @@ namespace MemoryMatch.Unity
         {
             var mouse = Mouse.current;
             var camera = Camera.main;
+            pointerWorld = null;
             if (mouse == null || camera == null) return;
             Vector2 screenPoint = mouse.position.ReadValue();
             Vector2 world = camera.ScreenToWorldPoint(new Vector3(screenPoint.x, screenPoint.y, -camera.transform.position.z));
-            menuButtonHover = menuButton != null && menuButton.Hit(world);
-            pokerHover = pokerBar != null ? pokerBar.ButtonAt(world) : -1;
+            pointerWorld = world;
+            bool onSide = sideMenu != null && sideMenu.Covers(world);
+            pokerHover = pokerBar != null && !onSide ? pokerBar.ButtonAt(world) : -1;
             bool moved = pointerSeen && (screenPoint - lastPointer).sqrMagnitude > 0.01f;
             lastPointer = screenPoint;
             pointerSeen = true;
@@ -289,7 +295,8 @@ namespace MemoryMatch.Unity
 
             // Spectating speed and pause act on the game's time (004 research R3).
             bool playing = app.Screen == AppScreen.Playing;
-            Time.timeScale = playing ? app.Setup.EffectiveSpeed : app.Screen == AppScreen.Paused ? 0f : 1f;
+            bool stopped = app.Screen == AppScreen.Paused || app.Screen == AppScreen.Rules;
+            Time.timeScale = playing ? app.Setup.EffectiveSpeed : stopped ? 0f : 1f;
             if (playing) match.Tick(Time.deltaTime);
             if (flashTimer > 0f) flashTimer -= Time.deltaTime;
 
@@ -309,7 +316,7 @@ namespace MemoryMatch.Unity
 
             TrackPointer();
             if (menuView != null) menuView.Show(app);
-            if (menuButton != null) menuButton.Show(playing && !ResultShown, menuButtonHover);
+            if (sideMenu != null) sideMenu.Tick(playing && !ResultShown, pointerWorld);
             if (resultCard != null && ResultShown) resultCard.SetSelection(app.Selection);
 
             Render();
@@ -536,6 +543,7 @@ namespace MemoryMatch.Unity
 
             // 006 contracts/poker-state.md
             mode = app.Mode.ToString();
+            sideMenuOpen = sideMenu != null && sideMenu.IsOpen;
             turnCardsText = string.Join(",", rules.TurnCards);
             handName = poker == null || poker.TurnCards.Count < PokerHands.MinCards ? "" : poker.CurrentHand.ToString();
             pokerPhase = poker == null ? "" : poker.Phase.ToString();

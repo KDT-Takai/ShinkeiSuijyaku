@@ -248,13 +248,13 @@ namespace MemoryMatch.Core.Tests
             Assert.AreEqual(AppScreen.Playing, f.Screen);
 
             Go(f, AppInput.Back);
-            Go(f, AppInput.Down);
+            Go(f, AppInput.Down); Go(f, AppInput.Down);
             Assert.AreEqual(AppAction.Restart, Go(f, AppInput.Confirm));
             Assert.AreEqual(AppScreen.Playing, f.Screen);
 
             Go(f, AppInput.Back);
             Assert.AreEqual(0, f.Selection, "the pause menu opens at 'continue'");
-            Go(f, AppInput.Down); Go(f, AppInput.Down);
+            Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Down);
             Assert.AreEqual(AppAction.QuitMatch, Go(f, AppInput.Confirm));
             Assert.AreEqual(AppScreen.Title, f.Screen);
         }
@@ -340,6 +340,65 @@ namespace MemoryMatch.Core.Tests
             var p = Playing();
             Assert.AreEqual(AppAction.PassToGame, Go(p, AppInput.Call));
             Assert.AreEqual(AppAction.Restart, Go(p, AppInput.Call, result: true), "Enter confirms on the result card");
+        }
+
+        // --- 007 右端のメニューとルール (E4, E5, R1〜R4) ---
+
+        [Test]
+        public void Side_RestartAndTitle()
+        {
+            var f = Playing();
+            Assert.AreEqual(AppAction.Restart, f.Side(SideItem.Restart, false));
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+            Assert.AreEqual(AppAction.QuitMatch, f.Side(SideItem.Title, false));
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+        }
+
+        [Test]
+        public void Side_OnlyWhilePlayingWithoutResult()
+        {
+            var f = Playing();
+            Assert.AreEqual(AppAction.None, f.Side(SideItem.Title, true), "not over the result card");
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+            Go(f, AppInput.Back);
+            Assert.AreEqual(AppAction.None, f.Side(SideItem.Rules, false), "not while paused");
+            Assert.AreEqual(AppScreen.Paused, f.Screen);
+            var g = NewFlow();
+            Assert.AreEqual(AppAction.None, g.Side(SideItem.Rules, false));
+            Assert.AreEqual(AppScreen.Title, g.Screen);
+        }
+
+        [Test]
+        public void Rules_FromSide_BackToPlaying()
+        {
+            var f = Playing();
+            f.Side(SideItem.Rules, false);
+            Assert.AreEqual(AppScreen.Rules, f.Screen);
+            Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Left), "no board input while reading the rules");
+            Assert.AreEqual(AppScreen.Rules, f.Screen);
+            Go(f, AppInput.Back);
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+
+            f.Side(SideItem.Rules, false);
+            Go(f, AppInput.Call);
+            Assert.AreEqual(AppScreen.Playing, f.Screen, "Enter closes the rules too");
+
+            f.Side(SideItem.Rules, false);
+            f.Click(0, false);
+            Assert.AreEqual(AppScreen.Playing, f.Screen, "a click on もどる");
+        }
+
+        [Test]
+        public void Rules_FromPause_BackToPause()
+        {
+            var f = Playing();
+            Go(f, AppInput.Back);
+            Go(f, AppInput.Down);
+            Assert.AreEqual(AppAction.None, Go(f, AppInput.Confirm));
+            Assert.AreEqual(AppScreen.Rules, f.Screen);
+            Go(f, AppInput.Confirm);
+            Assert.AreEqual(AppScreen.Paused, f.Screen);
+            Assert.AreEqual(1, f.Selection, "back on ルール");
         }
     }
 }

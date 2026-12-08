@@ -59,7 +59,7 @@ namespace MemoryMatch.EditorTools
             game.turnLine = TurnLine.Create();
             game.resultCard = ResultCardView.Create();
             game.menuView = MenuView.Create();
-            game.menuButton = MenuButtonView.Create();
+            game.sideMenu = SideMenuView.Create();
             game.info = info;
             game.pokerBar = PokerBarView.Create(info.transform.position);
 

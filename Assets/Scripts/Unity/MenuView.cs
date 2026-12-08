@@ -15,7 +15,7 @@ namespace MemoryMatch.Unity
         const float RowStep = 0.82f;
 
         static readonly string[] TitleItems = { "クラシック", "ポーカー衰弱", "あそびかた" };
-        static readonly string[] PauseItems = { "つづける", "やり直す", "タイトルへ" };
+        static readonly string[] PauseItems = { "つづける", "ルール", "やり直す", "タイトルへ" };
         static readonly string[] BackItem = { "もどる" };
         static readonly string[] LevelNames = { "弱い", "普通", "強い" };
 
@@ -32,6 +32,32 @@ namespace MemoryMatch.Unity
             "人数を1人にすると、バースト10回までで自己ベストをめざすひとりモードです。\n\n" +
             "矢印キー 移動　Space／クリック めくる　Enter 勝負　R やり直し　Esc メニュー";
 
+        // 007 ルール表示（FR-E06）。ポーカー衰弱は役の一覧を3列で出す。
+        const string ClassicRules =
+            "52枚のトランプを裏向きに並べ、1回の手番で2枚めくります。\n" +
+            "同じ数字（マークは問わない）ならペア成立で +100 点。カードを取って、同じ人がもう一度めくれます。\n" +
+            "違う数字ならミスで -10 点（0 点より下にはなりません）。カードは裏に戻り、次の人の番です。\n" +
+            "26組すべてそろったら終わり。点数がいちばん高い人の勝ちです。";
+
+        const string PokerRulesText =
+            "1枚ずつ、1回の手番で5枚までめくれます。2枚目からは「勝負」か「もう1枚」を選びます。\n" +
+            "勝負のとき、めくったカード全部でちょうどその枚数の役ができていれば全部取れて、続けてめくれます。\n" +
+            "役がないのに勝負するか、5枚めくって役がなければバースト。カードは裏に戻り、次の人の番です。\n" +
+            "ひとりで遊ぶときはバースト10回まで。カードがなくなるか、残りで役が作れなくなったら終わりです。";
+
+        static readonly string[] HandNames =
+            { "ペア", "スリーカード", "ツーペア", "フォーカード", "ストレート", "フラッシュ", "フルハウス", "ストレートフラッシュ" };
+        static readonly string[] HandShapes =
+        {
+            "2枚　同じ数字", "3枚　同じ数字", "4枚　同じ数字2枚が2組", "4枚　同じ数字",
+            "5枚　数字が5つ連続（A は 1 にも 14 にも）", "5枚　同じマーク", "5枚　同じ数字3枚＋2枚", "5枚　同じマークで5つ連続",
+        };
+        static readonly PokerHand[] HandOrder =
+        {
+            PokerHand.OnePair, PokerHand.ThreeOfAKind, PokerHand.TwoPair, PokerHand.FourOfAKind,
+            PokerHand.Straight, PokerHand.Flush, PokerHand.FullHouse, PokerHand.StraightFlush,
+        };
+
         public SpriteRenderer cover;
         public SpriteRenderer dim;
         public SpriteRenderer panel;
@@ -41,6 +67,9 @@ namespace MemoryMatch.Unity
         public TextMesh suits;
         public TextMesh heading;
         public TextMesh body;
+        public TextMesh tableNames;
+        public TextMesh tableShapes;
+        public TextMesh tablePoints;
         public SpriteRenderer highlight;
         public TextMesh[] labels = new TextMesh[MaxRows];
         public TextMesh[] values = new TextMesh[MaxRows];
@@ -72,14 +101,24 @@ namespace MemoryMatch.Unity
             FitToCamera();
 
             bool paused = flow.Screen == AppScreen.Paused;
-            cover.enabled = !paused;
-            dim.enabled = paused;
-            panel.enabled = panelEdge.enabled = paused;
+            bool rules = flow.Screen == AppScreen.Rules;
+            // Over the table (pause, rules) the board shows dimmed behind a panel; elsewhere the felt cover.
+            cover.enabled = !paused && !rules;
+            dim.enabled = paused || rules;
+            panel.enabled = panelEdge.enabled = paused || rules;
+            panel.transform.localPosition = new Vector3(0f, rules ? 0f : 0.2f, 0f);
+            panel.transform.localScale = rules ? new Vector3(13.6f, 11.0f, 1f) : new Vector3(6.4f, 6.4f, 1f);
+            panelEdge.transform.localPosition = new Vector3(0f, rules ? 5.5f : 3.4f, 0f);
+            panelEdge.transform.localScale = new Vector3(rules ? 13.6f : 6.4f, 0.03f, 1f);
+            bool table = rules && flow.Mode == GameMode.Poker;
+            tableNames.gameObject.SetActive(table);
+            tableShapes.gameObject.SetActive(table);
+            tablePoints.gameObject.SetActive(table);
             title.gameObject.SetActive(flow.Screen == AppScreen.Title);
             subtitle.gameObject.SetActive(flow.Screen == AppScreen.Title);
             suits.gameObject.SetActive(flow.Screen == AppScreen.Title);
             heading.gameObject.SetActive(flow.Screen != AppScreen.Title);
-            body.gameObject.SetActive(flow.Screen == AppScreen.HowTo);
+            body.gameObject.SetActive(flow.Screen == AppScreen.HowTo || rules);
 
             switch (flow.Screen)
             {
@@ -94,8 +133,17 @@ namespace MemoryMatch.Unity
                 case AppScreen.HowTo:
                     heading.text = "あそびかた";
                     heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
+                    body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
                     body.text = HowToText;
                     SetRows(BackItem, null, -4.3f, 0);
+                    break;
+                case AppScreen.Rules:
+                    heading.text = flow.Mode == GameMode.Poker ? "ルール　ポーカー衰弱" : "ルール　クラシック";
+                    heading.transform.localPosition = new Vector3(0f, 4.55f, 0f);
+                    body.transform.localPosition = new Vector3(0f, 3.6f, 0f);
+                    body.text = table ? PokerRulesText : ClassicRules;
+                    if (table) ShowHandTable();
+                    SetRows(BackItem, null, -4.5f, 0);
                     break;
                 case AppScreen.Paused:
                     heading.text = "一時停止";
@@ -103,6 +151,15 @@ namespace MemoryMatch.Unity
                     SetRows(PauseItems, null, 0.9f, flow.Selection);
                     break;
             }
+        }
+
+        void ShowHandTable()
+        {
+            var points = new string[HandOrder.Length];
+            for (int i = 0; i < HandOrder.Length; i++) points[i] = $"{PokerHands.Points(HandOrder[i])} 点";
+            tableNames.text = string.Join("\n", HandNames);
+            tableShapes.text = string.Join("\n", HandShapes);
+            tablePoints.text = string.Join("\n", points);
         }
 
         void ShowSetup(AppFlow flow)
@@ -232,6 +289,19 @@ namespace MemoryMatch.Unity
             view.heading = UiText.Create("Heading", go.transform, "", 80, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
             view.body = UiText.Create("Body", go.transform, "", 38, TextAnchor.UpperCenter, Order + 3, CardArt.TextSoft);
             view.body.richText = true;
+
+            float tableTop = 1.4f;
+            view.tableNames = UiText.Create("HandNames", go.transform, "", 44, TextAnchor.UpperLeft, Order + 3, CardArt.Gold);
+            view.tableNames.transform.localPosition = new Vector3(-5.9f, tableTop, 0f);
+            view.tableShapes = UiText.Create("HandShapes", go.transform, "", 44, TextAnchor.UpperLeft, Order + 3, CardArt.TextSoft);
+            view.tableShapes.transform.localPosition = new Vector3(-1.6f, tableTop, 0f);
+            view.tablePoints = UiText.Create("HandPoints", go.transform, "", 44, TextAnchor.UpperRight, Order + 3, CardArt.TextSoft);
+            view.tablePoints.transform.localPosition = new Vector3(5.9f, tableTop, 0f);
+            foreach (var t in new[] { view.tableNames, view.tableShapes, view.tablePoints })
+            {
+                t.lineSpacing = 1.35f;
+                t.gameObject.SetActive(false);
+            }
             view.body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
             view.body.lineSpacing = 1.2f;
 

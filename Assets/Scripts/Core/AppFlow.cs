@@ -2,12 +2,15 @@ using System.Collections.Generic;
 
 namespace MemoryMatch.Core
 {
-    public enum AppScreen { Title, Setup, HowTo, Playing, Paused }
+    public enum AppScreen { Title, Setup, HowTo, Playing, Paused, Rules }
 
     /// <summary>Call is Enter: 勝負 while playing ポーカー衰弱, the same as Confirm on menus (006 research R6).</summary>
     public enum AppInput { Up, Down, Left, Right, Confirm, Back, Restart, Call }
 
     public enum GameMode { Classic, Poker }
+
+    /// <summary>Items of the menu that slides out from the right edge while playing (007 FR-E03).</summary>
+    public enum SideItem { Rules, Restart, Title }
 
     /// <summary>What the caller should do after an input.</summary>
     public enum AppAction { None, PassToGame, StartMatch, Restart, QuitMatch }
@@ -21,7 +24,7 @@ namespace MemoryMatch.Core
     public sealed class AppFlow
     {
         public const int TitleItems = 3;   // クラシック / ポーカー衰弱 / あそびかた
-        public const int PauseItems = 3;   // つづける / やり直す / タイトルへ
+        public const int PauseItems = 4;   // つづける / ルール / やり直す / タイトルへ
         public const int ResultItems = 2;  // もう一度 / タイトルへ
 
         int titleSelection;
@@ -29,6 +32,8 @@ namespace MemoryMatch.Core
         int pauseSelection;
         int resultSelection;
         bool lastResultShown;
+        // Where the rules screen goes back to: Playing or Paused (007 FR-E07).
+        AppScreen rulesReturn = AppScreen.Playing;
 
         public AppFlow(MatchSetup classic, MatchSetup poker = null)
         {
@@ -94,6 +99,9 @@ namespace MemoryMatch.Core
                     if (input == AppInput.Confirm || input == AppInput.Back) Screen = AppScreen.Title;
                     return AppAction.None;
                 case AppScreen.Paused: return OnPaused(input);
+                case AppScreen.Rules:
+                    if (input == AppInput.Confirm || input == AppInput.Back) Screen = rulesReturn;
+                    return AppAction.None;
                 default: return resultShown ? OnResult(input) : OnPlaying(input);
             }
         }
@@ -121,12 +129,35 @@ namespace MemoryMatch.Core
                 case AppScreen.Title: titleSelection = Clamp(row, TitleItems); return true;
                 case AppScreen.Setup: setupSelection = Clamp(row, SetupRows.Count); return true;
                 case AppScreen.HowTo: return true;
+                case AppScreen.Rules: return true;
                 case AppScreen.Paused: pauseSelection = Clamp(row, PauseItems); return true;
                 case AppScreen.Playing:
                     if (!resultShown) return false;
                     resultSelection = Clamp(row, ResultItems);
                     return true;
                 default: return false;
+            }
+        }
+
+        /// <summary>
+        /// An item of the right-edge menu (007 FR-E03). Only while playing with no result card; otherwise nothing.
+        /// </summary>
+        public AppAction Side(SideItem item, bool resultShown)
+        {
+            lastResultShown = resultShown;
+            if (Screen != AppScreen.Playing || resultShown) return AppAction.None;
+            switch (item)
+            {
+                case SideItem.Rules:
+                    rulesReturn = AppScreen.Playing;
+                    Screen = AppScreen.Rules;
+                    return AppAction.None;
+                case SideItem.Restart:
+                    resultSelection = 0;
+                    return AppAction.Restart;
+                default:
+                    Screen = AppScreen.Title;
+                    return AppAction.QuitMatch;
             }
         }
 
@@ -208,7 +239,8 @@ namespace MemoryMatch.Core
                 case AppInput.Back: Screen = AppScreen.Playing; break;
                 case AppInput.Confirm:
                     if (pauseSelection == 0) { Screen = AppScreen.Playing; }
-                    else if (pauseSelection == 1) { Screen = AppScreen.Playing; resultSelection = 0; return AppAction.Restart; }
+                    else if (pauseSelection == 1) { rulesReturn = AppScreen.Paused; Screen = AppScreen.Rules; }
+                    else if (pauseSelection == 2) { Screen = AppScreen.Playing; resultSelection = 0; return AppAction.Restart; }
                     else { Screen = AppScreen.Title; return AppAction.QuitMatch; }
                     break;
             }
