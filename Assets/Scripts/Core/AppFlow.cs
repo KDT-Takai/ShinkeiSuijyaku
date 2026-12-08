@@ -183,9 +183,9 @@ namespace MemoryMatch.Core
             {
                 case AppInput.Up: titleSelection = Clamp(titleSelection - 1, TitleItems); break;
                 case AppInput.Down: titleSelection = Clamp(titleSelection + 1, TitleItems); break;
-                // The two modes sit side by side.
-                case AppInput.Left: if (titleSelection < 2) titleSelection = 0; break;
-                case AppInput.Right: if (titleSelection < 2) titleSelection = 1; break;
+                // The three choices sit side by side.
+                case AppInput.Left: titleSelection = Clamp(titleSelection - 1, TitleItems); break;
+                case AppInput.Right: titleSelection = Clamp(titleSelection + 1, TitleItems); break;
                 case AppInput.Confirm:
                     if (titleSelection < 2)
                     {

@@ -193,9 +193,10 @@ namespace MemoryMatch.Core.Tests
             Assert.AreEqual(1, f.Selection);
             Go(f, AppInput.Left);
             Assert.AreEqual(0, f.Selection);
-            Go(f, AppInput.Down); Go(f, AppInput.Down);
-            Go(f, AppInput.Right);
-            Assert.AreEqual(2, f.Selection, "the rules row stays put");
+            Go(f, AppInput.Right); Go(f, AppInput.Right); Go(f, AppInput.Right);
+            Assert.AreEqual(2, f.Selection, "stops at ルール, the last panel");
+            Go(f, AppInput.Left);
+            Assert.AreEqual(1, f.Selection);
         }
 
         [Test]
