@@ -6,7 +6,7 @@ namespace MemoryMatch.Unity
     /// <summary>
     /// The body of the rules screen (007 FR-E06): a short explanation and one row per hand with real example cards,
     /// its name and its points. Lives inside the menu cover; the heading and もどる row belong to <see cref="MenuView"/>.
-    /// Example cards are made on first use.
+    /// Example cards are built with the scene (like the table cards), so their Awake sees every part.
     /// </summary>
     public sealed class RulesView : MonoBehaviour
     {
@@ -60,7 +60,7 @@ namespace MemoryMatch.Unity
         public TextMesh[] titles = new TextMesh[MaxRows];
         public TextMesh[] details = new TextMesh[MaxRows];
 
-        CardView[] cards;
+        public CardView[] cards = new CardView[MaxRows * MaxCards];
 
         static Example Hand(PokerHand hand, string shape, params string[] codes) => new Example
         {
@@ -74,7 +74,6 @@ namespace MemoryMatch.Unity
         public void Show(GameMode mode)
         {
             gameObject.SetActive(true);
-            EnsureCards();
             bool poker = mode == GameMode.Poker;
             var examples = poker ? PokerExamples : ClassicExamples;
             intro.text = poker ? PokerIntro : ClassicIntro;
@@ -113,18 +112,6 @@ namespace MemoryMatch.Unity
             }
         }
 
-        void EnsureCards()
-        {
-            if (cards != null) return;
-            cards = new CardView[MaxRows * MaxCards];
-            for (int i = 0; i < cards.Length; i++)
-            {
-                var card = CardView.Create($"Example{i}", Vector3.zero);
-                card.transform.SetParent(transform, false);
-                cards[i] = card;
-            }
-        }
-
         // "SA", "H10", "DK" → card id.
         static int Id(string code)
         {
@@ -146,6 +133,12 @@ namespace MemoryMatch.Unity
             {
                 view.titles[i] = UiText.Create($"Title{i}", go.transform, "", 64, TextAnchor.MiddleLeft, Order, CardArt.Gold, FontRole.Mincho);
                 view.details[i] = UiText.Create($"Detail{i}", go.transform, "", 50, TextAnchor.MiddleLeft, Order, CardArt.TextSoft);
+            }
+            for (int i = 0; i < view.cards.Length; i++)
+            {
+                var card = CardView.Create($"Example{i}", Vector3.zero);
+                card.transform.SetParent(go.transform, false);
+                view.cards[i] = card;
             }
             go.SetActive(false);
             return view;
