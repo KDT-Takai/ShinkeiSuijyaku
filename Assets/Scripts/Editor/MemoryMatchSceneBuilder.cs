@@ -62,7 +62,6 @@ namespace MemoryMatch.EditorTools
             game.seats = seats;
             game.turnLine = TurnLine.Create();
             game.resultCard = ResultCardView.Create();
-            game.settingsPanel = SettingsPanelView.Create();
             game.menuView = MenuView.Create();
             game.info = info;
             game.help = help;

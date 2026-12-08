@@ -14,7 +14,7 @@ namespace MemoryMatch.Unity
         const int Order = 120;
         const float RowStep = 0.82f;
 
-        static readonly string[] TitleItems = { "はじめる", "設定", "あそびかた" };
+        static readonly string[] TitleItems = { "はじめる", "あそびかた" };
         static readonly string[] PauseItems = { "つづける", "やり直す", "タイトルへ" };
         static readonly string[] LevelNames = { "弱い", "普通", "強い" };
 
@@ -23,10 +23,7 @@ namespace MemoryMatch.Unity
             "同じ数字ならペア成立で +100 点、同じ人がもう一度めくれます。\n" +
             "違う数字ならミスで -10 点、次の人の番になります。\n" +
             "全部そろったら終わり。点数がいちばん高い人の勝ちです。\n\n" +
-            "設定（Tab）では、ミスしたカードを戻す速さと\n" +
-            "ミスの減点のあり・なしを変えられます。\n\n" +
-            "矢印キー 移動　Space／クリック めくる　R やり直し\n" +
-            "Tab 設定　Esc メニュー";
+            "矢印キー 移動　Space／クリック めくる　R やり直し　Esc メニュー";
 
         public SpriteRenderer cover;
         public SpriteRenderer dim;

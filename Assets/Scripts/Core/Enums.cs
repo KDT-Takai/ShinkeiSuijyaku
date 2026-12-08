@@ -9,10 +9,7 @@ namespace MemoryMatch.Core
 
     public enum TurnPhase { AwaitingFirst, AwaitingSecond, ShowingMismatch, Cleared }
 
-    public enum InputCommand { Up, Down, Left, Right, Flip, Restart, ToggleSettings }
+    public enum InputCommand { Up, Down, Left, Right, Flip, Restart }
 
     public enum FlipResult { Rejected, First, Match, Mismatch }
-
-    /// <summary>How long a missed pair stays face up before turning back (005 settings).</summary>
-    public enum FlipBackSpeed { Fast, Normal, Slow }
 }

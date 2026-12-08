@@ -4,10 +4,10 @@ namespace MemoryMatch.Core
 {
     public enum AppScreen { Title, Setup, HowTo, Playing, Paused }
 
-    public enum AppInput { Up, Down, Left, Right, Confirm, Back, Restart, Settings }
+    public enum AppInput { Up, Down, Left, Right, Confirm, Back, Restart }
 
     /// <summary>What the caller should do after an input.</summary>
-    public enum AppAction { None, PassToGame, StartMatch, Restart, QuitMatch, OpenSettings }
+    public enum AppAction { None, PassToGame, StartMatch, Restart, QuitMatch }
 
     public enum SetupRow { Count, Seat1, Seat2, Seat3, Seat4, Level, Speed, Start, Back }
 
@@ -17,7 +17,7 @@ namespace MemoryMatch.Core
     /// </summary>
     public sealed class AppFlow
     {
-        public const int TitleItems = 3;   // はじめる / 設定 / あそびかた
+        public const int TitleItems = 2;   // はじめる / あそびかた
         public const int PauseItems = 3;   // つづける / やり直す / タイトルへ
         public const int ResultItems = 2;  // もう一度 / タイトルへ
 
@@ -105,10 +105,8 @@ namespace MemoryMatch.Core
             {
                 case AppInput.Up: titleSelection = Clamp(titleSelection - 1, TitleItems); break;
                 case AppInput.Down: titleSelection = Clamp(titleSelection + 1, TitleItems); break;
-                case AppInput.Settings: return AppAction.OpenSettings;
                 case AppInput.Confirm:
                     if (titleSelection == 0) { Screen = AppScreen.Setup; setupSelection = 0; }
-                    else if (titleSelection == 1) return AppAction.OpenSettings;
                     else Screen = AppScreen.HowTo;
                     break;
             }

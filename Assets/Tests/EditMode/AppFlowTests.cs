@@ -25,12 +25,8 @@ namespace MemoryMatch.Core.Tests
         {
             var f = NewFlow();
             Go(f, AppInput.Down);
-            Assert.AreEqual(AppAction.OpenSettings, Go(f, AppInput.Confirm));
-            Assert.AreEqual(AppScreen.Title, f.Screen);
-
             Go(f, AppInput.Down);
-            Go(f, AppInput.Down);
-            Assert.AreEqual(2, f.Selection, "stops at the last item");
+            Assert.AreEqual(1, f.Selection, "stops at the last item");
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.HowTo, f.Screen);
             Go(f, AppInput.Back);
@@ -39,12 +35,6 @@ namespace MemoryMatch.Core.Tests
             Go(f, AppInput.Up); Go(f, AppInput.Up);
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.Setup, f.Screen);
-        }
-
-        [Test]
-        public void Title_TabOpensSettings()
-        {
-            Assert.AreEqual(AppAction.OpenSettings, Go(NewFlow(), AppInput.Settings));
         }
 
         static AppFlow AtSetup()
@@ -123,7 +113,6 @@ namespace MemoryMatch.Core.Tests
         public void Click_SelectsAndConfirms()
         {
             var f = NewFlow();
-            Assert.AreEqual(AppAction.OpenSettings, f.Click(1, false));
             f.Click(0, false);
             Assert.AreEqual(AppScreen.Setup, f.Screen);
             f.Click(0, false);                      // count row: click = right
@@ -137,7 +126,7 @@ namespace MemoryMatch.Core.Tests
             foreach (var screen in new[] { AppScreen.Title, AppScreen.Setup, AppScreen.HowTo })
             {
                 if (screen == AppScreen.Setup) Go(f, AppInput.Confirm);
-                if (screen == AppScreen.HowTo) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
+                if (screen == AppScreen.HowTo) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
                 Assert.AreEqual(screen, f.Screen);
                 Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Restart), screen.ToString());
             }
@@ -159,7 +148,6 @@ namespace MemoryMatch.Core.Tests
             Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Right));
             Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Confirm));
             Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Restart));
-            Assert.AreEqual(AppAction.PassToGame, Go(f, AppInput.Settings));
         }
 
         // --- US2 ---
@@ -171,7 +159,6 @@ namespace MemoryMatch.Core.Tests
             Assert.AreEqual(AppAction.None, Go(f, AppInput.Back));
             Assert.AreEqual(AppScreen.Paused, f.Screen);
             Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Restart));
-            Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Settings));
             Go(f, AppInput.Back);
             Assert.AreEqual(AppScreen.Playing, f.Screen);
         }

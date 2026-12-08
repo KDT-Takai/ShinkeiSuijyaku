@@ -56,9 +56,6 @@ namespace MemoryMatch.Core
         public PlayerKind CurrentPlayerKind => players[CurrentPlayer];
         public bool IsFinished => Phase == TurnPhase.Cleared;
 
-        /// <summary>Whether a miss costs <see cref="MissPenalty"/> points (005 settings). On unless turned off.</summary>
-        public bool MissPenaltyEnabled { get; set; } = true;
-
         /// <summary>Whether <see cref="TryFlip"/> would accept this position now. Changes nothing.</summary>
         public bool CanFlip(int index) =>
             (Phase == TurnPhase.AwaitingFirst || Phase == TurnPhase.AwaitingSecond) &&
@@ -101,7 +98,7 @@ namespace MemoryMatch.Core
                 return FlipResult.Match;
             }
 
-            if (MissPenaltyEnabled) scores[CurrentPlayer] = Math.Max(0, scores[CurrentPlayer] - MissPenalty);
+            scores[CurrentPlayer] = Math.Max(0, scores[CurrentPlayer] - MissPenalty);
             misses[CurrentPlayer]++;
             TotalMisses++;
             Phase = TurnPhase.ShowingMismatch;

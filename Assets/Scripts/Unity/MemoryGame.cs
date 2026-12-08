@@ -15,13 +15,10 @@ namespace MemoryMatch.Unity
     {
         const float ResultDelay = 1.4f;
         const float SeatY = 4.75f;
-        /// <summary>Where the chosen flip-back speed and miss penalty are kept between launches (005).</summary>
-        public const string FlipBackKey = "MemoryMatch.FlipBack";
-        public const string MissPenaltyKey = "MemoryMatch.MissPenalty";
         /// <summary>The last match setup (004 FR-T06).</summary>
         public const string MatchSetupKey = "MemoryMatch.MatchSetup";
 
-        const string PlayHelp = "矢印キー　移動　　·　　Space／クリック　めくる　　·　　R　やり直し　　·　　Tab　設定　　·　　Esc　メニュー";
+        const string PlayHelp = "矢印キー　移動　　·　　Space／クリック　めくる　　·　　R　やり直し　　·　　Esc　メニュー";
 
         [Header("Setup（人数・席・CPU の強さはタイトルの「はじめる」で選ぶ。シード固定は検証用）")]
         public bool useFixedSeed;
@@ -35,7 +32,6 @@ namespace MemoryMatch.Unity
         public ResultCardView resultCard;
         public TextMesh info;
         public TextMesh help;
-        public SettingsPanelView settingsPanel;
         public MenuView menuView;
 
         [Header("State (read-only, for unity-cli)")]
@@ -61,10 +57,6 @@ namespace MemoryMatch.Unity
         public string pileText = "";
         public int cardsInMotion;
         public bool resultPanelVisible;
-        public bool settingsOpen;
-        public int settingsSelection;
-        public string flipBackSpeed = "";
-        public bool missPenalty;
         public string screen = "";
         public int menuSelection;
         public string setupText = "";
@@ -76,17 +68,11 @@ namespace MemoryMatch.Unity
         readonly Queue<Action> pendingCommands = new Queue<Action>();
         GameSession session;
         AppFlow app;
-        SettingsMenu sharedSettings;
         BoardSnapshot previous;
         float resultTimer = -1f;
-        FlipBackSpeed savedSpeed;
-        bool savedMissPenalty;
 
         void Awake()
         {
-            savedSpeed = SettingsMenu.Normalize(PlayerPrefs.GetInt(FlipBackKey, (int)SettingsMenu.DefaultSpeed));
-            savedMissPenalty = PlayerPrefs.GetInt(MissPenaltyKey, 1) == 1;
-            sharedSettings = new SettingsMenu(savedSpeed, savedMissPenalty);
             app = new AppFlow(MatchSetup.Parse(PlayerPrefs.GetString(MatchSetupKey, "")));
             NewMatch();
             Publish();
@@ -98,7 +84,6 @@ namespace MemoryMatch.Unity
             var setup = app.Setup;
             seedInUse = useFixedSeed ? seed : Environment.TickCount;
             session = new GameSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel);
-            session.UseSettings(sharedSettings);
             configError = "";
 
             resultTimer = -1f;
@@ -123,7 +108,6 @@ namespace MemoryMatch.Unity
             Bind("<Keyboard>/numpadEnter", AppInput.Confirm);
             Bind("<Keyboard>/escape", AppInput.Back);
             Bind("<Keyboard>/r", AppInput.Restart);
-            Bind("<Keyboard>/tab", AppInput.Settings);
 
             var click = new InputAction("Click", InputActionType.Button, "<Mouse>/leftButton");
             click.AddBinding("<Touchscreen>/primaryTouch/press");
@@ -140,27 +124,10 @@ namespace MemoryMatch.Unity
             pendingCommands.Enqueue(() => HandleClickAt(screenPoint, world));
         }
 
-        bool SettingsAvailable => app.Screen == AppScreen.Title || app.Screen == AppScreen.Playing;
         bool ResultShown => resultCard != null && resultCard.Visible;
 
         void HandleClickAt(Vector2 screenPoint, Vector2 world)
         {
-            if (settingsPanel != null && SettingsAvailable)
-            {
-                if (settingsPanel.HitTab(world))
-                {
-                    ToggleSettings();
-                    return;
-                }
-                int option = settingsPanel.OptionAt(world);
-                if (option >= 0)
-                {
-                    if (app.Screen == AppScreen.Playing) session.HandleSettingsClick(option);
-                    else sharedSettings.SelectAt(option);
-                    return;
-                }
-                if (settingsPanel.Covers(world)) return;
-            }
             if (app.Screen != AppScreen.Playing)
             {
                 int row = menuView != null ? menuView.RowAt(world) : -1;
@@ -177,33 +144,7 @@ namespace MemoryMatch.Unity
             if (index >= 0) session.HandleClick(index);
         }
 
-        void ToggleSettings()
-        {
-            if (app.Screen == AppScreen.Playing) session.HandleInput(InputCommand.ToggleSettings);
-            else sharedSettings.Toggle();
-        }
-
-        /// <summary>Keys go to the open settings screen first, then to the screen flow (004 research R1).</summary>
-        void HandleKey(AppInput input)
-        {
-            if (sharedSettings.IsOpen && SettingsAvailable)
-            {
-                if (app.Screen == AppScreen.Playing)
-                {
-                    session.HandleInput(input == AppInput.Back ? InputCommand.ToggleSettings : ToCommand(input));
-                    return;
-                }
-                switch (input)
-                {
-                    case AppInput.Up: sharedSettings.Move(-1); break;
-                    case AppInput.Down: sharedSettings.Move(1); break;
-                    case AppInput.Confirm: sharedSettings.Confirm(); break;
-                    case AppInput.Settings: case AppInput.Back: sharedSettings.Toggle(); break;
-                }
-                return;
-            }
-            Apply(app.Handle(input, ResultShown), input);
-        }
+        void HandleKey(AppInput input) => Apply(app.Handle(input, ResultShown), input);
 
         void Apply(AppAction action, AppInput input)
         {
@@ -220,7 +161,6 @@ namespace MemoryMatch.Unity
                     resultTimer = -1f;
                     if (resultCard != null) resultCard.Hide();
                     break;
-                case AppAction.OpenSettings: sharedSettings.Toggle(); break;
             }
         }
 
@@ -233,7 +173,6 @@ namespace MemoryMatch.Unity
                 case AppInput.Left: return InputCommand.Left;
                 case AppInput.Right: return InputCommand.Right;
                 case AppInput.Restart: return InputCommand.Restart;
-                case AppInput.Settings: return InputCommand.ToggleSettings;
                 default: return InputCommand.Flip;
             }
         }
@@ -297,29 +236,12 @@ namespace MemoryMatch.Unity
             }
 
             if (menuView != null) menuView.Show(app);
-            if (settingsPanel != null) settingsPanel.gameObject.SetActive(SettingsAvailable);
             if (resultCard != null && ResultShown) resultCard.SetSelection(app.Selection);
             bool watching = app.Setup.AllCpu && (playing || app.Screen == AppScreen.Paused);
             if (help != null) help.text = watching ? $"観戦中　×{app.Setup.EffectiveSpeed}　　·　　Esc　メニュー" : PlayHelp;
 
             Render();
-            RenderSettings();
             Publish();
-        }
-
-        /// <summary>Draws the settings screen and saves the choices when they change (005).</summary>
-        void RenderSettings()
-        {
-            var menu = session.Settings;
-            if (settingsPanel != null) settingsPanel.Set(menu.IsOpen, menu.Selection, menu.Speed, menu.MissPenalty);
-            if (menu.Speed != savedSpeed || menu.MissPenalty != savedMissPenalty)
-            {
-                savedSpeed = menu.Speed;
-                savedMissPenalty = menu.MissPenalty;
-                PlayerPrefs.SetInt(FlipBackKey, (int)savedSpeed);
-                PlayerPrefs.SetInt(MissPenaltyKey, savedMissPenalty ? 1 : 0);
-                PlayerPrefs.Save();
-            }
         }
 
         BoardSnapshot Capture() => BoardSnapshot.From(session.Game, session.RestartCount);
@@ -493,10 +415,6 @@ namespace MemoryMatch.Unity
             spectating = setup.AllCpu && (app.Screen == AppScreen.Playing || app.Screen == AppScreen.Paused);
             speed = setup.EffectiveSpeed;
 
-            settingsOpen = session.Settings.IsOpen;
-            settingsSelection = session.Settings.Selection;
-            flipBackSpeed = session.Settings.Speed.ToString();
-            missPenalty = session.Settings.MissPenalty;
         }
 
         string PlayerName(int index) => $"P{index + 1}";

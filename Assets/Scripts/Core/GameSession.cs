@@ -5,6 +5,7 @@ namespace MemoryMatch.Core
     /// <summary>Combines the rules with the cursor, input commands, the CPU and the passage of time.</summary>
     public sealed class GameSession
     {
+        public const float MismatchDelay = 1.0f;
         public const float CpuStepInterval = 0.6f;
 
         readonly DeterministicRandom rng;
@@ -20,7 +21,6 @@ namespace MemoryMatch.Core
             CpuLevel = cpuLevel;
             Memory = new CpuMemory(CpuLevels.Capacity(cpuLevel));
             Memory.Attach(Game);
-            UseSettings(new SettingsMenu());
         }
 
         public MemoryRules Game { get; }
@@ -29,22 +29,6 @@ namespace MemoryMatch.Core
         /// <summary>CPU strength. Strong (unlimited memory) unless given, so 001 behaviour is unchanged.</summary>
         public CpuLevel CpuLevel { get; }
         public int RestartCount { get; private set; }
-
-        /// <summary>The settings screen: flip-back speed and miss penalty (005).</summary>
-        public SettingsMenu Settings { get; private set; }
-
-        /// <summary>Seconds a missed pair stays face up, from the settings.</summary>
-        public float MismatchDelay => Settings.FlipBackDelay;
-
-        /// <summary>
-        /// Shares one settings screen across matches (004 research R4): the session reads and changes the given
-        /// menu, and applies its miss penalty to the rules.
-        /// </summary>
-        public void UseSettings(SettingsMenu menu)
-        {
-            Settings = menu;
-            Game.MissPenaltyEnabled = menu.MissPenalty;
-        }
 
         bool AcceptsHumanInput =>
             Game.CurrentPlayerKind == PlayerKind.Human &&
@@ -55,22 +39,6 @@ namespace MemoryMatch.Core
             if (command == InputCommand.Restart)
             {
                 Restart();
-                return;
-            }
-            if (command == InputCommand.ToggleSettings)
-            {
-                Settings.Toggle();
-                return;
-            }
-            if (Settings.IsOpen)
-            {
-                // While the settings screen is open, keys drive it and never the board.
-                switch (command)
-                {
-                    case InputCommand.Up: Settings.Move(-1); break;
-                    case InputCommand.Down: Settings.Move(1); break;
-                    case InputCommand.Flip: Settings.Confirm(); break;
-                }
                 return;
             }
             if (!AcceptsHumanInput)
@@ -91,16 +59,13 @@ namespace MemoryMatch.Core
         /// <summary>Mouse click on a card: moves the cursor there and flips it. Same turn rules as the keys.</summary>
         public void HandleClick(int index)
         {
-            if (Settings.IsOpen || !AcceptsHumanInput || index < 0 || index >= Board.CardCount)
+            if (!AcceptsHumanInput || index < 0 || index >= Board.CardCount)
             {
                 return;
             }
             Cursor.MoveTo(index);
             Flip(index);
         }
-
-        /// <summary>Click on a row of the open settings screen.</summary>
-        public void HandleSettingsClick(int row) => Settings.SelectAt(row);
 
         public void Tick(float deltaSeconds)
         {
@@ -131,12 +96,8 @@ namespace MemoryMatch.Core
             }
         }
 
-        /// <summary>One path for every flip (keys, click, CPU). The penalty setting applies from the next flip on.</summary>
-        void Flip(int index)
-        {
-            Game.MissPenaltyEnabled = Settings.MissPenalty;
-            Game.TryFlip(index);
-        }
+        /// <summary>One path for every flip (keys, click, CPU).</summary>
+        void Flip(int index) => Game.TryFlip(index);
 
         public void Restart()
         {
