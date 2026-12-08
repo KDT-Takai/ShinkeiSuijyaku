@@ -43,8 +43,6 @@ namespace MemoryMatch.Unity
         public TextMesh[] pips = new TextMesh[10];
         public TextMesh faceRank;
         public SpriteRenderer faceFrame;
-        /// <summary>Red halo for the Pokyun pre-notice (002 FR-S02).</summary>
-        public SpriteRenderer glow;
 
         CardState shownState = CardState.FaceDown;
         int shownCard = -1;
@@ -71,8 +69,6 @@ namespace MemoryMatch.Unity
             shadow.sprite = CardArt.Shadow;
             slot.sprite = CardArt.Slot;
             faceFrame.sprite = CardArt.FaceFrame;
-            glow.sprite = CardArt.Glow;
-            HidePokyun();
             slot.color = new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.13f);
             ResetBody();
             Draw(CardState.FaceDown, -1);
@@ -106,25 +102,6 @@ namespace MemoryMatch.Unity
             flyTo = target;
             flyAngle = UnityEngine.Random.Range(-9f, 9f);
             onArrive = arrived;
-        }
-
-        /// <summary>
-        /// Pokyun: the face-down card's edge lights up red (002 FR-S02). <paramref name="elapsed"/> is seconds
-        /// since the pre-notice started: a sharp flash, then a quick pulse until it ends.
-        /// </summary>
-        public void ShowPokyun(float elapsed)
-        {
-            float flash = Mathf.Clamp01(elapsed / 0.06f);
-            float pulse = 0.8f + 0.2f * Mathf.Cos(elapsed * Mathf.PI * 2f * 3.5f);
-            glow.enabled = true;
-            glow.color = new Color(CardArt.GlowRed.r, CardArt.GlowRed.g, CardArt.GlowRed.b, flash * pulse);
-            float s = 1f + 0.05f * pulse;
-            glow.transform.localScale = new Vector3(s, s, 1f);
-        }
-
-        public void HidePokyun()
-        {
-            glow.enabled = false;
         }
 
         /// <summary>Shows a state at once on the table, cancelling all motion (used on restart).</summary>
@@ -296,7 +273,6 @@ namespace MemoryMatch.Unity
             view.sorting = bodyGo.AddComponent<SortingGroup>();
 
             view.shadow = UiText.Sprite("Shadow", view.body, null, new Color(0f, 0f, 0f, 0.5f), -1);
-            view.glow = UiText.Sprite("Glow", view.body, null, Color.clear, 0);
             view.back = UiText.Sprite("Back", view.body, null, Color.white, 1);
             view.face = UiText.Sprite("Face", view.body, null, Color.white, 1);
 

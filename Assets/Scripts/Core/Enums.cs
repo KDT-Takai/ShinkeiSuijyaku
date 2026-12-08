@@ -13,12 +13,6 @@ namespace MemoryMatch.Core
 
     public enum FlipResult { Rejected, First, Match, Mismatch }
 
-    /// <summary>Pachinko-style pre-notice before the second card turns (002 FR-S02).</summary>
-    public enum SakibareKind { None, Puchun, Pokyun }
-
-    /// <summary>Hold-icon colours, lowest expectation first (003 FR-H04).</summary>
-    public enum HoryuColor { White, Purple, Red, Gold, Gekiatsu }
-
-    /// <summary>Effect tendency chosen in the settings screen, in display order (003 FR-H15).</summary>
-    public enum CustomMode { Off, Normal, SakibareMode, SakiyomiChance, Merihari }
+    /// <summary>How long a missed pair stays face up before turning back (005 settings).</summary>
+    public enum FlipBackSpeed { Fast, Normal, Slow }
 }

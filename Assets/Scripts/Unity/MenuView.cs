@@ -23,12 +23,10 @@ namespace MemoryMatch.Unity
             "同じ数字ならペア成立で +100 点、同じ人がもう一度めくれます。\n" +
             "違う数字ならミスで -10 点、次の人の番になります。\n" +
             "全部そろったら終わり。点数がいちばん高い人の勝ちです。\n\n" +
-            "先バレ：2枚目を選んだとき、画面が暗くなったり（プチュン）\n" +
-            "カードのふちが赤く光ったり（ポキュン）すると当たりのチャンス。\n" +
-            "保留：盤面の上に出る玉の色が 白 → 紫 → 赤 → 金 → 激アツ と\n" +
-            "上がるほど当たりやすくなります。\n\n" +
+            "設定（Tab）では、ミスしたカードを戻す速さと\n" +
+            "ミスの減点のあり・なしを変えられます。\n\n" +
             "矢印キー 移動　Space／クリック めくる　R やり直し\n" +
-            "Tab 設定（カスタム・期待度表示）　Esc メニュー";
+            "Tab 設定　Esc メニュー";
 
         public SpriteRenderer cover;
         public SpriteRenderer dim;
@@ -56,7 +54,7 @@ namespace MemoryMatch.Unity
         public void Hide() => gameObject.SetActive(false);
 
         /// <summary>Draws the screen AppFlow is on. Hidden while playing.</summary>
-        public void Show(AppFlow flow, CustomMode mode)
+        public void Show(AppFlow flow)
         {
             if (flow.Screen == AppScreen.Playing)
             {

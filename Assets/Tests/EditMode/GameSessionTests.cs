@@ -116,9 +116,73 @@ namespace MemoryMatch.Core.Tests
         }
 
         [Test]
-        public void MismatchDelay_IsOneSecond()
+        public void MismatchDelay_IsOneSecond_ByDefault()
         {
-            Assert.AreEqual(1.0f, GameSession.MismatchDelay);
+            Assert.AreEqual(1.0f, NewSession().MismatchDelay);
+        }
+
+        // --- 005: settings ---
+
+        [Test]
+        public void SlowFlipBack_KeepsTheMissedPairUpLonger()
+        {
+            var session = NewSession();
+            session.UseSettings(new SettingsMenu(FlipBackSpeed.Slow));
+            MakeMismatch(session);
+
+            session.Tick(1.1f);
+            Assert.AreEqual(TurnPhase.ShowingMismatch, session.Game.Phase);
+            session.Tick(SettingsMenu.Delay(FlipBackSpeed.Slow) - 1.1f + 0.05f);
+            Assert.AreEqual(TurnPhase.AwaitingFirst, session.Game.Phase);
+        }
+
+        [Test]
+        public void FastFlipBack_TurnsTheMissedPairBackSooner()
+        {
+            var session = NewSession();
+            session.UseSettings(new SettingsMenu(FlipBackSpeed.Fast));
+            MakeMismatch(session);
+
+            session.Tick(SettingsMenu.Delay(FlipBackSpeed.Fast) + 0.05f);
+            Assert.AreEqual(TurnPhase.AwaitingFirst, session.Game.Phase);
+        }
+
+        // Takes the pair 0/1 (+100), then misses with 2 and 4.
+        static void MatchThenMiss(GameSession session)
+        {
+            session.HandleClick(0);
+            session.HandleClick(1);
+            session.HandleClick(2);
+            session.HandleClick(4);
+        }
+
+        [Test]
+        public void PenaltyOn_AMissCostsPoints()
+        {
+            var session = NewSession();
+            MatchThenMiss(session);
+            Assert.AreEqual(MemoryRules.MatchPoints - MemoryRules.MissPenalty, session.Game.Scores[0]);
+        }
+
+        [Test]
+        public void PenaltyOff_AMissCostsNothing_ButStillCounts()
+        {
+            var session = NewSession();
+            session.UseSettings(new SettingsMenu(missPenalty: false));
+            MatchThenMiss(session);
+            Assert.AreEqual(MemoryRules.MatchPoints, session.Game.Scores[0]);
+            Assert.AreEqual(1, session.Game.Misses[0]);
+        }
+
+        [Test]
+        public void TurningThePenaltyOffInTheMenu_AppliesFromTheNextFlip()
+        {
+            var session = NewSession();
+            session.HandleInput(InputCommand.ToggleSettings);
+            session.HandleSettingsClick(SettingsMenu.PenaltyRow);
+            session.HandleInput(InputCommand.ToggleSettings);
+            MatchThenMiss(session);
+            Assert.AreEqual(MemoryRules.MatchPoints, session.Game.Scores[0]);
         }
 
         // --- FR-015, FR-020 → M5, M8, SC-003 ---

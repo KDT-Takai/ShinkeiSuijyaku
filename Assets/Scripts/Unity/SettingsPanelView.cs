@@ -4,8 +4,8 @@ using UnityEngine;
 namespace MemoryMatch.Unity
 {
     /// <summary>
-    /// Right-edge settings (002 FR-S09, FR-S13; 003 FR-H15, FR-H16): a small "設定" tab that is always visible,
-    /// and a panel that slides in from the right with the five custom modes and the expectation display.
+    /// Right-edge settings (005): a small "設定" tab that is always visible, and a panel that slides in from
+    /// the right with the three flip-back speeds and the miss-penalty switch.
     /// Draws what MemoryGame tells it and answers which tab/row a world point hits; holds no state of its own
     /// beyond the slide.
     /// </summary>
@@ -16,11 +16,11 @@ namespace MemoryMatch.Unity
         const float TabWidth = 0.62f;
         const float TabHeight = 1.9f;
         const float RowHeight = 0.72f;
-        const float FirstRowY = 2.35f;
-        const float ExpectationGap = 0.35f;
+        const float FirstRowY = 1.95f;
+        const float PenaltyGap = 0.35f;
         const int Order = 140;
 
-        static readonly string[] ModeLabels = { "OFF", "ノーマル", "先バレモード", "先読みチャンス", "メリハリ" };
+        static readonly string[] SpeedLabels = { "はやい", "ふつう", "ゆっくり" };
 
         public Transform root;
         public SpriteRenderer panel;
@@ -29,6 +29,7 @@ namespace MemoryMatch.Unity
         public SpriteRenderer tabEdge;
         public TextMesh tabLabel;
         public TextMesh title;
+        public TextMesh caption;
         public SpriteRenderer highlight;
         public SpriteRenderer divider;
         public TextMesh[] options = new TextMesh[SettingsMenu.RowCount];
@@ -50,19 +51,19 @@ namespace MemoryMatch.Unity
         }
 
         /// <summary>Shows the menu state (follows SettingsMenu).</summary>
-        public void Set(bool isOpen, int selection, CustomMode mode, bool showExpectation)
+        public void Set(bool isOpen, int selection, FlipBackSpeed speed, bool missPenalty)
         {
             open = isOpen;
-            for (int i = 0; i < SettingsMenu.ExpectationRow; i++)
+            for (int i = 0; i < SettingsMenu.PenaltyRow; i++)
             {
-                bool chosen = i == (int)mode;
+                bool chosen = i == (int)speed;
                 options[i].color = chosen ? (Color)CardArt.Gold : CardArt.TextSoft;
                 marks[i].text = chosen ? "●" : "";
             }
-            var row = options[SettingsMenu.ExpectationRow];
-            row.text = showExpectation ? "期待度表示　ON" : "期待度表示　OFF";
-            row.color = showExpectation ? (Color)CardArt.Gold : CardArt.TextSoft;
-            marks[SettingsMenu.ExpectationRow].text = "";
+            var row = options[SettingsMenu.PenaltyRow];
+            row.text = PenaltyText(missPenalty);
+            row.color = missPenalty ? (Color)CardArt.Gold : CardArt.TextSoft;
+            marks[SettingsMenu.PenaltyRow].text = "";
             highlight.transform.localPosition = new Vector3(0.05f, RowY(Mathf.Clamp(selection, 0, SettingsMenu.RowCount - 1)), 0f);
         }
 
@@ -83,7 +84,9 @@ namespace MemoryMatch.Unity
         }
 
         static float RowY(int index) =>
-            FirstRowY - index * RowHeight - (index >= SettingsMenu.ExpectationRow ? ExpectationGap : 0f);
+            FirstRowY - index * RowHeight - (index >= SettingsMenu.PenaltyRow ? PenaltyGap : 0f);
+
+        static string PenaltyText(bool on) => on ? "ミス減点　ON" : "ミス減点　OFF";
 
         Vector2 TabCentre => (Vector2)root.position + new Vector2(-PanelWidth / 2f - TabWidth / 2f, 0f);
 
@@ -94,7 +97,7 @@ namespace MemoryMatch.Unity
             return Mathf.Abs(world.x - c.x) <= TabWidth / 2f && Mathf.Abs(world.y - c.y) <= TabHeight / 2f;
         }
 
-        /// <summary>Row under a world point (0..5), or -1. Only while the panel is fully open.</summary>
+        /// <summary>Row under a world point (0..3), or -1. Only while the panel is fully open.</summary>
         public int OptionAt(Vector2 world)
         {
             if (!open || openAmount < 0.99f) return -1;
@@ -139,24 +142,27 @@ namespace MemoryMatch.Unity
             view.tabLabel.transform.localPosition = new Vector3(tabX, 0f, 0f);
             view.tabLabel.lineSpacing = 0.9f;
 
-            view.title = UiText.Create("Title", go.transform, "カスタム", 48, TextAnchor.MiddleCenter, Order + 2, CardArt.TextSoft, FontRole.Mincho);
+            view.title = UiText.Create("Title", go.transform, "設定", 48, TextAnchor.MiddleCenter, Order + 2, CardArt.TextSoft, FontRole.Mincho);
             view.title.transform.localPosition = new Vector3(0.05f, 3.35f, 0f);
+            view.caption = UiText.Create("Caption", go.transform, "ミスしたカードを戻す速さ", 30, TextAnchor.MiddleCenter, Order + 2,
+                new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.8f));
+            view.caption.transform.localPosition = new Vector3(0.05f, 2.65f, 0f);
 
             view.highlight = UiText.Sprite("Highlight", go.transform, null, new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.16f), Order + 1);
             view.highlight.transform.localScale = new Vector3(PanelWidth - 0.4f, RowHeight - 0.08f, 1f);
 
             view.divider = UiText.Sprite("Divider", go.transform, null, new Color(CardArt.Gold.r, CardArt.Gold.g, CardArt.Gold.b, 0.6f), Order + 1);
-            view.divider.transform.localPosition = new Vector3(0.05f, (RowY(SettingsMenu.ExpectationRow - 1) + RowY(SettingsMenu.ExpectationRow)) / 2f, 0f);
+            view.divider.transform.localPosition = new Vector3(0.05f, (RowY(SettingsMenu.PenaltyRow - 1) + RowY(SettingsMenu.PenaltyRow)) / 2f, 0f);
             view.divider.transform.localScale = new Vector3(PanelWidth - 0.7f, 0.02f, 1f);
 
             for (int i = 0; i < SettingsMenu.RowCount; i++)
             {
-                bool expectation = i == SettingsMenu.ExpectationRow;
+                bool penalty = i == SettingsMenu.PenaltyRow;
                 view.marks[i] = UiText.Create($"Mark{i}", go.transform, "", 28, TextAnchor.MiddleCenter, Order + 2, CardArt.Gold);
                 view.marks[i].transform.localPosition = new Vector3(-1.4f, RowY(i), 0f);
-                view.options[i] = UiText.Create($"Option{i}", go.transform, expectation ? "期待度表示　OFF" : ModeLabels[i],
-                    expectation ? 38 : 42, TextAnchor.MiddleLeft, Order + 2, CardArt.TextSoft);
-                view.options[i].transform.localPosition = new Vector3(expectation ? -1.4f : -1.15f, RowY(i), 0f);
+                view.options[i] = UiText.Create($"Option{i}", go.transform, penalty ? PenaltyText(true) : SpeedLabels[i],
+                    penalty ? 38 : 42, TextAnchor.MiddleLeft, Order + 2, CardArt.TextSoft);
+                view.options[i].transform.localPosition = new Vector3(penalty ? -1.4f : -1.15f, RowY(i), 0f);
             }
 
             view.help = UiText.Create("Help", go.transform, "上下キー　選ぶ\nSpace　決定\nTab　閉じる", 34, TextAnchor.MiddleCenter, Order + 2,

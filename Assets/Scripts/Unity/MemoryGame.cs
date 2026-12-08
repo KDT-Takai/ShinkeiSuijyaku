@@ -15,9 +15,9 @@ namespace MemoryMatch.Unity
     {
         const float ResultDelay = 1.4f;
         const float SeatY = 4.75f;
-        /// <summary>Where the chosen custom mode and expectation display are kept between launches (003 FR-H17).</summary>
-        public const string CustomKey = "MemoryMatch.Custom";
-        public const string ShowExpectationKey = "MemoryMatch.ShowExpectation";
+        /// <summary>Where the chosen flip-back speed and miss penalty are kept between launches (005).</summary>
+        public const string FlipBackKey = "MemoryMatch.FlipBack";
+        public const string MissPenaltyKey = "MemoryMatch.MissPenalty";
         /// <summary>The last match setup (004 FR-T06).</summary>
         public const string MatchSetupKey = "MemoryMatch.MatchSetup";
 
@@ -35,19 +35,8 @@ namespace MemoryMatch.Unity
         public ResultCardView resultCard;
         public TextMesh info;
         public TextMesh help;
-        public SakibareView sakibareView;
         public SettingsPanelView settingsPanel;
-        public HoryuView horyuView;
         public MenuView menuView;
-        public AudioSource audioSource;
-
-        [Header("先バレの効果音（空なら無音）")]
-        public AudioClip puchunSound;
-        public AudioClip pokyunSound;
-
-        [Header("保留の効果音（空なら無音）")]
-        public AudioClip horyuAppearSound;
-        public AudioClip horyuRiseSound;
 
         [Header("State (read-only, for unity-cli)")]
         public string configError = "";
@@ -72,18 +61,10 @@ namespace MemoryMatch.Unity
         public string pileText = "";
         public int cardsInMotion;
         public bool resultPanelVisible;
-        public int sakibareRate;
         public bool settingsOpen;
         public int settingsSelection;
-        public bool sakibareActive;
-        public string lastSakibare = "";
-        public int sakibareCount;
-        public string customMode = "";
-        public bool showExpectation;
-        public bool horyuActive;
-        public string horyuColor = "";
-        public string lastHoryu = "";
-        public int horyuCount;
+        public string flipBackSpeed = "";
+        public bool missPenalty;
         public string screen = "";
         public int menuSelection;
         public string setupText = "";
@@ -98,22 +79,14 @@ namespace MemoryMatch.Unity
         SettingsMenu sharedSettings;
         BoardSnapshot previous;
         float resultTimer = -1f;
-        int shownSakibareCount;
-        int glowingCard = -1;
-        CustomMode savedMode;
-        bool savedShowExpectation;
-        int shownHoryuCount;
-        bool wasHoryuActive;
-        int horyuRestartCount;
-        HoryuColor shownHoryuColor;
-        float horyuSinceStart;
-        float horyuSinceRise;
+        FlipBackSpeed savedSpeed;
+        bool savedMissPenalty;
 
         void Awake()
         {
-            savedMode = CustomModes.Normalize(PlayerPrefs.GetInt(CustomKey, (int)CustomModes.Default));
-            savedShowExpectation = PlayerPrefs.GetInt(ShowExpectationKey, 0) == 1;
-            sharedSettings = new SettingsMenu(savedMode, savedShowExpectation);
+            savedSpeed = SettingsMenu.Normalize(PlayerPrefs.GetInt(FlipBackKey, (int)SettingsMenu.DefaultSpeed));
+            savedMissPenalty = PlayerPrefs.GetInt(MissPenaltyKey, 1) == 1;
+            sharedSettings = new SettingsMenu(savedSpeed, savedMissPenalty);
             app = new AppFlow(MatchSetup.Parse(PlayerPrefs.GetString(MatchSetupKey, "")));
             NewMatch();
             Publish();
@@ -130,12 +103,6 @@ namespace MemoryMatch.Unity
 
             resultTimer = -1f;
             if (resultCard != null) resultCard.Hide();
-            if (sakibareView != null) sakibareView.Hide();
-            if (horyuView != null) horyuView.Hide();
-            if (glowingCard >= 0 && cards[glowingCard] != null) cards[glowingCard].HidePokyun();
-            glowingCard = -1;
-            shownSakibareCount = shownHoryuCount = 0;
-            wasHoryuActive = false;
             foreach (var seat in seats) if (seat != null) seat.ResetPile();
             LayoutSeats();
             for (int i = 0; i < cards.Length; i++)
@@ -329,109 +296,30 @@ namespace MemoryMatch.Unity
                 }
             }
 
-            if (menuView != null) menuView.Show(app, sharedSettings.Mode);
+            if (menuView != null) menuView.Show(app);
             if (settingsPanel != null) settingsPanel.gameObject.SetActive(SettingsAvailable);
             if (resultCard != null && ResultShown) resultCard.SetSelection(app.Selection);
             bool watching = app.Setup.AllCpu && (playing || app.Screen == AppScreen.Paused);
             if (help != null) help.text = watching ? $"観戦中　×{app.Setup.EffectiveSpeed}　　·　　Esc　メニュー" : PlayHelp;
 
             Render();
-            RenderSakibare();
-            RenderHoryu();
             RenderSettings();
             Publish();
         }
 
-        /// <summary>Draws the settings screen and saves the choices when they change (002 FR-S09, 003 FR-H15〜FR-H17).</summary>
+        /// <summary>Draws the settings screen and saves the choices when they change (005).</summary>
         void RenderSettings()
         {
             var menu = session.Settings;
-            if (settingsPanel != null) settingsPanel.Set(menu.IsOpen, menu.Selection, menu.Mode, menu.ShowExpectation);
-            if (menu.Mode != savedMode || menu.ShowExpectation != savedShowExpectation)
+            if (settingsPanel != null) settingsPanel.Set(menu.IsOpen, menu.Selection, menu.Speed, menu.MissPenalty);
+            if (menu.Speed != savedSpeed || menu.MissPenalty != savedMissPenalty)
             {
-                savedMode = menu.Mode;
-                savedShowExpectation = menu.ShowExpectation;
-                PlayerPrefs.SetInt(CustomKey, (int)savedMode);
-                PlayerPrefs.SetInt(ShowExpectationKey, savedShowExpectation ? 1 : 0);
+                savedSpeed = menu.Speed;
+                savedMissPenalty = menu.MissPenalty;
+                PlayerPrefs.SetInt(FlipBackKey, (int)savedSpeed);
+                PlayerPrefs.SetInt(MissPenaltyKey, savedMissPenalty ? 1 : 0);
                 PlayerPrefs.Save();
             }
-        }
-
-        /// <summary>
-        /// Draws the hold above the board (003 FR-H11〜FR-H14): hides 「残り N 組」 while it shows, pops on each
-        /// colour step, and plays the optional sounds. The final colour is never shown or logged before it is reached.
-        /// </summary>
-        void RenderHoryu()
-        {
-            bool active = session.IsHoryuActive;
-            if (session.HoryuCount != shownHoryuCount)
-            {
-                shownHoryuCount = session.HoryuCount;
-                horyuRestartCount = session.RestartCount;
-                shownHoryuColor = HoryuColor.White;
-                horyuSinceStart = horyuSinceRise = 0f;
-                lastEffect = $"Horyu {session.PendingIndex} {PlayerName(session.Game.CurrentPlayer)}";
-                effectCount++;
-                Play(horyuAppearSound);
-            }
-
-            if (active)
-            {
-                var color = session.HoryuColor;
-                if (color != shownHoryuColor)
-                {
-                    shownHoryuColor = color;
-                    horyuSinceRise = 0f;
-                    Play(horyuRiseSound);
-                }
-                horyuSinceStart += Time.deltaTime;
-                horyuSinceRise += Time.deltaTime;
-                if (horyuView != null) horyuView.Show(color, horyuSinceStart, horyuSinceRise, session.Settings.ShowExpectation);
-                if (info != null) info.gameObject.SetActive(false);
-            }
-            else
-            {
-                if (wasHoryuActive && session.HasLastHoryu && session.RestartCount == horyuRestartCount)
-                {
-                    lastEffect = $"HoryuEnd {session.LastHoryuColor} {session.LastHoryuCard} {PlayerName(session.LastHoryuPlayer)}";
-                    effectCount++;
-                }
-                if (horyuView != null) horyuView.Hide();
-                if (info != null) info.gameObject.SetActive(true);
-            }
-            wasHoryuActive = active;
-        }
-
-        void Play(AudioClip clip)
-        {
-            if (clip != null && audioSource != null) audioSource.PlayOneShot(clip);
-        }
-
-        /// <summary>Draws the running pre-notice (002 FR-S02) and starts its sound once (FR-S15).</summary>
-        void RenderSakibare()
-        {
-            if (session.SakibareCount != shownSakibareCount)
-            {
-                shownSakibareCount = session.SakibareCount;
-                lastEffect = $"Sakibare {session.LastSakibareKind} {session.LastSakibareCard} {PlayerName(session.LastSakibarePlayer)}";
-                effectCount++;
-                var clip = session.LastSakibareKind == SakibareKind.Puchun ? puchunSound : pokyunSound;
-                if (clip != null && audioSource != null) audioSource.PlayOneShot(clip);
-            }
-
-            bool puchun = session.IsSakibareActive && session.PendingKind == SakibareKind.Puchun;
-            bool pokyun = session.IsSakibareActive && session.PendingKind == SakibareKind.Pokyun;
-
-            if (sakibareView != null)
-            {
-                if (puchun) sakibareView.ShowPuchun(session.PendingElapsed);
-                else sakibareView.Hide();
-            }
-
-            int target = pokyun ? session.PendingIndex : -1;
-            if (glowingCard >= 0 && glowingCard != target && cards[glowingCard] != null) cards[glowingCard].HidePokyun();
-            glowingCard = target;
-            if (target >= 0 && cards[target] != null) cards[target].ShowPokyun(session.PendingElapsed);
         }
 
         BoardSnapshot Capture() => BoardSnapshot.From(session.Game, session.RestartCount);
@@ -605,24 +493,10 @@ namespace MemoryMatch.Unity
             spectating = setup.AllCpu && (app.Screen == AppScreen.Playing || app.Screen == AppScreen.Paused);
             speed = setup.EffectiveSpeed;
 
-            // 002 contracts/sakibare-state.md. Whether the held card will match is never published (FR-S08).
-            sakibareRate = session.SakibareRate;
             settingsOpen = session.Settings.IsOpen;
             settingsSelection = session.Settings.Selection;
-            customMode = session.Settings.Mode.ToString();
-            showExpectation = session.Settings.ShowExpectation;
-            // 003 contracts/horyu-state.md: only the colour shown now; the final colour once the hold has ended.
-            horyuActive = session.IsHoryuActive;
-            horyuColor = horyuActive ? session.HoryuColor.ToString() : "";
-            horyuCount = session.HoryuCount;
-            lastHoryu = session.HasLastHoryu
-                ? $"{session.LastHoryuColor} {session.LastHoryuCard} {PlayerName(session.LastHoryuPlayer)}"
-                : "";
-            sakibareActive = session.IsSakibareActive;
-            sakibareCount = session.SakibareCount;
-            lastSakibare = session.SakibareCount == 0
-                ? ""
-                : $"{session.LastSakibareKind} {session.LastSakibareCard} {PlayerName(session.LastSakibarePlayer)}";
+            flipBackSpeed = session.Settings.Speed.ToString();
+            missPenalty = session.Settings.MissPenalty;
         }
 
         string PlayerName(int index) => $"P{index + 1}";

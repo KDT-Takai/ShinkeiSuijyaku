@@ -385,18 +385,6 @@ namespace MemoryMatch.Core.Tests
         }
 
         [Test]
-        public void WouldMatch_TellsWhetherTheSecondCardMakesAPair()
-        {
-            var game = NewGame();
-            Assert.IsFalse(game.WouldMatch(1), "no first card yet");
-
-            game.TryFlip(0);
-            Assert.IsTrue(game.WouldMatch(1));
-            Assert.IsFalse(game.WouldMatch(2));
-            Assert.IsFalse(game.WouldMatch(0), "the first card itself");
-        }
-
-        [Test]
         public void Queries_DoNotChangeState_OrRevealCards()
         {
             var game = NewGame();
@@ -406,8 +394,7 @@ namespace MemoryMatch.Core.Tests
             revealed = 0;
 
             game.CanFlip(1);
-            game.WouldMatch(1);
-            game.WouldMatch(2);
+            game.CanFlip(2);
 
             Assert.AreEqual(0, revealed);
             Assert.AreEqual(CardState.FaceDown, game.States[1]);

@@ -62,12 +62,8 @@ namespace MemoryMatch.EditorTools
             game.seats = seats;
             game.turnLine = TurnLine.Create();
             game.resultCard = ResultCardView.Create();
-            game.sakibareView = SakibareView.Create();
             game.settingsPanel = SettingsPanelView.Create();
-            game.horyuView = HoryuView.Create();
             game.menuView = MenuView.Create();
-            game.audioSource = game.gameObject.AddComponent<AudioSource>();
-            game.audioSource.playOnAwake = false;
             game.info = info;
             game.help = help;
 
