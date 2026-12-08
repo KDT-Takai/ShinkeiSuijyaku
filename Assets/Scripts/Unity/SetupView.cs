@@ -53,6 +53,7 @@ namespace MemoryMatch.Unity
 
         // Layout of what is on screen, for hit tests.
         int rowCount;
+        readonly SetupRow[] shownRows = new SetupRow[MaxRows];
         int startRow = -1;
         int backRow = -1;
         readonly int[] optionCounts = new int[MaxRows];
@@ -76,6 +77,7 @@ namespace MemoryMatch.Unity
             for (int i = 0; i < MaxRows; i++)
             {
                 var row = i < rowCount ? rows[i] : SetupRow.Back;
+                shownRows[i] = row;
                 bool valueRow = i < rowCount && row != SetupRow.Start && row != SetupRow.Back;
                 labels[i].gameObject.SetActive(valueRow);
                 chips[i].gameObject.SetActive(false);
@@ -91,7 +93,7 @@ namespace MemoryMatch.Unity
                 if (i < rowCount && row == SetupRow.Back) backRow = i;
                 if (!valueRow) continue;
 
-                float y = RowY(i);
+                float y = RowY(row);
                 bool on = i == selected;
                 string label = LabelFor(row);
                 labels[i].text = label;
@@ -132,8 +134,9 @@ namespace MemoryMatch.Unity
             marker.gameObject.SetActive(focusValue);
             if (focusValue)
             {
-                focus.Place(0f, RowY(selected), PanelWidth - 0.5f, RowHeight + 0.04f);
-                marker.transform.localPosition = new Vector3(-PanelWidth / 2f + 0.5f, RowY(selected), 0f);
+                float y = RowY(shownRows[selected]);
+                focus.Place(0f, y, PanelWidth - 0.5f, RowHeight + 0.04f);
+                marker.transform.localPosition = new Vector3(-PanelWidth / 2f + 0.5f, y, 0f);
             }
 
             // Start: a gold-lined button that turns into an ivory card when chosen.
@@ -185,7 +188,9 @@ namespace MemoryMatch.Unity
             return OptionsLeft + w / 2f + option * (w + OptionGap);
         }
 
-        static float RowY(int i) => Top - i * RowStep;
+        // Every setting has its own fixed line (人数, P1〜P4, CPU の強さ, 観戦の速さ, in SetupRow order), so a row
+        // never moves when others appear or go; lines of hidden settings stay empty.
+        static float RowY(SetupRow row) => Top - (int)row * RowStep;
 
         /// <summary>The row under a world point (value rows, start, もどる), or -1.</summary>
         public int RowAt(Vector2 world) => HitAt(world, out _);
@@ -207,7 +212,7 @@ namespace MemoryMatch.Unity
             for (int i = 0; i < rowCount; i++)
             {
                 if (i == startRow || i == backRow) continue;
-                if (Mathf.Abs(local.y - RowY(i)) > RowStep / 2f) continue;
+                if (Mathf.Abs(local.y - RowY(shownRows[i])) > RowStep / 2f) continue;
                 int count = optionCounts[i];
                 float w = OptionWidth(count);
                 for (int o = 0; o < count; o++)
