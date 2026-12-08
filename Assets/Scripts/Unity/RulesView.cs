@@ -56,6 +56,13 @@ namespace MemoryMatch.Unity
             "52枚のトランプを裏向きに並べ、1回の手番で2枚めくります。\n" +
             "26組すべてそろったら終わり。点数がいちばん高い人の勝ちです。";
 
+        // Mode tabs, shown when the rules were opened from the title (either mode can be read).
+        const float TabX = 2.3f;
+        const float TabY = 5.05f;
+        static readonly string[] TabNames = { "クラシック", "ポーカー衰弱" };
+        public TextMesh[] tabs = new TextMesh[2];
+        public SpriteRenderer tabLine;
+
         public TextMesh intro;
         public TextMesh[] titles = new TextMesh[MaxRows];
         public TextMesh[] details = new TextMesh[MaxRows];
@@ -71,9 +78,29 @@ namespace MemoryMatch.Unity
 
         public void Hide() => gameObject.SetActive(false);
 
-        public void Show(GameMode mode)
+        void Awake() => tabLine.sprite = CardArt.Pixel;
+
+        /// <summary>Tab under a world point while the tabs are shown, or null.</summary>
+        public GameMode? TabAt(Vector2 world)
+        {
+            if (!gameObject.activeInHierarchy || !tabs[0].gameObject.activeSelf) return null;
+            var local = world - (Vector2)transform.position;
+            if (Mathf.Abs(local.y - TabY) > 0.5f) return null;
+            if (Mathf.Abs(local.x + TabX) <= 2f) return GameMode.Classic;
+            if (Mathf.Abs(local.x - TabX) <= 2f) return GameMode.Poker;
+            return null;
+        }
+
+        public void Show(GameMode mode, bool withTabs)
         {
             gameObject.SetActive(true);
+            for (int t = 0; t < 2; t++)
+            {
+                tabs[t].gameObject.SetActive(withTabs);
+                tabs[t].color = (int)mode == t ? (Color)CardArt.Gold : new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.55f);
+            }
+            tabLine.enabled = withTabs;
+            tabLine.transform.localPosition = new Vector3(mode == GameMode.Classic ? -TabX : TabX, TabY - 0.5f, 0f);
             bool poker = mode == GameMode.Poker;
             var examples = poker ? PokerExamples : ClassicExamples;
             intro.text = poker ? PokerIntro : ClassicIntro;
@@ -113,7 +140,7 @@ namespace MemoryMatch.Unity
         }
 
         // "SA", "H10", "DK" → card id.
-        static int Id(string code)
+        public static int Id(string code)
         {
             int suit = "SHDC".IndexOf(code[0]);
             string rank = code.Substring(1);
@@ -126,13 +153,20 @@ namespace MemoryMatch.Unity
             var go = new GameObject("Rules");
             go.transform.SetParent(parent, false);
             var view = go.AddComponent<RulesView>();
-            view.intro = UiText.Create("Intro", go.transform, "", 50, TextAnchor.UpperCenter, Order, CardArt.TextSoft);
+            view.intro = UiText.Create("Intro", go.transform, "", 52, TextAnchor.UpperCenter, Order, CardArt.TextSoft);
             view.intro.transform.localPosition = new Vector3(0f, 4.35f, 0f);
             view.intro.lineSpacing = 1.25f;
+            for (int t = 0; t < 2; t++)
+            {
+                view.tabs[t] = UiText.Create($"Tab{t}", go.transform, TabNames[t], 80, TextAnchor.MiddleCenter, Order, CardArt.TextSoft, FontRole.Mincho);
+                view.tabs[t].transform.localPosition = new Vector3(t == 0 ? -TabX : TabX, TabY, 0f);
+            }
+            view.tabLine = UiText.Sprite("TabLine", go.transform, null, CardArt.Gold, Order);
+            view.tabLine.transform.localScale = new Vector3(3.2f, 0.04f, 1f);
             for (int i = 0; i < MaxRows; i++)
             {
-                view.titles[i] = UiText.Create($"Title{i}", go.transform, "", 64, TextAnchor.MiddleLeft, Order, CardArt.Gold, FontRole.Mincho);
-                view.details[i] = UiText.Create($"Detail{i}", go.transform, "", 50, TextAnchor.MiddleLeft, Order, CardArt.TextSoft);
+                view.titles[i] = UiText.Create($"Title{i}", go.transform, "", 68, TextAnchor.MiddleLeft, Order, CardArt.Gold, FontRole.Mincho);
+                view.details[i] = UiText.Create($"Detail{i}", go.transform, "", 54, TextAnchor.MiddleLeft, Order, CardArt.TextSoft);
             }
             for (int i = 0; i < view.cards.Length; i++)
             {

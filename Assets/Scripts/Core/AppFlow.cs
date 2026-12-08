@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace MemoryMatch.Core
 {
-    public enum AppScreen { Title, Setup, HowTo, Playing, Paused, Rules }
+    public enum AppScreen { Title, Setup, Playing, Paused, Rules }
 
     /// <summary>Call is Enter: 勝負 while playing ポーカー衰弱, the same as Confirm on menus (006 research R6).</summary>
     public enum AppInput { Up, Down, Left, Right, Confirm, Back, Restart, Call }
@@ -23,7 +23,7 @@ namespace MemoryMatch.Core
     /// </summary>
     public sealed class AppFlow
     {
-        public const int TitleItems = 3;   // クラシック / ポーカー衰弱 / あそびかた
+        public const int TitleItems = 3;   // クラシック / ポーカー衰弱 / ルール
         public const int PauseItems = 4;   // つづける / ルール / やり直す / タイトルへ
         public const int ResultItems = 2;  // もう一度 / タイトルへ
 
@@ -45,6 +45,12 @@ namespace MemoryMatch.Core
         public AppScreen Screen { get; private set; }
         /// <summary>The game chosen on the title (006 FR-P01).</summary>
         public GameMode Mode { get; private set; }
+
+        /// <summary>The mode whose rules the rules screen shows.</summary>
+        public GameMode RulesMode { get; private set; }
+
+        /// <summary>The rules screen was opened from the title, so either mode's rules can be shown (←→ / tabs).</summary>
+        public bool RulesFromTitle => Screen == AppScreen.Rules && rulesReturn == AppScreen.Title;
         public MatchSetup ClassicSetup { get; }
         public MatchSetup PokerSetup { get; }
         /// <summary>Setup of the chosen game; each game keeps its own (FR-P03).</summary>
@@ -95,12 +101,11 @@ namespace MemoryMatch.Core
             {
                 case AppScreen.Title: return OnTitle(input);
                 case AppScreen.Setup: return OnSetup(input);
-                case AppScreen.HowTo:
-                    if (input == AppInput.Confirm || input == AppInput.Back) Screen = AppScreen.Title;
-                    return AppAction.None;
                 case AppScreen.Paused: return OnPaused(input);
                 case AppScreen.Rules:
                     if (input == AppInput.Confirm || input == AppInput.Back) Screen = rulesReturn;
+                    else if (input == AppInput.Left) ShowRulesOf(GameMode.Classic);
+                    else if (input == AppInput.Right) ShowRulesOf(GameMode.Poker);
                     return AppAction.None;
                 default: return resultShown ? OnResult(input) : OnPlaying(input);
             }
@@ -128,7 +133,6 @@ namespace MemoryMatch.Core
             {
                 case AppScreen.Title: titleSelection = Clamp(row, TitleItems); return true;
                 case AppScreen.Setup: setupSelection = Clamp(row, SetupRows.Count); return true;
-                case AppScreen.HowTo: return true;
                 case AppScreen.Rules: return true;
                 case AppScreen.Paused: pauseSelection = Clamp(row, PauseItems); return true;
                 case AppScreen.Playing:
@@ -149,8 +153,7 @@ namespace MemoryMatch.Core
             switch (item)
             {
                 case SideItem.Rules:
-                    rulesReturn = AppScreen.Playing;
-                    Screen = AppScreen.Rules;
+                    OpenRules(AppScreen.Playing, Mode);
                     return AppAction.None;
                 case SideItem.Restart:
                     resultSelection = 0;
@@ -161,12 +164,28 @@ namespace MemoryMatch.Core
             }
         }
 
+        /// <summary>Shows another mode's rules; only when the rules were opened from the title.</summary>
+        public void ShowRulesOf(GameMode mode)
+        {
+            if (RulesFromTitle) RulesMode = mode;
+        }
+
+        void OpenRules(AppScreen back, GameMode mode)
+        {
+            rulesReturn = back;
+            RulesMode = mode;
+            Screen = AppScreen.Rules;
+        }
+
         AppAction OnTitle(AppInput input)
         {
             switch (input)
             {
                 case AppInput.Up: titleSelection = Clamp(titleSelection - 1, TitleItems); break;
                 case AppInput.Down: titleSelection = Clamp(titleSelection + 1, TitleItems); break;
+                // The two modes sit side by side.
+                case AppInput.Left: if (titleSelection < 2) titleSelection = 0; break;
+                case AppInput.Right: if (titleSelection < 2) titleSelection = 1; break;
                 case AppInput.Confirm:
                     if (titleSelection < 2)
                     {
@@ -174,7 +193,7 @@ namespace MemoryMatch.Core
                         Screen = AppScreen.Setup;
                         setupSelection = 0;
                     }
-                    else Screen = AppScreen.HowTo;
+                    else OpenRules(AppScreen.Title, GameMode.Classic);
                     break;
             }
             return AppAction.None;
@@ -239,7 +258,7 @@ namespace MemoryMatch.Core
                 case AppInput.Back: Screen = AppScreen.Playing; break;
                 case AppInput.Confirm:
                     if (pauseSelection == 0) { Screen = AppScreen.Playing; }
-                    else if (pauseSelection == 1) { rulesReturn = AppScreen.Paused; Screen = AppScreen.Rules; }
+                    else if (pauseSelection == 1) { OpenRules(AppScreen.Paused, Mode); }
                     else if (pauseSelection == 2) { Screen = AppScreen.Playing; resultSelection = 0; return AppAction.Restart; }
                     else { Screen = AppScreen.Title; return AppAction.QuitMatch; }
                     break;

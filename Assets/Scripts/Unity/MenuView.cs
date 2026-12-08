@@ -4,7 +4,7 @@ using UnityEngine;
 namespace MemoryMatch.Unity
 {
     /// <summary>
-    /// The screens around the match (004 FR-T01, FR-T13): title, match setup, how to play and the pause menu.
+    /// The screens around the match (004 FR-T01, FR-T13): title, match setup, rules and the pause menu.
     /// A full-screen felt cover (or a dimmed table for the pause menu) with a heading and selectable rows.
     /// Draws what AppFlow says and answers which row a world point hits.
     /// </summary>
@@ -14,23 +14,9 @@ namespace MemoryMatch.Unity
         const int Order = 120;
         const float RowStep = 0.82f;
 
-        static readonly string[] TitleItems = { "クラシック", "ポーカー衰弱", "あそびかた" };
         static readonly string[] PauseItems = { "つづける", "ルール", "やり直す", "タイトルへ" };
         static readonly string[] BackItem = { "もどる" };
         static readonly string[] LevelNames = { "弱い", "普通", "強い" };
-
-        const string HowToText =
-            "<color=#C8A45D>クラシック</color>\n" +
-            "52枚のトランプを裏向きに並べ、1回に2枚めくります。\n" +
-            "同じ数字ならペアで +100 点、続けてめくれます。違う数字ならミスで -10 点、次の人の番。\n" +
-            "全部そろったら終わり。点数がいちばん高い人の勝ちです。\n\n" +
-            "<color=#C8A45D>ポーカー衰弱</color>\n" +
-            "1枚ずつ5枚までめくれます。めくったカード全部で役ができていれば「勝負」で取れて、続けてめくれます。\n" +
-            "役がないのに勝負するか、5枚めくって役がなければバースト。カードは裏に戻ります。\n" +
-            "ペア 100　スリーカード 300　ツーペア 250　フォーカード 1200\n" +
-            "ストレート 500　フラッシュ 600　フルハウス 800　ストレートフラッシュ 3000\n" +
-            "人数を1人にすると、バースト10回までで自己ベストをめざすひとりモードです。\n\n" +
-            "矢印キー 移動　Space／クリック めくる　Enter 勝負　R やり直し　Esc メニュー";
 
         public SpriteRenderer cover;
         public SpriteRenderer dim;
@@ -42,6 +28,7 @@ namespace MemoryMatch.Unity
         public TextMesh heading;
         public TextMesh body;
         public RulesView rules;
+        public TitleView choices;
         public SpriteRenderer highlight;
         public TextMesh[] labels = new TextMesh[MaxRows];
         public TextMesh[] values = new TextMesh[MaxRows];
@@ -74,41 +61,37 @@ namespace MemoryMatch.Unity
 
             bool paused = flow.Screen == AppScreen.Paused;
             bool onRules = flow.Screen == AppScreen.Rules;
-            // Over the table (pause, rules) the board shows dimmed behind a panel; elsewhere the felt cover.
-            cover.enabled = !paused && !onRules;
-            dim.enabled = paused || onRules;
+            // Over the table (pause, rules in a match) the board shows dimmed behind a panel; elsewhere the felt cover.
+            bool overTable = paused || (onRules && !flow.RulesFromTitle);
+            cover.enabled = !overTable;
+            dim.enabled = overTable;
             panel.enabled = panelEdge.enabled = paused || onRules;
             panel.transform.localPosition = new Vector3(0f, onRules ? 0f : 0.2f, 0f);
             panel.transform.localScale = onRules ? new Vector3(19.6f, 11.4f, 1f) : new Vector3(6.4f, 6.4f, 1f);
             panelEdge.transform.localPosition = new Vector3(0f, onRules ? 5.7f : 3.4f, 0f);
             panelEdge.transform.localScale = new Vector3(onRules ? 19.6f : 6.4f, 0.03f, 1f);
-            if (onRules) rules.Show(flow.Mode);
+            if (onRules) rules.Show(flow.RulesMode, flow.RulesFromTitle);
             else rules.Hide();
+            if (flow.Screen == AppScreen.Title) choices.Show(flow.Selection);
+            else choices.Hide();
             title.gameObject.SetActive(flow.Screen == AppScreen.Title);
             subtitle.gameObject.SetActive(flow.Screen == AppScreen.Title);
-            suits.gameObject.SetActive(flow.Screen == AppScreen.Title);
-            heading.gameObject.SetActive(flow.Screen != AppScreen.Title);
-            body.gameObject.SetActive(flow.Screen == AppScreen.HowTo);
+            suits.gameObject.SetActive(false);
+            heading.gameObject.SetActive(flow.Screen != AppScreen.Title && !flow.RulesFromTitle);
+            body.gameObject.SetActive(false);
 
             switch (flow.Screen)
             {
                 case AppScreen.Title:
-                    SetRows(TitleItems, null, -0.9f, flow.Selection);
+                    SetRows(new string[0], null, 0f, 0);
                     break;
                 case AppScreen.Setup:
                     heading.text = flow.Mode == GameMode.Poker ? "ポーカー衰弱" : "クラシック";
                     heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
                     ShowSetup(flow);
                     break;
-                case AppScreen.HowTo:
-                    heading.text = "あそびかた";
-                    heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
-                    body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
-                    body.text = HowToText;
-                    SetRows(BackItem, null, -4.3f, 0);
-                    break;
                 case AppScreen.Rules:
-                    heading.text = flow.Mode == GameMode.Poker ? "ルール　ポーカー衰弱" : "ルール　クラシック";
+                    heading.text = flow.RulesMode == GameMode.Poker ? "ルール　ポーカー衰弱" : "ルール　クラシック";
                     heading.transform.localPosition = new Vector3(0f, 5.05f, 0f);
                     SetRows(BackItem, null, -4.75f, 0);
                     break;
@@ -188,6 +171,7 @@ namespace MemoryMatch.Unity
         public int RowAt(Vector2 world)
         {
             if (!gameObject.activeSelf) return -1;
+            if (choices.gameObject.activeSelf) return choices.ItemAt(world);
             var local = world - (Vector2)transform.position;
             if (Mathf.Abs(local.x) > 4.4f) return -1;
             for (int i = 0; i < rowCount; i++)
@@ -201,6 +185,9 @@ namespace MemoryMatch.Unity
         /// Which way a click at a world point changes a value row: -1 on the left half of the value ("‹"),
         /// otherwise +1 (the right half "›", or the row's label).
         /// </summary>
+        /// <summary>The rules tab under a world point, or null.</summary>
+        public GameMode? RulesTabAt(Vector2 world) => rules.TabAt(world);
+
         public int StepAt(Vector2 world)
         {
             int row = RowAt(world);
@@ -236,9 +223,9 @@ namespace MemoryMatch.Unity
             view.panelEdge.transform.localScale = new Vector3(6.4f, 0.03f, 1f);
 
             view.title = UiText.Create("Title", go.transform, "神経衰弱", 200, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
-            view.title.transform.localPosition = new Vector3(0f, 3.1f, 0f);
+            view.title.transform.localPosition = new Vector3(0f, 4.15f, 0f);
             view.subtitle = UiText.Create("Subtitle", go.transform, "MEMORY  MATCH", 56, TextAnchor.MiddleCenter, Order + 3, CardArt.Gold, FontRole.Serif);
-            view.subtitle.transform.localPosition = new Vector3(0f, 1.75f, 0f);
+            view.subtitle.transform.localPosition = new Vector3(0f, 2.85f, 0f);
             view.suits = UiText.Create("Suits", go.transform,
                 "♠　<color=#A92A24>♥</color>　<color=#A92A24>♦</color>　♣", 72, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft);
             view.suits.richText = true;
@@ -249,6 +236,7 @@ namespace MemoryMatch.Unity
             view.body.richText = true;
 
             view.rules = RulesView.Create(go.transform);
+            view.choices = TitleView.Create(go.transform);
             view.body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
             view.body.lineSpacing = 1.2f;
 

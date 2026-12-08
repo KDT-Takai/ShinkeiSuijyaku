@@ -161,6 +161,12 @@ namespace MemoryMatch.Unity
         {
             if (app.Screen != AppScreen.Playing)
             {
+                var tab = menuView != null ? menuView.RulesTabAt(world) : null;
+                if (tab != null)
+                {
+                    app.ShowRulesOf(tab.Value);
+                    return;
+                }
                 int row = menuView != null ? menuView.RowAt(world) : -1;
                 if (row >= 0) Apply(app.Click(row, false, menuView.StepAt(world)), AppInput.Confirm);
                 return;

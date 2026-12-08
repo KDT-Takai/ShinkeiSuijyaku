@@ -117,9 +117,9 @@ namespace MemoryMatch.Unity
         }
 
         /// <summary>A still, face-up example card drawn above menus (007 rules screen).</summary>
-        public void ShowStill(int card, int sortingOrder)
+        public void ShowStill(int card, int sortingOrder, bool faceUp = true)
         {
-            Snap(CardState.FaceUp, card);
+            Snap(faceUp ? CardState.FaceUp : CardState.FaceDown, faceUp ? card : -1);
             sorting.sortingOrder = sortingOrder;
             slot.enabled = false;
         }

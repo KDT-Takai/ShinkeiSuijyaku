@@ -29,7 +29,7 @@ namespace MemoryMatch.Core.Tests
             Go(f, AppInput.Down);
             Assert.AreEqual(2, f.Selection, "stops at the last item");
             Go(f, AppInput.Confirm);
-            Assert.AreEqual(AppScreen.HowTo, f.Screen);
+            Assert.AreEqual(AppScreen.Rules, f.Screen);
             Go(f, AppInput.Back);
             Assert.AreEqual(AppScreen.Title, f.Screen);
 
@@ -175,14 +175,56 @@ namespace MemoryMatch.Core.Tests
         }
 
         [Test]
-        public void HowTo_ClickReturnsToTitle()
+        public void TitleRules_ClickReturnsToTitle()
         {
             var f = NewFlow();
             Go(f, AppInput.Down); Go(f, AppInput.Down);
             Go(f, AppInput.Confirm);
-            Assert.AreEqual(AppScreen.HowTo, f.Screen);
+            Assert.AreEqual(AppScreen.Rules, f.Screen);
             f.Click(0, false);
             Assert.AreEqual(AppScreen.Title, f.Screen);
+        }
+
+        [Test]
+        public void Title_LeftRightPicksMode()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Right);
+            Assert.AreEqual(1, f.Selection);
+            Go(f, AppInput.Left);
+            Assert.AreEqual(0, f.Selection);
+            Go(f, AppInput.Down); Go(f, AppInput.Down);
+            Go(f, AppInput.Right);
+            Assert.AreEqual(2, f.Selection, "the rules row stays put");
+        }
+
+        [Test]
+        public void TitleRules_SwitchModes()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm);
+            Assert.IsTrue(f.RulesFromTitle);
+            Assert.AreEqual(GameMode.Classic, f.RulesMode);
+            Go(f, AppInput.Right);
+            Assert.AreEqual(GameMode.Poker, f.RulesMode);
+            Go(f, AppInput.Left);
+            Assert.AreEqual(GameMode.Classic, f.RulesMode);
+            f.ShowRulesOf(GameMode.Poker);
+            Assert.AreEqual(GameMode.Poker, f.RulesMode);
+            Go(f, AppInput.Back);
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+        }
+
+        [Test]
+        public void GameRules_ShowTheModeBeingPlayed()
+        {
+            var f = Playing();
+            f.Side(SideItem.Rules, false);
+            Assert.IsFalse(f.RulesFromTitle);
+            Assert.AreEqual(GameMode.Classic, f.RulesMode);
+            Go(f, AppInput.Right);
+            f.ShowRulesOf(GameMode.Poker);
+            Assert.AreEqual(GameMode.Classic, f.RulesMode, "no switching during a match");
         }
 
         [Test]
@@ -199,10 +241,10 @@ namespace MemoryMatch.Core.Tests
         public void MenuScreens_DoNotPassInputToTheGame()
         {
             var f = NewFlow();
-            foreach (var screen in new[] { AppScreen.Title, AppScreen.Setup, AppScreen.HowTo })
+            foreach (var screen in new[] { AppScreen.Title, AppScreen.Setup, AppScreen.Rules })
             {
                 if (screen == AppScreen.Setup) Go(f, AppInput.Confirm);
-                if (screen == AppScreen.HowTo) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
+                if (screen == AppScreen.Rules) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
                 Assert.AreEqual(screen, f.Screen);
                 Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Restart), screen.ToString());
             }
