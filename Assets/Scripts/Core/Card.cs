@@ -21,6 +21,14 @@ namespace MemoryMatch.Core
 
         public static bool IsPair(int a, int b) => Rank(a) == Rank(b);
 
+        /// <summary>Number value for 13衰弱 (008 FR-T05): A=1, 2-10 as printed, J=11, Q=12, K=13.</summary>
+        public static int Value(int id) => Rank(id);
+
+        /// <summary>Two cards adding up to exactly 13 (008 FR-T09).</summary>
+        public static bool SumsToThirteen(int a, int b) => Value(a) + Value(b) == 13;
+
+        public static bool IsKing(int id) => Rank(id) == 13;
+
         public static string RankLabel(int id) => RankLabels[Rank(id) - 1];
 
         /// <summary>Suit letter plus rank, e.g. "SA", "H10", "DK".</summary>

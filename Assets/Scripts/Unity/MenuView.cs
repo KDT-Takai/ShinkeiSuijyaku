@@ -90,13 +90,13 @@ namespace MemoryMatch.Unity
                     SetRows(new string[0], null, 0f, 0);
                     break;
                 case AppScreen.Setup:
-                    heading.text = flow.Mode == GameMode.Poker ? "ポーカー衰弱" : "クラシック";
+                    heading.text = ModeName(flow.Mode);
                     heading.transform.localPosition = new Vector3(0f, setup.HeadingY, 0f);
                     ornament.localPosition = new Vector3(0f, setup.HeadingY - 0.65f, 0f);
                     SetRows(new string[0], null, 0f, 0);
                     break;
                 case AppScreen.Rules:
-                    heading.text = flow.RulesMode == GameMode.Poker ? "ルール　ポーカー衰弱" : "ルール　クラシック";
+                    heading.text = "ルール　" + ModeName(flow.RulesMode);
                     heading.transform.localPosition = new Vector3(0f, 5.05f, 0f);
                     SetRows(BackItem, null, -4.75f, 0);
                     break;
@@ -173,6 +173,9 @@ namespace MemoryMatch.Unity
 
         /// <summary>The rules tab under a world point, or null.</summary>
         public GameMode? RulesTabAt(Vector2 world) => rules.TabAt(world);
+
+        static string ModeName(GameMode mode) =>
+            mode == GameMode.Poker ? "ポーカー衰弱" : mode == GameMode.Thirteen ? "13衰弱" : "クラシック";
 
         public int StepAt(Vector2 world)
         {

@@ -13,10 +13,10 @@ namespace MemoryMatch.Core
         float cpuTimer;
 
         public GameSession(IReadOnlyList<PlayerKind> players, int seed, int[] initialLayout = null,
-            CpuLevel cpuLevel = CpuLevel.Strong)
+            CpuLevel cpuLevel = CpuLevel.Strong, PairRule pairRule = PairRule.SameRank)
         {
             rng = new DeterministicRandom(seed);
-            Game = new MemoryRules(players, initialLayout ?? Board.Shuffle(rng));
+            Game = new MemoryRules(players, initialLayout ?? Board.Shuffle(rng), pairRule);
             Cursor = new Cursor();
             CpuLevel = cpuLevel;
             Memory = new CpuMemory(CpuLevels.Capacity(cpuLevel));
@@ -74,12 +74,14 @@ namespace MemoryMatch.Core
             switch (Game.Phase)
             {
                 case TurnPhase.ShowingMismatch:
+                case TurnPhase.ShowingReturn:
                     mismatchTimer += deltaSeconds;
                     if (mismatchTimer >= MismatchDelay)
                     {
                         mismatchTimer = 0f;
                         cpuTimer = 0f;
-                        Game.ResolveMismatch();
+                        if (Game.Phase == TurnPhase.ShowingReturn) Game.ResolveReturn();
+                        else Game.ResolveMismatch();
                     }
                     break;
 

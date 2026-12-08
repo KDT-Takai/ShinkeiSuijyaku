@@ -27,13 +27,14 @@ namespace MemoryMatch.Core.Tests
             Go(f, AppInput.Down);
             Go(f, AppInput.Down);
             Go(f, AppInput.Down);
-            Assert.AreEqual(2, f.Selection, "stops at the last item");
+            Go(f, AppInput.Down);
+            Assert.AreEqual(3, f.Selection, "stops at the last item");
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.Rules, f.Screen);
             Go(f, AppInput.Back);
             Assert.AreEqual(AppScreen.Title, f.Screen);
 
-            Go(f, AppInput.Up); Go(f, AppInput.Up); Go(f, AppInput.Up);
+            Go(f, AppInput.Up); Go(f, AppInput.Up); Go(f, AppInput.Up); Go(f, AppInput.Up);
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.Setup, f.Screen);
             Assert.AreEqual(GameMode.Classic, f.Mode);
@@ -199,7 +200,7 @@ namespace MemoryMatch.Core.Tests
         public void TitleRules_ClickReturnsToTitle()
         {
             var f = NewFlow();
-            Go(f, AppInput.Down); Go(f, AppInput.Down);
+            Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Down);
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.Rules, f.Screen);
             f.Click(0, false);
@@ -214,23 +215,27 @@ namespace MemoryMatch.Core.Tests
             Assert.AreEqual(1, f.Selection);
             Go(f, AppInput.Left);
             Assert.AreEqual(0, f.Selection);
-            Go(f, AppInput.Right); Go(f, AppInput.Right); Go(f, AppInput.Right);
-            Assert.AreEqual(2, f.Selection, "stops at ルール, the last panel");
+            Go(f, AppInput.Right); Go(f, AppInput.Right); Go(f, AppInput.Right); Go(f, AppInput.Right);
+            Assert.AreEqual(3, f.Selection, "stops at ルール, the last panel");
             Go(f, AppInput.Left);
-            Assert.AreEqual(1, f.Selection);
+            Assert.AreEqual(2, f.Selection);
         }
 
         [Test]
         public void TitleRules_SwitchModes()
         {
             var f = NewFlow();
-            Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm);
+            Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm);
             Assert.IsTrue(f.RulesFromTitle);
             Assert.AreEqual(GameMode.Classic, f.RulesMode);
             Go(f, AppInput.Right);
             Assert.AreEqual(GameMode.Poker, f.RulesMode);
-            Go(f, AppInput.Left);
-            Assert.AreEqual(GameMode.Classic, f.RulesMode);
+            Go(f, AppInput.Right);
+            Assert.AreEqual(GameMode.Thirteen, f.RulesMode);
+            Go(f, AppInput.Right);
+            Assert.AreEqual(GameMode.Thirteen, f.RulesMode, "stops at the last tab");
+            Go(f, AppInput.Left); Go(f, AppInput.Left); Go(f, AppInput.Left);
+            Assert.AreEqual(GameMode.Classic, f.RulesMode, "stops at the first tab");
             f.ShowRulesOf(GameMode.Poker);
             Assert.AreEqual(GameMode.Poker, f.RulesMode);
             Go(f, AppInput.Back);
@@ -266,7 +271,7 @@ namespace MemoryMatch.Core.Tests
             foreach (var screen in new[] { AppScreen.Title, AppScreen.Setup, AppScreen.Rules })
             {
                 if (screen == AppScreen.Setup) Go(f, AppInput.Confirm);
-                if (screen == AppScreen.Rules) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
+                if (screen == AppScreen.Rules) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
                 Assert.AreEqual(screen, f.Screen);
                 Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Restart), screen.ToString());
             }
@@ -393,6 +398,54 @@ namespace MemoryMatch.Core.Tests
             Assert.AreEqual(GameMode.Classic, f.Mode);
             Assert.AreEqual(2, f.Setup.PlayerCount);
             Assert.AreEqual(3, f.PokerSetup.PlayerCount);
+        }
+
+        // --- 008 13衰弱 (T11, T12, T14, research R5) ---
+
+        static AppFlow ThirteenSetupScreen()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Right); Go(f, AppInput.Right);
+            Go(f, AppInput.Confirm);
+            return f;
+        }
+
+        [Test]
+        public void Title_ThirteenOpensItsOwnSetup()
+        {
+            var f = ThirteenSetupScreen();
+            Assert.AreEqual(AppScreen.Setup, f.Screen);
+            Assert.AreEqual(GameMode.Thirteen, f.Mode);
+            Assert.AreSame(f.ThirteenSetup, f.Setup);
+            Assert.AreEqual(2, f.Setup.PlayerCount);
+            Go(f, AppInput.Left); Go(f, AppInput.Left);
+            Assert.AreEqual(2, f.Setup.PlayerCount, "13衰弱 needs two players");
+            for (int i = 0; i < 5; i++) Go(f, AppInput.Right);
+            Assert.AreEqual(4, f.Setup.PlayerCount);
+        }
+
+        [Test]
+        public void Thirteen_KeepsItsOwnSetup()
+        {
+            var f = ThirteenSetupScreen();
+            Go(f, AppInput.Right);                           // 13衰弱: 3 players
+            Go(f, AppInput.Back);
+            Go(f, AppInput.Left); Go(f, AppInput.Left);
+            Go(f, AppInput.Confirm);                         // classic
+            Assert.AreEqual(GameMode.Classic, f.Mode);
+            Assert.AreEqual(2, f.Setup.PlayerCount);
+            Assert.AreEqual(3, f.ThirteenSetup.PlayerCount);
+        }
+
+        [Test]
+        public void Thirteen_RulesDuringAMatch_ShowThirteen()
+        {
+            var f = ThirteenSetupScreen();
+            int start = f.SetupRows.ToList().IndexOf(SetupRow.Start);
+            for (int i = 0; i < start; i++) Go(f, AppInput.Down);
+            Assert.AreEqual(AppAction.StartMatch, Go(f, AppInput.Confirm));
+            f.Side(SideItem.Rules, false);
+            Assert.AreEqual(GameMode.Thirteen, f.RulesMode);
         }
 
         [Test]

@@ -3,7 +3,10 @@ using System.Collections.Generic;
 
 namespace MemoryMatch.Core
 {
-    /// <summary>Rules of the game: flipping, pair judgement, turns, scores and the end of the game.</summary>
+    /// <summary>
+    /// Rules of the game: flipping, pair judgement, turns, scores and the end of the game.
+    /// Classic takes two cards of the same rank; 13衰弱 takes two cards adding to 13 or a king alone (008 research R1).
+    /// </summary>
     public sealed class MemoryRules : ITable
     {
         public const int MinPlayers = 2;
@@ -18,12 +21,14 @@ namespace MemoryMatch.Core
         readonly CardState[] states = new CardState[Board.CardCount];
         readonly int[] scores;
         readonly int[] pairs;
+        readonly int[] cardsTaken;
         readonly int[] misses;
         readonly List<int> winners = new List<int>();
         int[] layout;
 
-        public MemoryRules(IReadOnlyList<PlayerKind> players, int[] layout)
+        public MemoryRules(IReadOnlyList<PlayerKind> players, int[] layout, PairRule rule = PairRule.SameRank)
         {
+            Rule = rule;
             if (players == null || players.Count < MinPlayers || players.Count > MaxPlayers)
             {
                 throw new ArgumentException($"Player count must be {MinPlayers}-{MaxPlayers}.", nameof(players));
@@ -36,21 +41,28 @@ namespace MemoryMatch.Core
             }
             scores = new int[players.Count];
             pairs = new int[players.Count];
+            cardsTaken = new int[players.Count];
             misses = new int[players.Count];
             Reset(layout);
         }
 
+        public PairRule Rule { get; }
         public IReadOnlyList<PlayerKind> Players => players;
         public IReadOnlyList<CardState> States => states;
         public IReadOnlyList<int> Scores => scores;
         public IReadOnlyList<int> Pairs => pairs;
+        /// <summary>Cards each player has taken (13衰弱 shows these, since a king is taken alone).</summary>
+        public IReadOnlyList<int> CardsTaken => cardsTaken;
         public IReadOnlyList<int> Misses => misses;
         public IReadOnlyList<int> Winners => winners;
         public int CurrentPlayer { get; private set; }
         public TurnPhase Phase { get; private set; }
         public int FirstIndex { get; private set; }
         public int SecondIndex { get; private set; }
+        /// <summary>How many times cards were taken (pairs, or a king alone in 13衰弱).</summary>
         public int MatchedPairs { get; private set; }
+        /// <summary>Cards no longer on the board; the game ends at 52 (008 research R2).</summary>
+        public int TakenCards { get; private set; }
         public int TotalMisses { get; private set; }
 
         public PlayerKind CurrentPlayerKind => players[CurrentPlayer];
@@ -84,6 +96,20 @@ namespace MemoryMatch.Core
             states[index] = CardState.FaceUp;
             CardRevealed?.Invoke(index, layout[index]);
 
+            bool thirteen = Rule == PairRule.SumThirteen;
+            if (thirteen && Card.IsKing(layout[index]))
+            {
+                // 008 FR-T07 / FR-T08: a king is taken on its own; a first card already up is shown, then returned.
+                int first = Phase == TurnPhase.AwaitingSecond ? FirstIndex : -1;
+                Take(index);
+                if (first >= 0 && Phase != TurnPhase.Cleared)
+                {
+                    FirstIndex = first;
+                    Phase = TurnPhase.ShowingReturn;
+                }
+                return FlipResult.Match;
+            }
+
             if (Phase == TurnPhase.AwaitingFirst)
             {
                 FirstIndex = index;
@@ -92,22 +118,12 @@ namespace MemoryMatch.Core
             }
 
             SecondIndex = index;
-            if (Card.IsPair(layout[FirstIndex], layout[SecondIndex]))
+            bool taken = thirteen
+                ? Card.SumsToThirteen(layout[FirstIndex], layout[SecondIndex])
+                : Card.IsPair(layout[FirstIndex], layout[SecondIndex]);
+            if (taken)
             {
-                states[FirstIndex] = CardState.Matched;
-                states[SecondIndex] = CardState.Matched;
-                scores[CurrentPlayer] += MatchPoints;
-                pairs[CurrentPlayer]++;
-                MatchedPairs++;
-                ClearTurnCards();
-                if (MatchedPairs == Board.PairCount)
-                {
-                    FinishGame();
-                }
-                else
-                {
-                    Phase = TurnPhase.AwaitingFirst;
-                }
+                Take(FirstIndex, SecondIndex);
                 return FlipResult.Match;
             }
 
@@ -116,6 +132,19 @@ namespace MemoryMatch.Core
             TotalMisses++;
             Phase = TurnPhase.ShowingMismatch;
             return FlipResult.Mismatch;
+        }
+
+        /// <summary>13衰弱: after a second-card king, the first card turns back and the same player goes on (FR-T08).</summary>
+        public void ResolveReturn()
+        {
+            if (Phase != TurnPhase.ShowingReturn)
+            {
+                return;
+            }
+
+            states[FirstIndex] = CardState.FaceDown;
+            ClearTurnCards();
+            Phase = TurnPhase.AwaitingFirst;
         }
 
         public void ResolveMismatch()
@@ -156,13 +185,41 @@ namespace MemoryMatch.Core
             Array.Clear(states, 0, states.Length);
             Array.Clear(scores, 0, scores.Length);
             Array.Clear(pairs, 0, pairs.Length);
+            Array.Clear(cardsTaken, 0, cardsTaken.Length);
             Array.Clear(misses, 0, misses.Length);
             winners.Clear();
             CurrentPlayer = 0;
             MatchedPairs = 0;
+            TakenCards = 0;
             TotalMisses = 0;
             ClearTurnCards();
             Phase = TurnPhase.AwaitingFirst;
+        }
+
+        /// <summary>Takes one or two cards for the current player (+100) and ends the game when the board is empty.</summary>
+        void Take(int a, int b = -1)
+        {
+            states[a] = CardState.Matched;
+            TakenCards++;
+            cardsTaken[CurrentPlayer]++;
+            if (b >= 0)
+            {
+                states[b] = CardState.Matched;
+                TakenCards++;
+                cardsTaken[CurrentPlayer]++;
+            }
+            scores[CurrentPlayer] += MatchPoints;
+            pairs[CurrentPlayer]++;
+            MatchedPairs++;
+            ClearTurnCards();
+            if (TakenCards == Board.CardCount)
+            {
+                FinishGame();
+            }
+            else
+            {
+                Phase = TurnPhase.AwaitingFirst;
+            }
         }
 
         void FinishGame()

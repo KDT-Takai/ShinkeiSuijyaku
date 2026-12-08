@@ -21,8 +21,37 @@ namespace MemoryMatch.Core
             return -1;
         }
 
+        // Classic: same rank. 13衰弱 (008 FR-T14 / FR-T15): adding up to 13.
+        static bool Takes(MemoryRules game, int a, int b) =>
+            game.Rule == PairRule.SumThirteen ? Card.SumsToThirteen(a, b) : Card.IsPair(a, b);
+
         static int ChooseFirst(MemoryRules game, CpuMemory memory, DeterministicRandom rng)
         {
+            if (game.Rule == PairRule.SumThirteen)
+            {
+                // (a) A remembered king (taken alone), then (b) the lower position of a remembered 13 pair.
+                // Kings are taken the moment they turn up, so (a) only matters if one is ever remembered.
+                var known = SortedKnown(game, memory);
+                foreach (int index in known)
+                {
+                    memory.TryGetCard(index, out int card);
+                    if (Card.IsKing(card)) return index;
+                }
+                foreach (int index in known)
+                {
+                    memory.TryGetCard(index, out int card);
+                    foreach (int other in known)
+                    {
+                        if (other != index && memory.TryGetCard(other, out int otherCard) && Card.SumsToThirteen(card, otherCard))
+                        {
+                            return index;
+                        }
+                    }
+                }
+                int fresh = PickUnseen(game, memory, rng, exclude: -1);
+                return fresh >= 0 ? fresh : PickFaceDown(game, rng, exclude: -1);
+            }
+
             // (a) Two remembered cards of the same rank.
             var firstByRank = new Dictionary<int, int>();
             foreach (int index in SortedKnown(game, memory))
@@ -46,10 +75,10 @@ namespace MemoryMatch.Core
             int first = game.FirstIndex;
             int firstCard = game.VisibleCard(first);
 
-            // (b) A remembered card of the same rank as the first card.
+            // (b) A remembered card that is taken with the first card (same rank, or adding to 13).
             foreach (int index in SortedKnown(game, memory))
             {
-                if (index != first && memory.TryGetCard(index, out int card) && Card.IsPair(card, firstCard))
+                if (index != first && memory.TryGetCard(index, out int card) && Takes(game, card, firstCard))
                 {
                     return index;
                 }

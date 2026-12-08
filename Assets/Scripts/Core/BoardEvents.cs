@@ -113,9 +113,11 @@ namespace MemoryMatch.Core
 
             int player = before.CurrentPlayer;
             int delta = after.Scores[player] - before.Scores[player];
-            if (newlyMatched.Count >= 2)
+            // Two cards, or a king alone in 13衰弱 (008).
+            if (newlyMatched.Count >= 1)
             {
-                events.Add(new BoardEvent(BoardEventKind.Matched, newlyMatched[0], newlyMatched[1], player, delta, newlyMatched));
+                events.Add(new BoardEvent(BoardEventKind.Matched, newlyMatched[0],
+                    newlyMatched.Count > 1 ? newlyMatched[1] : -1, player, delta, newlyMatched));
             }
             if (!before.ShowingMiss && after.ShowingMiss)
             {

@@ -25,6 +25,41 @@ namespace MemoryMatch.Core.Tests
             return events;
         }
 
+        // 008: a king taken on its own is a match of one card.
+        [Test]
+        public void ThirteenKingAlone_IsMatchedWithOneCard()
+        {
+            rules = new MemoryRules(TestLayouts.TwoHumans(), TestLayouts.Adjacent(), PairRule.SumThirteen);
+            before = BoardSnapshot.From(rules, restartCount: 0);
+
+            rules.TryFlip(24);
+            var events = Step();
+
+            var match = events.Single(e => e.Kind == BoardEventKind.Matched);
+            CollectionAssert.AreEqual(new[] { 24 }, match.Indexes.ToArray());
+            Assert.AreEqual(100, match.ScoreDelta);
+            Assert.AreEqual("Match 24 P1 +100", match.Describe());
+        }
+
+        // 008: a second-card king is taken; the first card is shown and returned without a miss or turn change.
+        [Test]
+        public void ThirteenSecondKing_MatchedThenFirstFlipsBack_NoMiss()
+        {
+            rules = new MemoryRules(TestLayouts.TwoHumans(), TestLayouts.Adjacent(), PairRule.SumThirteen);
+            before = BoardSnapshot.From(rules, restartCount: 0);
+
+            rules.TryFlip(16);
+            rules.TryFlip(24);
+            var events = Step();
+            Assert.IsTrue(events.Any(e => e.Kind == BoardEventKind.Matched && e.Indexes.SequenceEqual(new[] { 24 })));
+            Assert.IsFalse(events.Any(e => e.Kind == BoardEventKind.Missed));
+
+            rules.ResolveReturn();
+            events = Step();
+            Assert.AreEqual(1, events.Count(e => e.Kind == BoardEventKind.FlippedBack && e.IndexA == 16));
+            Assert.IsFalse(events.Any(e => e.Kind == BoardEventKind.TurnChanged));
+        }
+
         [Test]
         public void NoChange_NoEvents()
         {

@@ -4,34 +4,36 @@ using UnityEngine;
 namespace MemoryMatch.Unity
 {
     /// <summary>
-    /// The choices on the title screen: three panels side by side (クラシック, ポーカー衰弱, ルール), each with real
+    /// The choices on the title screen: four panels side by side (クラシック, ポーカー衰弱, 13衰弱, ルール), each with real
     /// cards, a name and one line. All panels share one size and one thin frame; the chosen one only turns its frame
     /// and name gold and lifts its cards a little. Holds no rules: it draws the selection AppFlow gives it and says
     /// which item a world point hits. Cards are built with the scene so their Awake sees every part.
     /// </summary>
     public sealed class TitleView : MonoBehaviour
     {
-        public const int ItemCount = 3;
+        public const int ItemCount = 4;
         const int Order = 121;
-        const float PanelWidth = 4.9f;
-        const float PanelHeight = 4.9f;
-        const float PanelStep = 5.4f;
+        // Four equal panels fit the 16:9 width (008 research R6).
+        const float PanelWidth = 4.3f;
+        const float PanelHeight = 4.6f;
+        const float PanelStep = 4.75f;
         const float PanelY = -0.8f;
-        const float ArtY = 0.6f;
-        const float CardScale = 0.78f;
+        const float ArtY = 0.55f;
+        const float CardScale = 0.7f;
         const int MaxCards = 5;
 
-        static readonly string[] Names = { "クラシック", "ポーカー衰弱", "ルール" };
-        static readonly string[] Captions = { "同じ数字を2枚そろえる", "役をつくって勝負する", "遊び方と役の一覧" };
+        static readonly string[] Names = { "クラシック", "ポーカー衰弱", "13衰弱", "ルール" };
+        static readonly string[] Captions = { "同じ数字を2枚そろえる", "役をつくって勝負する", "足して13を取る", "遊び方と役の一覧" };
         // Card codes per panel; "" is a face-down card.
         static readonly string[][] Art =
         {
             new[] { "", "HQ", "SQ" },
             new[] { "S10", "SJ", "SQ", "SK", "SA" },
+            new[] { "DQ", "CA" },
             new[] { "", "", "", "HA" },
         };
 
-        static readonly string[] Suits = { "♥", "♠", "♣" };
+        static readonly string[] Suits = { "♥", "♠", "♦", "♣" };
 
         public FramedPanel[] panels = new FramedPanel[ItemCount];
         public TextMesh[] names = new TextMesh[ItemCount];
@@ -97,7 +99,7 @@ namespace MemoryMatch.Unity
                 float x = PanelX(m);
                 float lift = 0.12f * Ease.OutCubic(chosen[m]);
                 int n = Art[m].Length;
-                bool stack = m == 2;
+                bool stack = m == ItemCount - 1;
                 for (int i = 0; i < n; i++)
                 {
                     var card = cards[m * MaxCards + i].transform;
@@ -113,14 +115,14 @@ namespace MemoryMatch.Unity
                     else
                     {
                         float t = i - (n - 1) / 2f;
-                        card.localPosition = new Vector3(x + t * 0.5f, PanelY + ArtY + lift - 0.04f * t * t, 0f);
+                        card.localPosition = new Vector3(x + t * 0.45f, PanelY + ArtY + lift - 0.04f * t * t, 0f);
                         card.localRotation = Quaternion.Euler(0f, 0f, -t * 8f);
                     }
                 }
             }
         }
 
-        /// <summary>The panel under a world point (0 クラシック, 1 ポーカー衰弱, 2 ルール), or -1.</summary>
+        /// <summary>The panel under a world point (0 クラシック, 1 ポーカー衰弱, 2 13衰弱, 3 ルール), or -1.</summary>
         public int ItemAt(Vector2 world)
         {
             if (!gameObject.activeInHierarchy) return -1;
@@ -141,14 +143,14 @@ namespace MemoryMatch.Unity
             for (int m = 0; m < ItemCount; m++)
             {
                 float x = PanelX(m);
-                view.panels[m] = FramedPanel.Create($"Panel{m}", go.transform, Order, Suits[m], m == 0);
+                view.panels[m] = FramedPanel.Create($"Panel{m}", go.transform, Order, Suits[m], m == 0 || m == 2);
                 view.panels[m].transform.localPosition = new Vector3(x, PanelY, 0f);
                 view.panels[m].Layout(PanelWidth, PanelHeight);
                 view.panels[m].SetGlow(0f);
-                view.names[m] = UiText.Create($"Name{m}", go.transform, Names[m], 80, TextAnchor.MiddleCenter, Order + 2,
+                view.names[m] = UiText.Create($"Name{m}", go.transform, Names[m], 72, TextAnchor.MiddleCenter, Order + 2,
                     CardArt.TextSoft, FontRole.Mincho);
                 view.names[m].transform.localPosition = new Vector3(x, PanelY - 1.2f, 0f);
-                view.captions[m] = UiText.Create($"Caption{m}", go.transform, Captions[m], 46, TextAnchor.MiddleCenter, Order + 2,
+                view.captions[m] = UiText.Create($"Caption{m}", go.transform, Captions[m], 42, TextAnchor.MiddleCenter, Order + 2,
                     CardArt.TextSoft, FontRole.Mincho);
                 view.captions[m].transform.localPosition = new Vector3(x, PanelY - 1.85f, 0f);
                 for (int i = 0; i < MaxCards; i++)

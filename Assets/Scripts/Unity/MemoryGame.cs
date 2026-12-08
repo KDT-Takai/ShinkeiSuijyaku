@@ -19,6 +19,7 @@ namespace MemoryMatch.Unity
         public const string MatchSetupKey = "MemoryMatch.MatchSetup";
         /// <summary>The last ポーカー衰弱 setup and the solo best (006 contracts/poker-state.md).</summary>
         public const string PokerSetupKey = "MemoryMatch.PokerSetup";
+        public const string ThirteenSetupKey = "MemoryMatch.ThirteenSetup";
         public const string PokerBestKey = "MemoryMatch.PokerBest";
         const float HandFlashTime = 1.6f;
 
@@ -94,12 +95,14 @@ namespace MemoryMatch.Unity
 
         GameSession Classic => match as GameSession;
         PokerSession Poker => match as PokerSession;
+        bool Thirteen => Classic != null && Classic.Game.Rule == PairRule.SumThirteen;
         ITable Table => match.Table;
 
         void Awake()
         {
             app = new AppFlow(MatchSetup.Parse(PlayerPrefs.GetString(MatchSetupKey, "")),
-                MatchSetup.Parse(PlayerPrefs.GetString(PokerSetupKey, ""), PokerRules.MinPlayers));
+                MatchSetup.Parse(PlayerPrefs.GetString(PokerSetupKey, ""), PokerRules.MinPlayers),
+                MatchSetup.Parse(PlayerPrefs.GetString(ThirteenSetupKey, "")));
             bestScore = PlayerPrefs.GetInt(PokerBestKey, 0);
             NewMatch();
             Publish();
@@ -112,7 +115,8 @@ namespace MemoryMatch.Unity
             seedInUse = useFixedSeed ? seed : Environment.TickCount;
             match = app.Mode == GameMode.Poker
                 ? new PokerSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel)
-                : (IMatch)new GameSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel);
+                : (IMatch)new GameSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel,
+                    pairRule: app.Mode == GameMode.Thirteen ? PairRule.SumThirteen : PairRule.SameRank);
             configError = "";
             newBest = false;
             flashTimer = 0f;
@@ -235,13 +239,16 @@ namespace MemoryMatch.Unity
             }
         }
 
+        static string SetupKey(GameMode mode) =>
+            mode == GameMode.Poker ? PokerSetupKey : mode == GameMode.Thirteen ? ThirteenSetupKey : MatchSetupKey;
+
         void Apply(AppAction action, AppInput input)
         {
             switch (action)
             {
                 case AppAction.PassToGame: match.HandleInput(ToCommand(input)); break;
                 case AppAction.StartMatch:
-                    PlayerPrefs.SetString(app.Mode == GameMode.Poker ? PokerSetupKey : MatchSetupKey, app.Setup.Serialize());
+                    PlayerPrefs.SetString(SetupKey(app.Mode), app.Setup.Serialize());
                     PlayerPrefs.Save();
                     NewMatch();
                     break;
@@ -418,7 +425,7 @@ namespace MemoryMatch.Unity
                     Place = places[p],
                     Name = $"{PlayerName(p)}　{KindName(p)}",
                     Score = rules.Scores[p],
-                    Pairs = rules.Taken[p],
+                    Pairs = Thirteen ? Classic.Game.CardsTaken[p] : rules.Taken[p],
                     Color = PlayerColor(p),
                 });
             }
@@ -426,7 +433,7 @@ namespace MemoryMatch.Unity
             if (Poker != null && Poker.Game.IsSolo) heading = newBest ? "自己ベスト更新！" : $"自己ベスト　{bestScore}";
             else if (rules.Winners.Count > 1) heading = "引き分け";
             else heading = $"{PlayerName(rules.Winners[0])}（{KindName(rules.Winners[0])}）の勝ち";
-            if (resultCard != null) resultCard.Show(heading, rows, Poker != null ? "役" : "組");
+            if (resultCard != null) resultCard.Show(heading, rows, Poker != null ? "役" : Thirteen ? "枚" : "組");
         }
 
         void LayoutSeats()
@@ -464,7 +471,8 @@ namespace MemoryMatch.Unity
                 string note = poker == null ? $"ミス {Classic.Game.Misses[i]}"
                     : poker.IsSolo ? $"バースト残り {poker.BurstsLeft}" : "";
                 seats[i].Set(PlayerColor(i), PlayerName(i), KindName(i), rules.Scores[i], note,
-                    isCurrent, isCurrent && rules.Players[i] == PlayerKind.Cpu, poker != null ? $"{rules.Taken[i]} 役" : null);
+                    isCurrent, isCurrent && rules.Players[i] == PlayerKind.Cpu,
+                    poker != null ? $"{rules.Taken[i]} 役" : Thirteen ? $"{Classic.Game.CardsTaken[i]} 枚" : null);
             }
 
             if (turnLine != null && seats[rules.CurrentPlayer] != null)
@@ -476,7 +484,9 @@ namespace MemoryMatch.Unity
 
             if (info != null)
             {
-                info.text = poker != null || rules.IsFinished ? "" : $"残り　{Board.PairCount - Classic.Game.MatchedPairs}　組";
+                info.text = poker != null || rules.IsFinished ? "" : Thirteen
+                    ? $"残り　{Board.CardCount - Classic.Game.TakenCards}　枚"
+                    : $"残り　{Board.PairCount - Classic.Game.MatchedPairs}　組";
             }
 
             if (pokerBar != null)

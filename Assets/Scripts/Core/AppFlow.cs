@@ -7,7 +7,7 @@ namespace MemoryMatch.Core
     /// <summary>Call is Enter: 勝負 while playing ポーカー衰弱, the same as Confirm on menus (006 research R6).</summary>
     public enum AppInput { Up, Down, Left, Right, Confirm, Back, Restart, Call }
 
-    public enum GameMode { Classic, Poker }
+    public enum GameMode { Classic, Poker, Thirteen }
 
     /// <summary>Items of the menu that slides out from the right edge while playing (007 FR-E03).</summary>
     public enum SideItem { Rules, Restart, Title }
@@ -23,7 +23,8 @@ namespace MemoryMatch.Core
     /// </summary>
     public sealed class AppFlow
     {
-        public const int TitleItems = 3;   // クラシック / ポーカー衰弱 / ルール
+        public const int TitleItems = 4;   // クラシック / ポーカー衰弱 / 13衰弱 / ルール
+        public const int ModeCount = 3;
         public const int PauseItems = 4;   // つづける / ルール / やり直す / タイトルへ
         public const int ResultItems = 2;  // もう一度 / タイトルへ
 
@@ -35,10 +36,11 @@ namespace MemoryMatch.Core
         // Where the rules screen goes back to: Playing or Paused (007 FR-E07).
         AppScreen rulesReturn = AppScreen.Playing;
 
-        public AppFlow(MatchSetup classic, MatchSetup poker = null)
+        public AppFlow(MatchSetup classic, MatchSetup poker = null, MatchSetup thirteen = null)
         {
             ClassicSetup = classic;
             PokerSetup = poker ?? new MatchSetup(PokerRules.MinPlayers);
+            ThirteenSetup = thirteen ?? new MatchSetup();
             Screen = AppScreen.Title;
         }
 
@@ -53,8 +55,11 @@ namespace MemoryMatch.Core
         public bool RulesFromTitle => Screen == AppScreen.Rules && rulesReturn == AppScreen.Title;
         public MatchSetup ClassicSetup { get; }
         public MatchSetup PokerSetup { get; }
+        /// <summary>13衰弱 keeps its own setup too (008 FR-T03).</summary>
+        public MatchSetup ThirteenSetup { get; }
         /// <summary>Setup of the chosen game; each game keeps its own (FR-P03).</summary>
-        public MatchSetup Setup => Mode == GameMode.Poker ? PokerSetup : ClassicSetup;
+        public MatchSetup Setup =>
+            Mode == GameMode.Poker ? PokerSetup : Mode == GameMode.Thirteen ? ThirteenSetup : ClassicSetup;
 
         /// <summary>Rows of the setup screen for the current setup.</summary>
         public IReadOnlyList<SetupRow> SetupRows
@@ -104,8 +109,8 @@ namespace MemoryMatch.Core
                 case AppScreen.Paused: return OnPaused(input);
                 case AppScreen.Rules:
                     if (input == AppInput.Confirm || input == AppInput.Back) Screen = rulesReturn;
-                    else if (input == AppInput.Left) ShowRulesOf(GameMode.Classic);
-                    else if (input == AppInput.Right) ShowRulesOf(GameMode.Poker);
+                    else if (input == AppInput.Left) ShowRulesOf((GameMode)Clamp((int)RulesMode - 1, ModeCount));
+                    else if (input == AppInput.Right) ShowRulesOf((GameMode)Clamp((int)RulesMode + 1, ModeCount));
                     return AppAction.None;
                 default: return resultShown ? OnResult(input) : OnPlaying(input);
             }
@@ -183,13 +188,13 @@ namespace MemoryMatch.Core
             {
                 case AppInput.Up: titleSelection = Clamp(titleSelection - 1, TitleItems); break;
                 case AppInput.Down: titleSelection = Clamp(titleSelection + 1, TitleItems); break;
-                // The three choices sit side by side.
+                // The four choices sit side by side.
                 case AppInput.Left: titleSelection = Clamp(titleSelection - 1, TitleItems); break;
                 case AppInput.Right: titleSelection = Clamp(titleSelection + 1, TitleItems); break;
                 case AppInput.Confirm:
-                    if (titleSelection < 2)
+                    if (titleSelection < ModeCount)
                     {
-                        Mode = titleSelection == 0 ? GameMode.Classic : GameMode.Poker;
+                        Mode = (GameMode)titleSelection;
                         Screen = AppScreen.Setup;
                         setupSelection = 0;
                     }

@@ -21,6 +21,8 @@ namespace MemoryMatch.Unity
         const float ClassicScale = 1f;
         const float ClassicRowStep = 2.3f;
         const float ClassicLeft = -5.2f;
+        // 13衰弱: two columns of two rows of up to two full-size cards (008 FR-T17).
+        static readonly float[] ThirteenColumns = { -9.4f, 0.6f };
 
         struct Example
         {
@@ -47,6 +49,18 @@ namespace MemoryMatch.Unity
             new Example { Title = "ミス　-10 点", Detail = "違う数字。裏に戻って次の人の番", Cards = new[] { "S7", "DK" } },
         };
 
+        static readonly Example[] ThirteenExamples =
+        {
+            new Example { Title = "足して13　+100 点", Detail = "Q は 12、A は 1。続けてめくれる", Cards = new[] { "DQ", "SA" } },
+            new Example { Title = "K は1枚で取れる　+100 点", Detail = "2枚目に出たら K だけ取り、1枚目は裏へ", Cards = new[] { "HK" } },
+            new Example { Title = "足して13　+100 点", Detail = "マークは違ってよい", Cards = new[] { "C7", "H6" } },
+            new Example { Title = "ミス　-10 点", Detail = "足して14。裏に戻って次の人の番", Cards = new[] { "S9", "D5" } },
+        };
+
+        const string ThirteenIntro =
+            "カードをめくり、足して13になる2枚を取ります。A は 1、J は 11、Q は 12、K は 13。\n" +
+            "全部取ったら終わり。点数がいちばん高い人の勝ちです。";
+
         const string PokerIntro =
             "1枚ずつ5枚までめくり、めくったカード全部で役ができたら「勝負」で取れます。取ったら続けてめくれます。\n" +
             "役がないのに勝負するか、5枚めくって役がなければバースト。カードは裏に戻ります。\n" +
@@ -56,11 +70,12 @@ namespace MemoryMatch.Unity
             "52枚のトランプを裏向きに並べ、1回の手番で2枚めくります。\n" +
             "26組すべてそろったら終わり。点数がいちばん高い人の勝ちです。";
 
-        // Mode tabs, shown when the rules were opened from the title (either mode can be read).
-        const float TabX = 2.3f;
+        // Mode tabs, shown when the rules were opened from the title (any mode can be read).
+        const int TabCount = AppFlow.ModeCount;
+        const float TabStep = 4.6f;
         const float TabY = 5.05f;
-        static readonly string[] TabNames = { "クラシック", "ポーカー衰弱" };
-        public TextMesh[] tabs = new TextMesh[2];
+        static readonly string[] TabNames = { "クラシック", "ポーカー衰弱", "13衰弱" };
+        public TextMesh[] tabs = new TextMesh[TabCount];
         public SpriteRenderer tabLine;
 
         public TextMesh intro;
@@ -86,27 +101,32 @@ namespace MemoryMatch.Unity
             if (!gameObject.activeInHierarchy || !tabs[0].gameObject.activeSelf) return null;
             var local = world - (Vector2)transform.position;
             if (Mathf.Abs(local.y - TabY) > 0.5f) return null;
-            if (Mathf.Abs(local.x + TabX) <= 2f) return GameMode.Classic;
-            if (Mathf.Abs(local.x - TabX) <= 2f) return GameMode.Poker;
+            for (int t = 0; t < TabCount; t++)
+            {
+                if (Mathf.Abs(local.x - TabPos(t)) <= TabStep / 2f) return (GameMode)t;
+            }
             return null;
         }
+
+        static float TabPos(int t) => (t - (TabCount - 1) / 2f) * TabStep;
 
         public void Show(GameMode mode, bool withTabs)
         {
             gameObject.SetActive(true);
-            for (int t = 0; t < 2; t++)
+            for (int t = 0; t < TabCount; t++)
             {
                 tabs[t].gameObject.SetActive(withTabs);
                 tabs[t].color = (int)mode == t ? (Color)CardArt.Gold : new Color(CardArt.TextSoft.r, CardArt.TextSoft.g, CardArt.TextSoft.b, 0.55f);
             }
             tabLine.enabled = withTabs;
-            tabLine.transform.localPosition = new Vector3(mode == GameMode.Classic ? -TabX : TabX, TabY - 0.5f, 0f);
+            tabLine.transform.localPosition = new Vector3(TabPos((int)mode), TabY - 0.5f, 0f);
             bool poker = mode == GameMode.Poker;
-            var examples = poker ? PokerExamples : ClassicExamples;
-            intro.text = poker ? PokerIntro : ClassicIntro;
+            bool thirteen = mode == GameMode.Thirteen;
+            var examples = poker ? PokerExamples : thirteen ? ThirteenExamples : ClassicExamples;
+            intro.text = poker ? PokerIntro : thirteen ? ThirteenIntro : ClassicIntro;
 
-            // Poker: two columns of four. Classic: one column of two.
-            int perColumn = poker ? MaxRows / 2 : MaxRows;
+            // Poker: two columns of four. 13衰弱: two columns of two. Classic: one column of two.
+            int perColumn = poker ? MaxRows / 2 : thirteen ? 2 : MaxRows;
             int slots = poker ? MaxCards : 2;
             float scale = poker ? PokerScale : ClassicScale;
             float step = CardView.Width * scale + 0.07f;
@@ -119,7 +139,8 @@ namespace MemoryMatch.Unity
                 for (int c = 0; c < MaxCards; c++) cards[row * MaxCards + c].gameObject.SetActive(used && c < examples[row].Cards.Length);
                 if (!used) continue;
 
-                float cellLeft = poker ? PokerColumns[row / perColumn] : ClassicLeft;
+                float cellLeft = poker ? PokerColumns[row / perColumn]
+                    : thirteen ? ThirteenColumns[row / perColumn] : ClassicLeft;
                 float y = top - row % perColumn * (poker ? PokerRowStep : ClassicRowStep);
                 var ex = examples[row];
                 // Cards sit right-aligned against the text, so short hands stay next to their name.
@@ -156,10 +177,10 @@ namespace MemoryMatch.Unity
             view.intro = UiText.Create("Intro", go.transform, "", 52, TextAnchor.UpperCenter, Order, CardArt.TextSoft, FontRole.Mincho);
             view.intro.transform.localPosition = new Vector3(0f, 4.35f, 0f);
             view.intro.lineSpacing = 1.25f;
-            for (int t = 0; t < 2; t++)
+            for (int t = 0; t < TabCount; t++)
             {
                 view.tabs[t] = UiText.Create($"Tab{t}", go.transform, TabNames[t], 80, TextAnchor.MiddleCenter, Order, CardArt.TextSoft, FontRole.Mincho);
-                view.tabs[t].transform.localPosition = new Vector3(t == 0 ? -TabX : TabX, TabY, 0f);
+                view.tabs[t].transform.localPosition = new Vector3(TabPos(t), TabY, 0f);
             }
             view.tabLine = UiText.Sprite("TabLine", go.transform, null, CardArt.Gold, Order);
             view.tabLine.transform.localScale = new Vector3(3.2f, 0.04f, 1f);
