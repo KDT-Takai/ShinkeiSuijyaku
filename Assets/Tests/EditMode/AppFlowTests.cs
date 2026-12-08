@@ -81,6 +81,27 @@ namespace MemoryMatch.Core.Tests
         }
 
         [Test]
+        public void Setup_ChooseSetsTheClickedOption()
+        {
+            var f = AtSetup();
+            f.Choose(0, 2);                          // count: 2,3,4 → 4
+            Assert.AreEqual(4, f.Setup.PlayerCount);
+            Assert.AreEqual(2, f.OptionIndex(SetupRow.Count));
+            f.Choose(1, 1);                          // P1 → CPU
+            Assert.AreEqual(PlayerKind.Cpu, f.Setup.Seat(0));
+            Assert.AreEqual(1, f.Selection);
+            f.Choose(1, 1);                          // same choice keeps it
+            Assert.AreEqual(PlayerKind.Cpu, f.Setup.Seat(0));
+            int level = f.SetupRows.ToList().IndexOf(SetupRow.Level);
+            f.Choose(level, 2);
+            Assert.AreEqual(CpuLevel.Strong, f.Setup.CpuLevel);
+            f.Choose(level, 9);                      // out of range: nothing
+            Assert.AreEqual(CpuLevel.Strong, f.Setup.CpuLevel);
+            Assert.AreEqual(3, f.OptionCount(SetupRow.Count));
+            Assert.AreEqual(0, f.OptionCount(SetupRow.Start));
+        }
+
+        [Test]
         public void Setup_SelectionStaysInRangeWhenRowsShrink()
         {
             var f = AtSetup();

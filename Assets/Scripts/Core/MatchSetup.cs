@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 
 namespace MemoryMatch.Core
@@ -11,6 +12,9 @@ namespace MemoryMatch.Core
         public const int MinPlayers = MemoryRules.MinPlayers;
         public const int MaxPlayers = MemoryRules.MaxPlayers;
         static readonly int[] speeds = { 1, 2, 4 };
+
+        /// <summary>Spectating speeds to choose from, slowest first.</summary>
+        public static IReadOnlyList<int> Speeds => speeds;
 
         readonly PlayerKind[] seats = { PlayerKind.Human, PlayerKind.Cpu, PlayerKind.Cpu, PlayerKind.Cpu };
 

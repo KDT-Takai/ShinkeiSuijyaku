@@ -226,6 +226,46 @@ namespace MemoryMatch.Core
             return AppAction.None;
         }
 
+        /// <summary>How many choices a setup row offers (0 for Start and Back).</summary>
+        public int OptionCount(SetupRow row)
+        {
+            switch (row)
+            {
+                case SetupRow.Count: return MatchSetup.MaxPlayers - Setup.MinCount + 1;
+                case SetupRow.Seat1: case SetupRow.Seat2: case SetupRow.Seat3: case SetupRow.Seat4: return 2;
+                case SetupRow.Level: return 3;
+                case SetupRow.Speed: return MatchSetup.Speeds.Count;
+                default: return 0;
+            }
+        }
+
+        /// <summary>Which choice of a setup row is current (seats: 0 human, 1 CPU).</summary>
+        public int OptionIndex(SetupRow row)
+        {
+            switch (row)
+            {
+                case SetupRow.Count: return Setup.PlayerCount - Setup.MinCount;
+                case SetupRow.Seat1: case SetupRow.Seat2: case SetupRow.Seat3: case SetupRow.Seat4:
+                    return Setup.Seat(row - SetupRow.Seat1) == PlayerKind.Human ? 0 : 1;
+                case SetupRow.Level: return (int)Setup.CpuLevel;
+                case SetupRow.Speed:
+                    for (int i = 0; i < MatchSetup.Speeds.Count; i++) if (MatchSetup.Speeds[i] == Setup.SpectateSpeed) return i;
+                    return 0;
+                default: return -1;
+            }
+        }
+
+        /// <summary>A click on one choice of a setup row: selects the row and sets that choice.</summary>
+        public void Choose(int row, int option)
+        {
+            if (Screen != AppScreen.Setup || !Point(row, false)) return;
+            var setupRow = SetupRows[setupSelection];
+            if (option < 0 || option >= OptionCount(setupRow)) return;
+            int delta = option - OptionIndex(setupRow);
+            if (delta != 0) Change(setupRow, delta);
+            setupSelection = Clamp(setupSelection, SetupRows.Count);
+        }
+
         void Change(SetupRow row, int delta)
         {
             switch (row)

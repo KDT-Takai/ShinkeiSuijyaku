@@ -16,7 +16,6 @@ namespace MemoryMatch.Unity
 
         static readonly string[] PauseItems = { "つづける", "ルール", "やり直す", "タイトルへ" };
         static readonly string[] BackItem = { "もどる" };
-        static readonly string[] LevelNames = { "弱い", "普通", "強い" };
 
         public SpriteRenderer cover;
         public SpriteRenderer dim;
@@ -29,6 +28,7 @@ namespace MemoryMatch.Unity
         public TextMesh body;
         public RulesView rules;
         public TitleView choices;
+        public SetupView setup;
         public SpriteRenderer highlight;
         public TextMesh[] labels = new TextMesh[MaxRows];
         public TextMesh[] values = new TextMesh[MaxRows];
@@ -74,6 +74,8 @@ namespace MemoryMatch.Unity
             else rules.Hide();
             if (flow.Screen == AppScreen.Title) choices.Show(flow.Selection);
             else choices.Hide();
+            if (flow.Screen == AppScreen.Setup) setup.Show(flow);
+            else setup.Hide();
             title.gameObject.SetActive(flow.Screen == AppScreen.Title);
             subtitle.gameObject.SetActive(flow.Screen == AppScreen.Title);
             suits.gameObject.SetActive(false);
@@ -87,8 +89,8 @@ namespace MemoryMatch.Unity
                     break;
                 case AppScreen.Setup:
                     heading.text = flow.Mode == GameMode.Poker ? "ポーカー衰弱" : "クラシック";
-                    heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
-                    ShowSetup(flow);
+                    heading.transform.localPosition = new Vector3(0f, setup.HeadingY, 0f);
+                    SetRows(new string[0], null, 0f, 0);
                     break;
                 case AppScreen.Rules:
                     heading.text = flow.RulesMode == GameMode.Poker ? "ルール　ポーカー衰弱" : "ルール　クラシック";
@@ -101,34 +103,6 @@ namespace MemoryMatch.Unity
                     SetRows(PauseItems, null, 0.9f, flow.Selection);
                     break;
             }
-        }
-
-        void ShowSetup(AppFlow flow)
-        {
-            var rows = flow.SetupRows;
-            var setup = flow.Setup;
-            var names = new string[rows.Count];
-            var vals = new string[rows.Count];
-            for (int i = 0; i < rows.Count; i++)
-            {
-                switch (rows[i])
-                {
-                    case SetupRow.Count: names[i] = "人数"; vals[i] = $"‹　{setup.PlayerCount}人　›"; break;
-                    case SetupRow.Seat1: case SetupRow.Seat2: case SetupRow.Seat3: case SetupRow.Seat4:
-                        int seat = rows[i] - SetupRow.Seat1;
-                        names[i] = $"<color=#{ColorUtility.ToHtmlStringRGB(Palette.Players[seat])}>■</color>　P{seat + 1}";
-                        vals[i] = setup.Seat(seat) == PlayerKind.Human ? "‹　人間　›" : "‹　CPU　›";
-                        break;
-                    case SetupRow.Level: names[i] = "CPU の強さ"; vals[i] = $"‹　{LevelNames[(int)setup.CpuLevel]}　›"; break;
-                    case SetupRow.Speed: names[i] = "観戦の速さ"; vals[i] = $"‹　×{setup.SpectateSpeed}　›"; break;
-                    case SetupRow.Start:
-                        names[i] = setup.Solo ? "ひとりではじめる" : setup.AllCpu ? "観戦をはじめる" : "対戦をはじめる";
-                        vals[i] = null;
-                        break;
-                    case SetupRow.Back: names[i] = "もどる"; vals[i] = null; break;
-                }
-            }
-            SetRows(names, vals, 3.4f, flow.Selection);
         }
 
         void SetRows(string[] names, string[] vals, float top, int selection)
@@ -172,6 +146,7 @@ namespace MemoryMatch.Unity
         {
             if (!gameObject.activeSelf) return -1;
             if (choices.gameObject.activeSelf) return choices.ItemAt(world);
+            if (setup.gameObject.activeSelf) return setup.RowAt(world);
             var local = world - (Vector2)transform.position;
             if (Mathf.Abs(local.x) > 4.4f) return -1;
             for (int i = 0; i < rowCount; i++)
@@ -185,6 +160,13 @@ namespace MemoryMatch.Unity
         /// Which way a click at a world point changes a value row: -1 on the left half of the value ("‹"),
         /// otherwise +1 (the right half "›", or the row's label).
         /// </summary>
+        /// <summary>On the setup screen: the row under a world point and which of its choices (-1 for none).</summary>
+        public int SetupHitAt(Vector2 world, out int option)
+        {
+            option = -1;
+            return setup.gameObject.activeInHierarchy ? setup.HitAt(world, out option) : -1;
+        }
+
         /// <summary>The rules tab under a world point, or null.</summary>
         public GameMode? RulesTabAt(Vector2 world) => rules.TabAt(world);
 
@@ -237,6 +219,7 @@ namespace MemoryMatch.Unity
 
             view.rules = RulesView.Create(go.transform);
             view.choices = TitleView.Create(go.transform);
+            view.setup = SetupView.Create(go.transform);
             view.body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
             view.body.lineSpacing = 1.2f;
 

@@ -167,6 +167,13 @@ namespace MemoryMatch.Unity
                     app.ShowRulesOf(tab.Value);
                     return;
                 }
+                int choice = -1;
+                int setupRow = menuView != null ? menuView.SetupHitAt(world, out choice) : -1;
+                if (setupRow >= 0 && choice >= 0)
+                {
+                    app.Choose(setupRow, choice);
+                    return;
+                }
                 int row = menuView != null ? menuView.RowAt(world) : -1;
                 if (row >= 0) Apply(app.Click(row, false, menuView.StepAt(world)), AppInput.Confirm);
                 return;
