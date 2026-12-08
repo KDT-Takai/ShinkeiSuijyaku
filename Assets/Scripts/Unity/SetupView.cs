@@ -14,7 +14,16 @@ namespace MemoryMatch.Unity
         const int MaxRows = 9;
         const int MaxOptions = 4;
         const float PanelWidth = 12.4f;
-        const float RowStep = 0.92f;
+        const float RowStep = 0.88f;
+        // 人数, every seat, CPU の強さ and 観戦の速さ: the most value rows there can be. The panel is always this
+        // size and the start button always sits below the last of them, so nothing moves when rows come and go.
+        const int MaxValueRows = 1 + MatchSetup.MaxPlayers + 2;
+        const float PanelHeight = MaxValueRows * RowStep + 2.85f;
+        const float PanelCenterY = -0.7f;
+        const float PanelTop = PanelCenterY + PanelHeight / 2f;
+        const float Top = PanelTop - 0.98f;
+        const float StartY = Top - MaxValueRows * RowStep - 0.35f;
+        const float BackY = StartY - 1.05f;
         const float RowHeight = 0.74f;
         const float LabelX = -5.5f;
         const float OptionsLeft = -1.2f;
@@ -43,14 +52,13 @@ namespace MemoryMatch.Unity
         public TextMesh backText;
 
         // Layout of what is on screen, for hit tests.
-        float top;
         int rowCount;
         int startRow = -1;
         int backRow = -1;
         readonly int[] optionCounts = new int[MaxRows];
 
         /// <summary>Where the screen heading goes: just above the panel, which is centred on screen.</summary>
-        public float HeadingY { get; private set; } = 4.7f;
+        public float HeadingY => PanelTop + 1.25f;
 
         public void Hide() => gameObject.SetActive(false);
 
@@ -60,15 +68,8 @@ namespace MemoryMatch.Unity
             var rows = flow.SetupRows;
             var setup = flow.Setup;
             rowCount = rows.Count;
-            int valueRows = rowCount - 2;
-            // Panel holds the value rows, then a gap, the start button and もどる.
-            float height = valueRows * RowStep + 2.85f;
-            float panelTop = -0.4f + height / 2f;
-            HeadingY = panelTop + 1.25f;
-            top = panelTop - 0.98f;
-            float centerY = panelTop - height / 2f;
-            panel.transform.localPosition = new Vector3(0f, centerY, 0f);
-            panel.Layout(PanelWidth, height);
+            panel.transform.localPosition = new Vector3(0f, PanelCenterY, 0f);
+            panel.Layout(PanelWidth, PanelHeight);
 
             int selected = flow.Selection;
             startRow = backRow = -1;
@@ -136,7 +137,7 @@ namespace MemoryMatch.Unity
             }
 
             // Start: a gold-lined button that turns into an ivory card when chosen.
-            float startY = RowY(startRow) - 0.35f;
+            float startY = StartY;
             bool onStart = selected == startRow;
             startLine.Place(0f, startY, StartWidth, StartHeight);
             startFill.Place(0f, startY, StartWidth, StartHeight);
@@ -146,7 +147,7 @@ namespace MemoryMatch.Unity
             startText.color = onStart ? Ink : (Color)CardArt.Gold;
             startText.transform.localPosition = new Vector3(0f, startY, 0f);
 
-            float backY = startY - 1.05f;
+            float backY = BackY;
             bool onBack = selected == backRow;
             backText.color = onBack ? Ink : SoftDim;
             backText.transform.localPosition = new Vector3(0f, backY, 0f);
@@ -184,7 +185,7 @@ namespace MemoryMatch.Unity
             return OptionsLeft + w / 2f + option * (w + OptionGap);
         }
 
-        float RowY(int i) => top - i * RowStep;
+        static float RowY(int i) => Top - i * RowStep;
 
         /// <summary>The row under a world point (value rows, start, もどる), or -1.</summary>
         public int RowAt(Vector2 world) => HitAt(world, out _);
@@ -197,9 +198,9 @@ namespace MemoryMatch.Unity
             var local = world - (Vector2)transform.position;
             if (startRow >= 0)
             {
-                float startY = RowY(startRow) - 0.35f;
+                float startY = StartY;
                 if (Mathf.Abs(local.y - startY) <= StartHeight / 2f + 0.05f && Mathf.Abs(local.x) <= StartWidth / 2f) return startRow;
-                float backY = startY - 1.05f;
+                float backY = BackY;
                 if (Mathf.Abs(local.y - backY) <= 0.4f && Mathf.Abs(local.x) <= 1.6f) return backRow;
             }
             if (Mathf.Abs(local.x) > PanelWidth / 2f) return -1;
