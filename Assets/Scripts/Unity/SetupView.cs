@@ -18,12 +18,13 @@ namespace MemoryMatch.Unity
         // 人数, every seat, CPU の強さ and 観戦の速さ: the most value rows there can be. The panel is always this
         // size and the start button always sits below the last of them, so nothing moves when rows come and go.
         const int MaxValueRows = 1 + MatchSetup.MaxPlayers + 2;
-        const float PanelHeight = MaxValueRows * RowStep + 2.85f;
-        const float PanelCenterY = -0.7f;
+        const float PanelHeight = MaxValueRows * RowStep + 3.3f;
+        const float PanelCenterY = -0.725f;
         const float PanelTop = PanelCenterY + PanelHeight / 2f;
         const float Top = PanelTop - 0.98f;
         const float StartY = Top - MaxValueRows * RowStep - 0.35f;
-        const float BackY = StartY - 1.05f;
+        // もどる sits clear of the start button above and of the frame below.
+        const float BackY = StartY - 1.2f;
         const float RowHeight = 0.74f;
         const float LabelX = -5.5f;
         const float OptionsLeft = -1.2f;
