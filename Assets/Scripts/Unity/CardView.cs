@@ -116,6 +116,14 @@ namespace MemoryMatch.Unity
             Draw(state, visibleCard);
         }
 
+        /// <summary>A still, face-up example card drawn above menus (007 rules screen).</summary>
+        public void ShowStill(int card, int sortingOrder)
+        {
+            Snap(CardState.FaceUp, card);
+            sorting.sortingOrder = sortingOrder;
+            slot.enabled = false;
+        }
+
         void ResetBody()
         {
             body.gameObject.SetActive(true);
