@@ -120,6 +120,80 @@ namespace MemoryMatch.Core.Tests
         }
 
         [Test]
+        public void Click_OnTheBackSideOfAValue_StepsItBack()
+        {
+            var f = AtSetup();
+            f.Click(0, false, step: -1);            // count 2 → stays 2 (minimum)
+            Assert.AreEqual(2, f.Setup.PlayerCount);
+            f.Click(0, false, step: 1);
+            f.Click(0, false, step: 1);
+            Assert.AreEqual(4, f.Setup.PlayerCount);
+            f.Click(0, false, step: -1);
+            Assert.AreEqual(3, f.Setup.PlayerCount);
+
+            int level = f.SetupRows.ToList().IndexOf(SetupRow.Level);
+            f.Setup.ChangeLevel(-5);                // Weak
+            f.Click(level, false, step: 1);
+            Assert.AreEqual(CpuLevel.Normal, f.Setup.CpuLevel);
+            f.Click(level, false, step: -1);
+            Assert.AreEqual(CpuLevel.Weak, f.Setup.CpuLevel, "the back side returns to the previous level");
+            Assert.AreEqual(level, f.Selection);
+        }
+
+        [Test]
+        public void Click_BackSide_OnStartOrBack_DoesNotStartOrLeave()
+        {
+            var f = AtSetup();
+            int start = f.SetupRows.ToList().IndexOf(SetupRow.Start);
+            Assert.AreEqual(AppAction.None, f.Click(start, false, step: -1));
+            Assert.AreEqual(AppScreen.Setup, f.Screen);
+        }
+
+        [Test]
+        public void Point_SelectsWithoutConfirming()
+        {
+            var f = NewFlow();
+            Assert.IsTrue(f.Point(1, false));
+            Assert.AreEqual(1, f.Selection);
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+
+            var g = AtSetup();
+            Assert.IsTrue(g.Point(2, false));
+            Assert.AreEqual(2, g.Selection);
+            Assert.AreEqual(2, g.Setup.PlayerCount, "pointing changes no value");
+        }
+
+        [Test]
+        public void Point_WhilePlayingWithoutResult_DoesNothing()
+        {
+            var f = Playing();
+            Assert.IsFalse(f.Point(1, false));
+            Assert.AreEqual(AppAction.None, f.Click(1, false));
+            Assert.AreEqual(AppScreen.Playing, f.Screen);
+        }
+
+        [Test]
+        public void HowTo_ClickReturnsToTitle()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Down);
+            Go(f, AppInput.Confirm);
+            Assert.AreEqual(AppScreen.HowTo, f.Screen);
+            f.Click(0, false);
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+        }
+
+        [Test]
+        public void Result_PointThenClick()
+        {
+            var f = Playing();
+            Assert.IsTrue(f.Point(1, true));
+            Assert.AreEqual(1, f.Selection);
+            Assert.AreEqual(AppAction.QuitMatch, f.Click(1, true));
+            Assert.AreEqual(AppScreen.Title, f.Screen);
+        }
+
+        [Test]
         public void MenuScreens_DoNotPassInputToTheGame()
         {
             var f = NewFlow();

@@ -82,21 +82,36 @@ namespace MemoryMatch.Core
             }
         }
 
-        /// <summary>A click on a menu row: select it and confirm (value rows step forward).</summary>
-        public AppAction Click(int row, bool resultShown)
+        /// <summary>
+        /// A click on a menu row: select it and confirm. On a value row of the setup screen,
+        /// <paramref name="step"/> -1 steps the value back (the "‹" side) and +1 forward.
+        /// </summary>
+        public AppAction Click(int row, bool resultShown, int step = 1)
+        {
+            if (!Point(row, resultShown)) return AppAction.None;
+            if (Screen == AppScreen.Setup && step < 0) return Handle(AppInput.Left, resultShown);
+            return Handle(AppInput.Confirm, resultShown);
+        }
+
+        /// <summary>
+        /// The mouse is over a menu row: select it without confirming (hover). Returns false when the screen has
+        /// no rows to point at.
+        /// </summary>
+        public bool Point(int row, bool resultShown)
         {
             lastResultShown = resultShown;
             switch (Screen)
             {
-                case AppScreen.Title: titleSelection = Clamp(row, TitleItems); break;
-                case AppScreen.Setup: setupSelection = Clamp(row, SetupRows.Count); break;
-                case AppScreen.Paused: pauseSelection = Clamp(row, PauseItems); break;
+                case AppScreen.Title: titleSelection = Clamp(row, TitleItems); return true;
+                case AppScreen.Setup: setupSelection = Clamp(row, SetupRows.Count); return true;
+                case AppScreen.HowTo: return true;
+                case AppScreen.Paused: pauseSelection = Clamp(row, PauseItems); return true;
                 case AppScreen.Playing:
-                    if (!resultShown) return AppAction.None;
+                    if (!resultShown) return false;
                     resultSelection = Clamp(row, ResultItems);
-                    break;
+                    return true;
+                default: return false;
             }
-            return Handle(AppInput.Confirm, resultShown);
         }
 
         AppAction OnTitle(AppInput input)

@@ -33,6 +33,7 @@ namespace MemoryMatch.Unity
         public TextMesh info;
         public TextMesh help;
         public MenuView menuView;
+        public MenuButtonView menuButton;
 
         [Header("State (read-only, for unity-cli)")]
         public string configError = "";
@@ -70,6 +71,9 @@ namespace MemoryMatch.Unity
         AppFlow app;
         BoardSnapshot previous;
         float resultTimer = -1f;
+        Vector2 lastPointer;
+        bool pointerSeen;
+        bool menuButtonHover;
 
         void Awake()
         {
@@ -131,7 +135,7 @@ namespace MemoryMatch.Unity
             if (app.Screen != AppScreen.Playing)
             {
                 int row = menuView != null ? menuView.RowAt(world) : -1;
-                if (row >= 0) Apply(app.Click(row, false), AppInput.Confirm);
+                if (row >= 0) Apply(app.Click(row, false, menuView.StepAt(world)), AppInput.Confirm);
                 return;
             }
             if (ResultShown)
@@ -140,11 +144,45 @@ namespace MemoryMatch.Unity
                 if (option >= 0) Apply(app.Click(option, true), AppInput.Confirm);
                 return;
             }
+            if (menuButton != null && menuButton.Hit(world))
+            {
+                Apply(app.Handle(AppInput.Back, false), AppInput.Back);
+                return;
+            }
             int index = CardAt(screenPoint);
             if (index >= 0) session.HandleClick(index);
         }
 
         void HandleKey(AppInput input) => Apply(app.Handle(input, ResultShown), input);
+
+        /// <summary>
+        /// Mouse hover: when the pointer moves, the menu row or result option under it becomes the selection, as
+        /// the arrow keys would make it. Only on movement, so a still mouse never fights the keys.
+        /// </summary>
+        void TrackPointer()
+        {
+            var mouse = Mouse.current;
+            var camera = Camera.main;
+            if (mouse == null || camera == null) return;
+            Vector2 screenPoint = mouse.position.ReadValue();
+            Vector2 world = camera.ScreenToWorldPoint(new Vector3(screenPoint.x, screenPoint.y, -camera.transform.position.z));
+            menuButtonHover = menuButton != null && menuButton.Hit(world);
+            bool moved = pointerSeen && (screenPoint - lastPointer).sqrMagnitude > 0.01f;
+            lastPointer = screenPoint;
+            pointerSeen = true;
+            if (!moved) return;
+
+            if (app.Screen != AppScreen.Playing)
+            {
+                int row = menuView != null ? menuView.RowAt(world) : -1;
+                if (row >= 0) app.Point(row, false);
+            }
+            else if (ResultShown)
+            {
+                int option = resultCard.OptionAt(world);
+                if (option >= 0) app.Point(option, true);
+            }
+        }
 
         void Apply(AppAction action, AppInput input)
         {
@@ -235,7 +273,9 @@ namespace MemoryMatch.Unity
                 }
             }
 
+            TrackPointer();
             if (menuView != null) menuView.Show(app);
+            if (menuButton != null) menuButton.Show(playing && !ResultShown, menuButtonHover);
             if (resultCard != null && ResultShown) resultCard.SetSelection(app.Selection);
             bool watching = app.Setup.AllCpu && (playing || app.Screen == AppScreen.Paused);
             if (help != null) help.text = watching ? $"観戦中　×{app.Setup.EffectiveSpeed}　　·　　Esc　メニュー" : PlayHelp;

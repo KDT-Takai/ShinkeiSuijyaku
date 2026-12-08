@@ -16,6 +16,7 @@ namespace MemoryMatch.Unity
 
         static readonly string[] TitleItems = { "はじめる", "あそびかた" };
         static readonly string[] PauseItems = { "つづける", "やり直す", "タイトルへ" };
+        static readonly string[] BackItem = { "もどる" };
         static readonly string[] LevelNames = { "弱い", "普通", "強い" };
 
         const string HowToText =
@@ -39,8 +40,12 @@ namespace MemoryMatch.Unity
         public TextMesh[] labels = new TextMesh[MaxRows];
         public TextMesh[] values = new TextMesh[MaxRows];
 
+        /// <summary>X of the centre of the value column ("‹ value ›"); its left half steps back.</summary>
+        const float ValueX = 2.4f;
+
         float rowTop;
         int rowCount;
+        readonly bool[] rowHasValue = new bool[MaxRows];
 
         void Awake()
         {
@@ -75,26 +80,26 @@ namespace MemoryMatch.Unity
             {
                 case AppScreen.Title:
                     SetRows(TitleItems, null, -0.9f, flow.Selection);
-                    footer.text = "上下キー　選ぶ　　·　　Enter／Space　決定";
+                    footer.text = "上下キー　選ぶ　　·　　Enter／Space／クリック　決定";
                     break;
                 case AppScreen.Setup:
                     heading.text = "対戦の設定";
                     heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
                     ShowSetup(flow);
-                    footer.text = "上下　選ぶ　　·　　左右　変える　　·　　Enter　決定　　·　　Esc　もどる";
+                    footer.text = "上下　選ぶ　　·　　左右／‹ › をクリック　変える　　·　　Enter　決定　　·　　Esc　もどる";
                     break;
                 case AppScreen.HowTo:
                     heading.text = "あそびかた";
                     heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
                     body.text = HowToText;
-                    SetRows(new string[0], null, 0f, 0);
-                    footer.text = "Enter／Esc　もどる";
+                    SetRows(BackItem, null, -4.3f, 0);
+                    footer.text = "Enter／Esc／クリック　もどる";
                     break;
                 case AppScreen.Paused:
                     heading.text = "一時停止";
                     heading.transform.localPosition = new Vector3(0f, 2.2f, 0f);
                     SetRows(PauseItems, null, 0.9f, flow.Selection);
-                    footer.text = "Esc　つづける";
+                    footer.text = "Esc　つづける　　·　　クリック　決定";
                     break;
             }
             footer.transform.localPosition = new Vector3(0f, paused ? -2.9f : -5.3f, 0f);
@@ -133,6 +138,7 @@ namespace MemoryMatch.Unity
             for (int i = 0; i < MaxRows; i++)
             {
                 bool used = i < names.Length;
+                rowHasValue[i] = used && twoColumns && vals[i] != null;
                 labels[i].gameObject.SetActive(used);
                 values[i].gameObject.SetActive(used && twoColumns && vals[i] != null);
                 if (!used) continue;
@@ -146,7 +152,7 @@ namespace MemoryMatch.Unity
                 if (isValue)
                 {
                     values[i].text = vals[i];
-                    values[i].transform.localPosition = new Vector3(2.4f, y, 0f);
+                    values[i].transform.localPosition = new Vector3(ValueX, y, 0f);
                     values[i].color = selected ? (Color)CardArt.Gold : CardArt.TextSoft;
                 }
             }
@@ -171,6 +177,18 @@ namespace MemoryMatch.Unity
                 if (Mathf.Abs(local.y - RowY(i)) <= RowStep / 2f) return i;
             }
             return -1;
+        }
+
+        /// <summary>
+        /// Which way a click at a world point changes a value row: -1 on the left half of the value ("‹"),
+        /// otherwise +1 (the right half "›", or the row's label).
+        /// </summary>
+        public int StepAt(Vector2 world)
+        {
+            int row = RowAt(world);
+            if (row < 0 || !rowHasValue[row]) return 1;
+            float x = world.x - transform.position.x;
+            return x > ValueX - 1.5f && x < ValueX ? -1 : 1;
         }
 
         void FitToCamera()
