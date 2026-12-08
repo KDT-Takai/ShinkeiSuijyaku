@@ -17,9 +17,13 @@ namespace MemoryMatch.Unity
         const float SeatY = 4.75f;
         /// <summary>The last match setup (004 FR-T06).</summary>
         public const string MatchSetupKey = "MemoryMatch.MatchSetup";
+        /// <summary>The last ポーカー衰弱 setup and the solo best (006 contracts/poker-state.md).</summary>
+        public const string PokerSetupKey = "MemoryMatch.PokerSetup";
+        public const string PokerBestKey = "MemoryMatch.PokerBest";
+        const float HandFlashTime = 1.6f;
 
 
-        [Header("Setup（人数・席・CPU の強さはタイトルの「はじめる」で選ぶ。シード固定は検証用）")]
+        [Header("Setup（モード・人数・席・CPU の強さはタイトルから選ぶ。シード固定は検証用）")]
         public bool useFixedSeed;
         public int seed = 12345;
 
@@ -32,6 +36,7 @@ namespace MemoryMatch.Unity
         public TextMesh info;
         public MenuView menuView;
         public MenuButtonView menuButton;
+        public PokerBarView pokerBar;
 
         [Header("State (read-only, for unity-cli)")]
         public string configError = "";
@@ -61,21 +66,39 @@ namespace MemoryMatch.Unity
         public string setupText = "";
         public bool spectating;
         public int speed = 1;
+        // 006 contracts/poker-state.md
+        public string mode = "";
+        public string turnCardsText = "";
+        public string handName = "";
+        public string pokerPhase = "";
+        public int burstsLeft = -1;
+        public int bestScore;
+        public bool newBest;
+        public string handsText = "";
 
         readonly List<InputAction> actions = new List<InputAction>();
         // Keys and clicks arrive from Input System callbacks; they are applied in order in Update.
         readonly Queue<Action> pendingCommands = new Queue<Action>();
-        GameSession session;
+        IMatch match;
         AppFlow app;
         BoardSnapshot previous;
         float resultTimer = -1f;
         Vector2 lastPointer;
         bool pointerSeen;
         bool menuButtonHover;
+        int pokerHover = -1;
+        string flashText = "";
+        float flashTimer;
+
+        GameSession Classic => match as GameSession;
+        PokerSession Poker => match as PokerSession;
+        ITable Table => match.Table;
 
         void Awake()
         {
-            app = new AppFlow(MatchSetup.Parse(PlayerPrefs.GetString(MatchSetupKey, "")));
+            app = new AppFlow(MatchSetup.Parse(PlayerPrefs.GetString(MatchSetupKey, "")),
+                MatchSetup.Parse(PlayerPrefs.GetString(PokerSetupKey, ""), PokerRules.MinPlayers));
+            bestScore = PlayerPrefs.GetInt(PokerBestKey, 0);
             NewMatch();
             Publish();
         }
@@ -85,8 +108,12 @@ namespace MemoryMatch.Unity
         {
             var setup = app.Setup;
             seedInUse = useFixedSeed ? seed : Environment.TickCount;
-            session = new GameSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel);
+            match = app.Mode == GameMode.Poker
+                ? new PokerSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel)
+                : (IMatch)new GameSession(setup.Players(), seedInUse, cpuLevel: setup.CpuLevel);
             configError = "";
+            newBest = false;
+            flashTimer = 0f;
 
             resultTimer = -1f;
             if (resultCard != null) resultCard.Hide();
@@ -94,7 +121,7 @@ namespace MemoryMatch.Unity
             LayoutSeats();
             for (int i = 0; i < cards.Length; i++)
             {
-                if (cards[i] != null) cards[i].Snap(session.Game.States[i], session.Game.VisibleCard(i));
+                if (cards[i] != null) cards[i].Snap(Table.States[i], Table.VisibleCard(i));
             }
             previous = Capture();
         }
@@ -106,8 +133,8 @@ namespace MemoryMatch.Unity
             Bind("<Keyboard>/leftArrow", AppInput.Left);
             Bind("<Keyboard>/rightArrow", AppInput.Right);
             Bind("<Keyboard>/space", AppInput.Confirm);
-            Bind("<Keyboard>/enter", AppInput.Confirm);
-            Bind("<Keyboard>/numpadEnter", AppInput.Confirm);
+            Bind("<Keyboard>/enter", AppInput.Call);
+            Bind("<Keyboard>/numpadEnter", AppInput.Call);
             Bind("<Keyboard>/escape", AppInput.Back);
             Bind("<Keyboard>/r", AppInput.Restart);
 
@@ -147,8 +174,14 @@ namespace MemoryMatch.Unity
                 Apply(app.Handle(AppInput.Back, false), AppInput.Back);
                 return;
             }
+            int button = pokerBar != null ? pokerBar.ButtonAt(world) : -1;
+            if (button >= 0)
+            {
+                match.HandleInput(button == PokerBarView.CallButton ? InputCommand.Call : InputCommand.Flip);
+                return;
+            }
             int index = CardAt(screenPoint);
-            if (index >= 0) session.HandleClick(index);
+            if (index >= 0) match.HandleClick(index);
         }
 
         void HandleKey(AppInput input) => Apply(app.Handle(input, ResultShown), input);
@@ -165,6 +198,7 @@ namespace MemoryMatch.Unity
             Vector2 screenPoint = mouse.position.ReadValue();
             Vector2 world = camera.ScreenToWorldPoint(new Vector3(screenPoint.x, screenPoint.y, -camera.transform.position.z));
             menuButtonHover = menuButton != null && menuButton.Hit(world);
+            pokerHover = pokerBar != null ? pokerBar.ButtonAt(world) : -1;
             bool moved = pointerSeen && (screenPoint - lastPointer).sqrMagnitude > 0.01f;
             lastPointer = screenPoint;
             pointerSeen = true;
@@ -186,13 +220,13 @@ namespace MemoryMatch.Unity
         {
             switch (action)
             {
-                case AppAction.PassToGame: session.HandleInput(ToCommand(input)); break;
+                case AppAction.PassToGame: match.HandleInput(ToCommand(input)); break;
                 case AppAction.StartMatch:
-                    PlayerPrefs.SetString(MatchSetupKey, app.Setup.Serialize());
+                    PlayerPrefs.SetString(app.Mode == GameMode.Poker ? PokerSetupKey : MatchSetupKey, app.Setup.Serialize());
                     PlayerPrefs.Save();
                     NewMatch();
                     break;
-                case AppAction.Restart: session.HandleInput(InputCommand.Restart); break;
+                case AppAction.Restart: match.HandleInput(InputCommand.Restart); break;
                 case AppAction.QuitMatch:
                     resultTimer = -1f;
                     if (resultCard != null) resultCard.Hide();
@@ -209,6 +243,7 @@ namespace MemoryMatch.Unity
                 case AppInput.Left: return InputCommand.Left;
                 case AppInput.Right: return InputCommand.Right;
                 case AppInput.Restart: return InputCommand.Restart;
+                case AppInput.Call: return InputCommand.Call;
                 default: return InputCommand.Flip;
             }
         }
@@ -244,7 +279,7 @@ namespace MemoryMatch.Unity
 
         void Update()
         {
-            if (session == null)
+            if (match == null)
             {
                 if (info != null) info.text = "設定エラー：" + configError;
                 return;
@@ -255,7 +290,8 @@ namespace MemoryMatch.Unity
             // Spectating speed and pause act on the game's time (004 research R3).
             bool playing = app.Screen == AppScreen.Playing;
             Time.timeScale = playing ? app.Setup.EffectiveSpeed : app.Screen == AppScreen.Paused ? 0f : 1f;
-            if (playing) session.Tick(Time.deltaTime);
+            if (playing) match.Tick(Time.deltaTime);
+            if (flashTimer > 0f) flashTimer -= Time.deltaTime;
 
             var now = Capture();
             foreach (var e in BoardEventDetector.Diff(previous, now)) Handle(e);
@@ -280,7 +316,7 @@ namespace MemoryMatch.Unity
             Publish();
         }
 
-        BoardSnapshot Capture() => BoardSnapshot.From(session.Game, session.RestartCount);
+        BoardSnapshot Capture() => BoardSnapshot.From(Table, match.RestartCount);
 
         void Bind(string binding, AppInput input)
         {
@@ -294,11 +330,13 @@ namespace MemoryMatch.Unity
         {
             lastEffect = e.Describe();
             effectCount++;
-            var rules = session.Game;
+            var rules = Table;
             switch (e.Kind)
             {
                 case BoardEventKind.Restarted:
                     resultTimer = -1f;
+                    newBest = false;
+                    flashTimer = 0f;
                     if (resultCard != null) resultCard.Hide();
                     foreach (var seat in seats) if (seat != null) seat.ResetPile();
                     for (int i = 0; i < cards.Length; i++)
@@ -310,22 +348,47 @@ namespace MemoryMatch.Unity
                 case BoardEventKind.Matched:
                 {
                     var seat = seats[e.Player];
-                    int cardA = rules.VisibleCard(e.IndexA);
-                    int cardB = rules.VisibleCard(e.IndexB);
-                    cards[e.IndexA].FlyTo(seat.PileAnchor, 0.45f, () => seat.AddToPile(cardA));
-                    cards[e.IndexB].FlyTo(seat.PileAnchor, 0.55f, () => seat.AddToPile(cardB));
+                    for (int k = 0; k < e.Indexes.Count; k++)
+                    {
+                        int card = rules.VisibleCard(e.Indexes[k]);
+                        cards[e.Indexes[k]].FlyTo(seat.PileAnchor, 0.45f + 0.1f * k, () => seat.AddToPile(card));
+                    }
+                    if (Poker != null) Flash($"{PokerHands.DisplayName(Poker.Game.LastHand)}　+{e.ScoreDelta}");
+                    break;
+                }
+
+                case BoardEventKind.Missed:
+                {
+                    if (Poker != null) Flash("バースト");
                     break;
                 }
 
                 case BoardEventKind.Cleared:
                     resultTimer = 0f;
+                    if (Poker != null && Poker.Game.IsSolo) SaveBest(Poker.Game.Scores[0]);
                     break;
             }
         }
 
+        void Flash(string text)
+        {
+            flashText = text;
+            flashTimer = HandFlashTime;
+        }
+
+        /// <summary>The solo best (006 FR-P17, FR-P18): kept when beaten, a tie does not count.</summary>
+        void SaveBest(int score)
+        {
+            newBest = PokerHands.IsNewBest(bestScore, score);
+            if (!newBest) return;
+            bestScore = score;
+            PlayerPrefs.SetInt(PokerBestKey, bestScore);
+            PlayerPrefs.Save();
+        }
+
         void ShowResult()
         {
-            var rules = session.Game;
+            var rules = Table;
             var places = Ranking.Places(rules.Scores);
             var rows = new List<ResultCardView.Row>();
             foreach (int p in Ranking.Order(rules.Scores))
@@ -335,19 +398,20 @@ namespace MemoryMatch.Unity
                     Place = places[p],
                     Name = $"{PlayerName(p)}　{KindName(p)}",
                     Score = rules.Scores[p],
-                    Pairs = rules.Pairs[p],
+                    Pairs = rules.Taken[p],
                     Color = PlayerColor(p),
                 });
             }
-            string heading = rules.Winners.Count > 1
-                ? "引き分け"
-                : $"{PlayerName(rules.Winners[0])}（{KindName(rules.Winners[0])}）の勝ち";
-            if (resultCard != null) resultCard.Show(heading, rows);
+            string heading;
+            if (Poker != null && Poker.Game.IsSolo) heading = newBest ? "自己ベスト更新！" : $"自己ベスト　{bestScore}";
+            else if (rules.Winners.Count > 1) heading = "引き分け";
+            else heading = $"{PlayerName(rules.Winners[0])}（{KindName(rules.Winners[0])}）の勝ち";
+            if (resultCard != null) resultCard.Show(heading, rows, Poker != null ? "役" : "組");
         }
 
         void LayoutSeats()
         {
-            int count = session != null ? session.Game.Players.Count : 0;
+            int count = match != null ? Table.Players.Count : 0;
             float spacing = count <= 2 ? 8.4f : count == 3 ? 6.0f : 4.7f;
             for (int i = 0; i < seats.Length; i++)
             {
@@ -360,48 +424,67 @@ namespace MemoryMatch.Unity
 
         void Render()
         {
-            var rules = session.Game;
+            var rules = Table;
             for (int i = 0; i < cards.Length && i < Board.CardCount; i++)
             {
                 if (cards[i] != null) cards[i].Render(rules.States[i], rules.VisibleCard(i));
             }
 
-            if (cursor != null && cards[session.Cursor.Index] != null)
+            if (cursor != null && cards[match.Cursor.Index] != null)
             {
-                cursor.MoveTo(cards[session.Cursor.Index].transform.position);
+                cursor.MoveTo(cards[match.Cursor.Index].transform.position);
                 cursor.SetVisible(!rules.IsFinished);
             }
 
+            var poker = Poker != null ? Poker.Game : null;
             for (int i = 0; i < seats.Length && i < rules.Players.Count; i++)
             {
                 if (seats[i] == null) continue;
                 bool isCurrent = i == rules.CurrentPlayer && !rules.IsFinished;
-                seats[i].Set(PlayerColor(i), PlayerName(i), KindName(i), rules.Scores[i], rules.Misses[i],
-                    isCurrent, isCurrent && rules.Players[i] == PlayerKind.Cpu);
+                string note = poker == null ? $"ミス {Classic.Game.Misses[i]}"
+                    : poker.IsSolo ? $"バースト残り {poker.BurstsLeft}" : "";
+                seats[i].Set(PlayerColor(i), PlayerName(i), KindName(i), rules.Scores[i], note,
+                    isCurrent, isCurrent && rules.Players[i] == PlayerKind.Cpu, poker != null ? $"{rules.Taken[i]} 役" : null);
             }
 
             if (turnLine != null && seats[rules.CurrentPlayer] != null)
             {
                 turnLine.MoveTo(seats[rules.CurrentPlayer].transform.position + new Vector3(0f, -1.12f, 0f));
-                turnLine.SetVisible(!rules.IsFinished);
+                // One player has no turns to point at.
+                turnLine.SetVisible(!rules.IsFinished && rules.Players.Count > 1);
             }
 
             if (info != null)
             {
-                info.text = rules.IsFinished ? "" : $"残り　{Board.PairCount - rules.MatchedPairs}　組";
+                info.text = poker != null || rules.IsFinished ? "" : $"残り　{Board.PairCount - Classic.Game.MatchedPairs}　組";
+            }
+
+            if (pokerBar != null)
+            {
+                bool show = poker != null && app.Screen == AppScreen.Playing && !rules.IsFinished;
+                string text = "";
+                if (poker != null)
+                {
+                    if (poker.TurnCards.Count >= PokerHands.MinCards) text = PokerHands.DisplayName(poker.CurrentHand);
+                    else if (flashTimer > 0f) text = flashText;
+                    if (poker.Phase == PokerPhase.ShowingBust) text = "バースト";
+                }
+                bool buttons = show && Poker.AcceptsHumanInput && poker.TurnCards.Count > 0;
+                pokerBar.Show(show, text, buttons, poker != null && poker.CanCall, pokerHover);
             }
         }
 
         void Publish()
         {
-            if (session == null)
+            if (match == null)
             {
                 phase = "ConfigError";
                 return;
             }
 
-            var rules = session.Game;
-            phase = rules.Phase.ToString();
+            var rules = Table;
+            var poker = Poker != null ? Poker.Game : null;
+            phase = poker != null ? poker.Phase.ToString() : Classic.Game.Phase.ToString();
             currentPlayer = rules.CurrentPlayer + 1;
             currentPlayerIsCpu = rules.CurrentPlayerKind == PlayerKind.Cpu;
 
@@ -416,18 +499,18 @@ namespace MemoryMatch.Unity
             cardStatesText = string.Join(",", states);
             visibleCardsText = string.Join(",", codes);
             scoresText = string.Join(",", rules.Scores);
-            pairsText = string.Join(",", rules.Pairs);
-            missesText = string.Join(",", rules.Misses);
-            matchedPairs = rules.MatchedPairs;
-            totalMisses = rules.TotalMisses;
-            isCleared = rules.Phase == TurnPhase.Cleared;
+            pairsText = string.Join(",", rules.Taken);
+            missesText = poker == null ? string.Join(",", Classic.Game.Misses) : "";
+            matchedPairs = poker == null ? Classic.Game.MatchedPairs : 0;
+            totalMisses = poker == null ? Classic.Game.TotalMisses : 0;
+            isCleared = rules.IsFinished;
 
             var winners = new List<int>();
             foreach (int w in rules.Winners) winners.Add(w + 1);
             winnersText = string.Join(",", winners);
 
-            cursorIndex = session.Cursor.Index;
-            restartCount = session.RestartCount;
+            cursorIndex = match.Cursor.Index;
+            restartCount = match.RestartCount;
             turnLabel = rules.IsFinished
                 ? ""
                 : $"{PlayerName(rules.CurrentPlayer)} " + (currentPlayerIsCpu ? "考え中" : "あなたの番");
@@ -451,11 +534,19 @@ namespace MemoryMatch.Unity
             spectating = setup.AllCpu && (app.Screen == AppScreen.Playing || app.Screen == AppScreen.Paused);
             speed = setup.EffectiveSpeed;
 
+            // 006 contracts/poker-state.md
+            mode = app.Mode.ToString();
+            turnCardsText = string.Join(",", rules.TurnCards);
+            handName = poker == null || poker.TurnCards.Count < PokerHands.MinCards ? "" : poker.CurrentHand.ToString();
+            pokerPhase = poker == null ? "" : poker.Phase.ToString();
+            burstsLeft = poker == null ? -1 : poker.BurstsLeft;
+            handsText = poker == null ? "" : string.Join(",", poker.Hands);
+
         }
 
         string PlayerName(int index) => $"P{index + 1}";
 
-        string KindName(int index) => session.Game.Players[index] == PlayerKind.Cpu ? "CPU" : "人間";
+        string KindName(int index) => Table.Players[index] == PlayerKind.Cpu ? "CPU" : "人間";
 
         static Color PlayerColor(int index) => Palette.Players[index % Palette.Players.Length];
     }

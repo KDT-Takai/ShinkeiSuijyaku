@@ -27,7 +27,7 @@ namespace MemoryMatch.Core
         // Positions from oldest to newest sighting.
         readonly List<int> order = new List<int>();
         readonly List<int> scratch = new List<int>();
-        MemoryRules game;
+        ITable game;
 
         public CpuMemory(int capacity = int.MaxValue)
         {
@@ -42,7 +42,7 @@ namespace MemoryMatch.Core
             get { ForgetMatched(); return seen.Count; }
         }
 
-        public void Attach(MemoryRules target)
+        public void Attach(ITable target)
         {
             if (game != null)
             {

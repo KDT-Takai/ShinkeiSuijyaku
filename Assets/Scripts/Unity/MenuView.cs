@@ -14,17 +14,23 @@ namespace MemoryMatch.Unity
         const int Order = 120;
         const float RowStep = 0.82f;
 
-        static readonly string[] TitleItems = { "はじめる", "あそびかた" };
+        static readonly string[] TitleItems = { "クラシック", "ポーカー衰弱", "あそびかた" };
         static readonly string[] PauseItems = { "つづける", "やり直す", "タイトルへ" };
         static readonly string[] BackItem = { "もどる" };
         static readonly string[] LevelNames = { "弱い", "普通", "強い" };
 
         const string HowToText =
+            "<color=#C8A45D>クラシック</color>\n" +
             "52枚のトランプを裏向きに並べ、1回に2枚めくります。\n" +
-            "同じ数字ならペア成立で +100 点、同じ人がもう一度めくれます。\n" +
-            "違う数字ならミスで -10 点、次の人の番になります。\n" +
+            "同じ数字ならペアで +100 点、続けてめくれます。違う数字ならミスで -10 点、次の人の番。\n" +
             "全部そろったら終わり。点数がいちばん高い人の勝ちです。\n\n" +
-            "矢印キー 移動　Space／クリック めくる　R やり直し　Esc メニュー";
+            "<color=#C8A45D>ポーカー衰弱</color>\n" +
+            "1枚ずつ5枚までめくれます。めくったカード全部で役ができていれば「勝負」で取れて、続けてめくれます。\n" +
+            "役がないのに勝負するか、5枚めくって役がなければバースト。カードは裏に戻ります。\n" +
+            "ペア 100　スリーカード 300　ツーペア 250　フォーカード 1200\n" +
+            "ストレート 500　フラッシュ 600　フルハウス 800　ストレートフラッシュ 3000\n" +
+            "人数を1人にすると、バースト10回までで自己ベストをめざすひとりモードです。\n\n" +
+            "矢印キー 移動　Space／クリック めくる　Enter 勝負　R やり直し　Esc メニュー";
 
         public SpriteRenderer cover;
         public SpriteRenderer dim;
@@ -81,7 +87,7 @@ namespace MemoryMatch.Unity
                     SetRows(TitleItems, null, -0.9f, flow.Selection);
                     break;
                 case AppScreen.Setup:
-                    heading.text = "対戦の設定";
+                    heading.text = flow.Mode == GameMode.Poker ? "ポーカー衰弱" : "クラシック";
                     heading.transform.localPosition = new Vector3(0f, 4.6f, 0f);
                     ShowSetup(flow);
                     break;
@@ -117,7 +123,10 @@ namespace MemoryMatch.Unity
                         break;
                     case SetupRow.Level: names[i] = "CPU の強さ"; vals[i] = $"‹　{LevelNames[(int)setup.CpuLevel]}　›"; break;
                     case SetupRow.Speed: names[i] = "観戦の速さ"; vals[i] = $"‹　×{setup.SpectateSpeed}　›"; break;
-                    case SetupRow.Start: names[i] = setup.AllCpu ? "観戦をはじめる" : "対戦をはじめる"; vals[i] = null; break;
+                    case SetupRow.Start:
+                        names[i] = setup.Solo ? "ひとりではじめる" : setup.AllCpu ? "観戦をはじめる" : "対戦をはじめる";
+                        vals[i] = null;
+                        break;
                     case SetupRow.Back: names[i] = "もどる"; vals[i] = null; break;
                 }
             }
@@ -221,7 +230,8 @@ namespace MemoryMatch.Unity
             view.suits.transform.localPosition = new Vector3(0f, 0.75f, 0f);
 
             view.heading = UiText.Create("Heading", go.transform, "", 80, TextAnchor.MiddleCenter, Order + 3, CardArt.TextSoft, FontRole.Mincho);
-            view.body = UiText.Create("Body", go.transform, "", 40, TextAnchor.UpperCenter, Order + 3, CardArt.TextSoft);
+            view.body = UiText.Create("Body", go.transform, "", 38, TextAnchor.UpperCenter, Order + 3, CardArt.TextSoft);
+            view.body.richText = true;
             view.body.transform.localPosition = new Vector3(0f, 3.5f, 0f);
             view.body.lineSpacing = 1.2f;
 

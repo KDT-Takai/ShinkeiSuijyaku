@@ -4,7 +4,10 @@ namespace MemoryMatch.Core
 {
     public enum AppScreen { Title, Setup, HowTo, Playing, Paused }
 
-    public enum AppInput { Up, Down, Left, Right, Confirm, Back, Restart }
+    /// <summary>Call is Enter: 勝負 while playing ポーカー衰弱, the same as Confirm on menus (006 research R6).</summary>
+    public enum AppInput { Up, Down, Left, Right, Confirm, Back, Restart, Call }
+
+    public enum GameMode { Classic, Poker }
 
     /// <summary>What the caller should do after an input.</summary>
     public enum AppAction { None, PassToGame, StartMatch, Restart, QuitMatch }
@@ -17,7 +20,7 @@ namespace MemoryMatch.Core
     /// </summary>
     public sealed class AppFlow
     {
-        public const int TitleItems = 2;   // はじめる / あそびかた
+        public const int TitleItems = 3;   // クラシック / ポーカー衰弱 / あそびかた
         public const int PauseItems = 3;   // つづける / やり直す / タイトルへ
         public const int ResultItems = 2;  // もう一度 / タイトルへ
 
@@ -27,14 +30,20 @@ namespace MemoryMatch.Core
         int resultSelection;
         bool lastResultShown;
 
-        public AppFlow(MatchSetup setup)
+        public AppFlow(MatchSetup classic, MatchSetup poker = null)
         {
-            Setup = setup;
+            ClassicSetup = classic;
+            PokerSetup = poker ?? new MatchSetup(PokerRules.MinPlayers);
             Screen = AppScreen.Title;
         }
 
         public AppScreen Screen { get; private set; }
-        public MatchSetup Setup { get; }
+        /// <summary>The game chosen on the title (006 FR-P01).</summary>
+        public GameMode Mode { get; private set; }
+        public MatchSetup ClassicSetup { get; }
+        public MatchSetup PokerSetup { get; }
+        /// <summary>Setup of the chosen game; each game keeps its own (FR-P03).</summary>
+        public MatchSetup Setup => Mode == GameMode.Poker ? PokerSetup : ClassicSetup;
 
         /// <summary>Rows of the setup screen for the current setup.</summary>
         public IReadOnlyList<SetupRow> SetupRows
@@ -42,6 +51,12 @@ namespace MemoryMatch.Core
             get
             {
                 var rows = new List<SetupRow> { SetupRow.Count };
+                if (Setup.Solo)
+                {
+                    rows.Add(SetupRow.Start);
+                    rows.Add(SetupRow.Back);
+                    return rows;
+                }
                 for (int i = 0; i < Setup.PlayerCount; i++) rows.Add(SetupRow.Seat1 + i);
                 rows.Add(SetupRow.Level);
                 if (Setup.AllCpu) rows.Add(SetupRow.Speed);
@@ -70,6 +85,7 @@ namespace MemoryMatch.Core
         public AppAction Handle(AppInput input, bool resultShown)
         {
             lastResultShown = resultShown;
+            if (input == AppInput.Call && (Screen != AppScreen.Playing || resultShown)) input = AppInput.Confirm;
             switch (Screen)
             {
                 case AppScreen.Title: return OnTitle(input);
@@ -121,7 +137,12 @@ namespace MemoryMatch.Core
                 case AppInput.Up: titleSelection = Clamp(titleSelection - 1, TitleItems); break;
                 case AppInput.Down: titleSelection = Clamp(titleSelection + 1, TitleItems); break;
                 case AppInput.Confirm:
-                    if (titleSelection == 0) { Screen = AppScreen.Setup; setupSelection = 0; }
+                    if (titleSelection < 2)
+                    {
+                        Mode = titleSelection == 0 ? GameMode.Classic : GameMode.Poker;
+                        Screen = AppScreen.Setup;
+                        setupSelection = 0;
+                    }
                     else Screen = AppScreen.HowTo;
                     break;
             }

@@ -61,6 +61,7 @@ namespace MemoryMatch.EditorTools
             game.menuView = MenuView.Create();
             game.menuButton = MenuButtonView.Create();
             game.info = info;
+            game.pokerBar = PokerBarView.Create(info.transform.position);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

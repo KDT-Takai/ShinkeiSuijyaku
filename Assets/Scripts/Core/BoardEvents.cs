@@ -7,13 +7,15 @@ namespace MemoryMatch.Core
     /// <summary>Something the view should show. Derived from state changes; never changes the rules.</summary>
     public readonly struct BoardEvent
     {
-        public BoardEvent(BoardEventKind kind, int indexA = -1, int indexB = -1, int player = -1, int scoreDelta = 0)
+        public BoardEvent(BoardEventKind kind, int indexA = -1, int indexB = -1, int player = -1, int scoreDelta = 0,
+            IReadOnlyList<int> indexes = null)
         {
             Kind = kind;
             IndexA = indexA;
             IndexB = indexB;
             Player = player;
             ScoreDelta = scoreDelta;
+            Indexes = indexes ?? Pair(indexA, indexB);
         }
 
         public BoardEventKind Kind { get; }
@@ -21,6 +23,8 @@ namespace MemoryMatch.Core
         public int IndexB { get; }
         public int Player { get; }
         public int ScoreDelta { get; }
+        /// <summary>Every card of a match or miss: two in classic, two to five in poker (006).</summary>
+        public IReadOnlyList<int> Indexes { get; }
 
         /// <summary>Short text published for unity-cli verification (contracts/game-state.md: lastEffect).</summary>
         public string Describe()
@@ -28,8 +32,8 @@ namespace MemoryMatch.Core
             switch (Kind)
             {
                 case BoardEventKind.Flipped: return $"Flip {IndexA}";
-                case BoardEventKind.Matched: return $"Match {IndexA},{IndexB} P{Player + 1} {Signed(ScoreDelta)}";
-                case BoardEventKind.Missed: return $"Miss {IndexA},{IndexB} P{Player + 1} {Signed(ScoreDelta)}";
+                case BoardEventKind.Matched: return $"Match {string.Join(",", Indexes)} P{Player + 1} {Signed(ScoreDelta)}";
+                case BoardEventKind.Missed: return $"Miss {string.Join(",", Indexes)} P{Player + 1} {Signed(ScoreDelta)}";
                 case BoardEventKind.FlippedBack: return $"FlipBack {IndexA}";
                 case BoardEventKind.TurnChanged: return $"Turn P{Player + 1}";
                 case BoardEventKind.Cleared: return "Clear";
@@ -38,34 +42,43 @@ namespace MemoryMatch.Core
         }
 
         static string Signed(int value) => value > 0 ? "+" + value : value.ToString();
+
+        static IReadOnlyList<int> Pair(int a, int b)
+        {
+            var list = new List<int>(2);
+            if (a >= 0) list.Add(a);
+            if (b >= 0) list.Add(b);
+            return list;
+        }
     }
 
     /// <summary>A copy of the visible game state at one moment.</summary>
     public sealed class BoardSnapshot
     {
         public CardState[] States;
-        public TurnPhase Phase;
+        public bool ShowingMiss;
+        public bool IsFinished;
         public int CurrentPlayer;
         public int[] Scores;
-        public int FirstIndex;
-        public int SecondIndex;
+        public int[] TurnCards;
         public int RestartCount;
 
-        public static BoardSnapshot From(MemoryRules rules, int restartCount)
+        public static BoardSnapshot From(ITable rules, int restartCount)
         {
             var states = new CardState[rules.States.Count];
             for (int i = 0; i < states.Length; i++) states[i] = rules.States[i];
             var scores = new int[rules.Scores.Count];
             for (int i = 0; i < scores.Length; i++) scores[i] = rules.Scores[i];
-
+            var turn = new int[rules.TurnCards.Count];
+            for (int i = 0; i < turn.Length; i++) turn[i] = rules.TurnCards[i];
             return new BoardSnapshot
             {
                 States = states,
-                Phase = rules.Phase,
+                ShowingMiss = rules.ShowingMiss,
+                IsFinished = rules.IsFinished,
                 CurrentPlayer = rules.CurrentPlayer,
                 Scores = scores,
-                FirstIndex = rules.FirstIndex,
-                SecondIndex = rules.SecondIndex,
+                TurnCards = turn,
                 RestartCount = restartCount,
             };
         }
@@ -102,11 +115,13 @@ namespace MemoryMatch.Core
             int delta = after.Scores[player] - before.Scores[player];
             if (newlyMatched.Count >= 2)
             {
-                events.Add(new BoardEvent(BoardEventKind.Matched, newlyMatched[0], newlyMatched[1], player, delta));
+                events.Add(new BoardEvent(BoardEventKind.Matched, newlyMatched[0], newlyMatched[1], player, delta, newlyMatched));
             }
-            if (before.Phase != TurnPhase.ShowingMismatch && after.Phase == TurnPhase.ShowingMismatch)
+            if (!before.ShowingMiss && after.ShowingMiss)
             {
-                events.Add(new BoardEvent(BoardEventKind.Missed, after.FirstIndex, after.SecondIndex, player, delta));
+                var turn = after.TurnCards;
+                events.Add(new BoardEvent(BoardEventKind.Missed, turn.Length > 0 ? turn[0] : -1, turn.Length > 1 ? turn[1] : -1,
+                    player, delta, turn));
             }
 
             for (int i = 0; i < after.States.Length; i++)
@@ -121,7 +136,7 @@ namespace MemoryMatch.Core
             {
                 events.Add(new BoardEvent(BoardEventKind.TurnChanged, player: after.CurrentPlayer));
             }
-            if (before.Phase != TurnPhase.Cleared && after.Phase == TurnPhase.Cleared)
+            if (!before.IsFinished && after.IsFinished)
             {
                 events.Add(new BoardEvent(BoardEventKind.Cleared));
             }

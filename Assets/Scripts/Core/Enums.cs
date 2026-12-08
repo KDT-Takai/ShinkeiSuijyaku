@@ -9,7 +9,8 @@ namespace MemoryMatch.Core
 
     public enum TurnPhase { AwaitingFirst, AwaitingSecond, ShowingMismatch, Cleared }
 
-    public enum InputCommand { Up, Down, Left, Right, Flip, Restart }
+    /// <summary>Call = 勝負 in poker (Enter); classic treats it as Flip.</summary>
+    public enum InputCommand { Up, Down, Left, Right, Flip, Restart, Call }
 
     public enum FlipResult { Rejected, First, Match, Mismatch }
 }

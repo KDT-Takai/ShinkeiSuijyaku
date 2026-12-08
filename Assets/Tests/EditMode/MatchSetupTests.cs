@@ -98,5 +98,27 @@ namespace MemoryMatch.Core.Tests
             var s = MatchSetup.Parse(text);
             Assert.AreEqual(new MatchSetup().Serialize(), s.Serialize());
         }
+
+        // --- 006 ポーカー衰弱: one player is the solo mode (FR-P02, FR-P03) ---
+
+        [Test]
+        public void Poker_OnePlayer_IsAHumanAlone()
+        {
+            var s = new MatchSetup(1);
+            Assert.AreEqual(1, s.PlayerCount);
+            Assert.IsTrue(s.Solo);
+            s.ToggleSeat(0);
+            CollectionAssert.AreEqual(new[] { PlayerKind.Human }, s.Players());
+            Assert.IsFalse(s.AllCpu);
+            Assert.AreEqual(1, s.EffectiveSpeed);
+        }
+
+        [Test]
+        public void Poker_ParseKeepsOnePlayer_ClassicRejectsIt()
+        {
+            var s = new MatchSetup(1);
+            Assert.AreEqual(1, MatchSetup.Parse(s.Serialize(), 1).PlayerCount);
+            Assert.AreEqual(2, MatchSetup.Parse(s.Serialize()).PlayerCount, "classic falls back to its default");
+        }
     }
 }

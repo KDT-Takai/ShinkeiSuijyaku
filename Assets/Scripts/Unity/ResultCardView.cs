@@ -76,7 +76,8 @@ namespace MemoryMatch.Unity
             return -1;
         }
 
-        public void Show(string heading, IReadOnlyList<Row> rows)
+        /// <param name="unit">What <see cref="Row.Pairs"/> counts: 組 (classic pairs) or 役 (ポーカー衰弱 hands).</param>
+        public void Show(string heading, IReadOnlyList<Row> rows, string unit = "組")
         {
             title.text = "結　果";
             subtitle.text = heading;
@@ -93,7 +94,7 @@ namespace MemoryMatch.Unity
                 places[i].text = row.Place.ToString();
                 names[i].text = row.Name;
                 scores[i].text = row.Score.ToString();
-                pairs[i].text = $"{row.Pairs} 組";
+                pairs[i].text = $"{row.Pairs} {unit}";
                 places[i].color = names[i].color = scores[i].color = pairs[i].color = ink;
             }
             footer.text = "";

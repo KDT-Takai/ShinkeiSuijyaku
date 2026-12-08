@@ -5,7 +5,7 @@ namespace MemoryMatch.Unity
 {
     /// <summary>
     /// A player's place at the table (v5, FR-028): colour dot, name, kind, serif score that counts
-    /// up and down, misses, and the pile of won cards. No boxes.
+    /// up and down, a note (misses or busts left), and the pile of won cards. No boxes.
     /// </summary>
     public sealed class SeatView : MonoBehaviour
     {
@@ -43,12 +43,16 @@ namespace MemoryMatch.Unity
             ResetPile();
         }
 
-        public void Set(Color color, string name, string kind, int scoreValue, int missCount, bool isCurrent, bool isThinking)
+        /// <param name="note">Small line under the score: misses (classic) or busts left (ポーカー衰弱 solo).</param>
+        /// <param name="taken">Label under the pile; null shows the classic "N 組".</param>
+        public void Set(Color color, string name, string kind, int scoreValue, string note, bool isCurrent, bool isThinking,
+            string taken = null)
         {
             current = isCurrent;
             dot.color = color;
             title.text = $"{name}　<color=#{ColorUtility.ToHtmlStringRGB(color)}>{kind}</color>";
-            misses.text = $"ミス {missCount}";
+            misses.text = note;
+            if (taken != null) pileCount.text = pileCardsCount == 0 ? "" : taken;
             if (scoreValue != targetScore)
             {
                 fromScore = shownScore;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace MemoryMatch.Core
 {
     /// <summary>Combines the rules with the cursor, input commands, the CPU and the passage of time.</summary>
-    public sealed class GameSession
+    public sealed class GameSession : IMatch
     {
         public const float MismatchDelay = 1.0f;
         public const float CpuStepInterval = 0.6f;
@@ -24,6 +24,7 @@ namespace MemoryMatch.Core
         }
 
         public MemoryRules Game { get; }
+        ITable IMatch.Table => Game;
         public Cursor Cursor { get; }
         public CpuMemory Memory { get; }
         /// <summary>CPU strength. Strong (unlimited memory) unless given, so 001 behaviour is unchanged.</summary>
@@ -52,7 +53,8 @@ namespace MemoryMatch.Core
                 case InputCommand.Down: Cursor.Move(0, 1); break;
                 case InputCommand.Left: Cursor.Move(-1, 0); break;
                 case InputCommand.Right: Cursor.Move(1, 0); break;
-                case InputCommand.Flip: Flip(Cursor.Index); break;
+                case InputCommand.Flip:
+                case InputCommand.Call: Flip(Cursor.Index); break;
             }
         }
 

@@ -26,15 +26,17 @@ namespace MemoryMatch.Core.Tests
             var f = NewFlow();
             Go(f, AppInput.Down);
             Go(f, AppInput.Down);
-            Assert.AreEqual(1, f.Selection, "stops at the last item");
+            Go(f, AppInput.Down);
+            Assert.AreEqual(2, f.Selection, "stops at the last item");
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.HowTo, f.Screen);
             Go(f, AppInput.Back);
             Assert.AreEqual(AppScreen.Title, f.Screen);
 
-            Go(f, AppInput.Up); Go(f, AppInput.Up);
+            Go(f, AppInput.Up); Go(f, AppInput.Up); Go(f, AppInput.Up);
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.Setup, f.Screen);
+            Assert.AreEqual(GameMode.Classic, f.Mode);
         }
 
         static AppFlow AtSetup()
@@ -176,7 +178,7 @@ namespace MemoryMatch.Core.Tests
         public void HowTo_ClickReturnsToTitle()
         {
             var f = NewFlow();
-            Go(f, AppInput.Down);
+            Go(f, AppInput.Down); Go(f, AppInput.Down);
             Go(f, AppInput.Confirm);
             Assert.AreEqual(AppScreen.HowTo, f.Screen);
             f.Click(0, false);
@@ -200,7 +202,7 @@ namespace MemoryMatch.Core.Tests
             foreach (var screen in new[] { AppScreen.Title, AppScreen.Setup, AppScreen.HowTo })
             {
                 if (screen == AppScreen.Setup) Go(f, AppInput.Confirm);
-                if (screen == AppScreen.HowTo) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
+                if (screen == AppScreen.HowTo) { Go(f, AppInput.Back); Go(f, AppInput.Down); Go(f, AppInput.Down); Go(f, AppInput.Confirm); }
                 Assert.AreEqual(screen, f.Screen);
                 Assert.AreNotEqual(AppAction.PassToGame, Go(f, AppInput.Restart), screen.ToString());
             }
@@ -274,6 +276,70 @@ namespace MemoryMatch.Core.Tests
             var g = Playing();
             Assert.AreEqual(AppAction.Restart, Go(g, AppInput.Restart, result: true));
             Assert.AreEqual(AppAction.QuitMatch, g.Click(1, true));
+        }
+
+        // --- 006 ポーカー衰弱 (P15, P16, research R6) ---
+
+        static AppFlow PokerSetupScreen()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Down);
+            Go(f, AppInput.Confirm);
+            return f;
+        }
+
+        [Test]
+        public void Title_PokerOpensItsOwnSetup()
+        {
+            var f = PokerSetupScreen();
+            Assert.AreEqual(AppScreen.Setup, f.Screen);
+            Assert.AreEqual(GameMode.Poker, f.Mode);
+            Assert.AreSame(f.PokerSetup, f.Setup);
+            Assert.AreEqual(1, f.Setup.PlayerCount, "ポーカー衰弱 starts with one player");
+        }
+
+        [Test]
+        public void PokerSolo_SetupHasCountStartBack()
+        {
+            var f = PokerSetupScreen();
+            CollectionAssert.AreEqual(new[] { SetupRow.Count, SetupRow.Start, SetupRow.Back }, f.SetupRows.ToArray());
+            Go(f, AppInput.Right);
+            Assert.AreEqual(2, f.Setup.PlayerCount);
+            Assert.Contains(SetupRow.Level, f.SetupRows.ToList());
+            Go(f, AppInput.Left); Go(f, AppInput.Left);
+            Assert.AreEqual(1, f.Setup.PlayerCount, "1 is the least for ポーカー衰弱");
+        }
+
+        [Test]
+        public void ClassicStillNeedsTwo()
+        {
+            var f = AtSetup();
+            Go(f, AppInput.Left); Go(f, AppInput.Left);
+            Assert.AreEqual(2, f.Setup.PlayerCount);
+        }
+
+        [Test]
+        public void ModesKeepTheirOwnSetup()
+        {
+            var f = PokerSetupScreen();
+            Go(f, AppInput.Right); Go(f, AppInput.Right);   // poker: 3 players
+            Go(f, AppInput.Back);
+            Go(f, AppInput.Up);
+            Go(f, AppInput.Confirm);                         // classic
+            Assert.AreEqual(GameMode.Classic, f.Mode);
+            Assert.AreEqual(2, f.Setup.PlayerCount);
+            Assert.AreEqual(3, f.PokerSetup.PlayerCount);
+        }
+
+        [Test]
+        public void Call_IsConfirmOnMenus_AndPassesToTheGameWhilePlaying()
+        {
+            var f = NewFlow();
+            Go(f, AppInput.Call);
+            Assert.AreEqual(AppScreen.Setup, f.Screen, "Enter confirms on the title");
+            var p = Playing();
+            Assert.AreEqual(AppAction.PassToGame, Go(p, AppInput.Call));
+            Assert.AreEqual(AppAction.Restart, Go(p, AppInput.Call, result: true), "Enter confirms on the result card");
         }
     }
 }

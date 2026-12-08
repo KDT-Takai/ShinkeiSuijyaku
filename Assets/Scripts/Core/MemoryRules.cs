@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace MemoryMatch.Core
 {
     /// <summary>Rules of the game: flipping, pair judgement, turns, scores and the end of the game.</summary>
-    public sealed class MemoryRules
+    public sealed class MemoryRules : ITable
     {
         public const int MinPlayers = 2;
         public const int MaxPlayers = 4;
@@ -55,6 +55,19 @@ namespace MemoryMatch.Core
 
         public PlayerKind CurrentPlayerKind => players[CurrentPlayer];
         public bool IsFinished => Phase == TurnPhase.Cleared;
+
+        IReadOnlyList<int> ITable.Taken => pairs;
+        bool ITable.ShowingMiss => Phase == TurnPhase.ShowingMismatch;
+        IReadOnlyList<int> ITable.TurnCards
+        {
+            get
+            {
+                var cards = new List<int>(2);
+                if (FirstIndex >= 0) cards.Add(FirstIndex);
+                if (SecondIndex >= 0) cards.Add(SecondIndex);
+                return cards;
+            }
+        }
 
         /// <summary>Whether <see cref="TryFlip"/> would accept this position now. Changes nothing.</summary>
         public bool CanFlip(int index) =>

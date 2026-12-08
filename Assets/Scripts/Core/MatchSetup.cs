@@ -14,7 +14,18 @@ namespace MemoryMatch.Core
 
         readonly PlayerKind[] seats = { PlayerKind.Human, PlayerKind.Cpu, PlayerKind.Cpu, PlayerKind.Cpu };
 
-        public int PlayerCount { get; private set; } = 2;
+        /// <param name="minCount">Fewest players: 2 for the classic game, 1 for ポーカー衰弱 (006 FR-P02).</param>
+        public MatchSetup(int minCount = MinPlayers)
+        {
+            MinCount = minCount < 1 ? 1 : minCount > MaxPlayers ? MaxPlayers : minCount;
+            PlayerCount = MinCount;
+        }
+
+        /// <summary>Fewest players this setup allows.</summary>
+        public int MinCount { get; }
+        public int PlayerCount { get; private set; }
+        /// <summary>One player: the solo mode, P1 is always the human.</summary>
+        public bool Solo => PlayerCount == 1;
         public CpuLevel CpuLevel { get; private set; } = CpuLevel.Normal;
         public int SpectateSpeed { get; private set; } = 1;
 
@@ -23,6 +34,7 @@ namespace MemoryMatch.Core
         /// <summary>Seats in play, in order.</summary>
         public PlayerKind[] Players()
         {
+            if (Solo) return new[] { PlayerKind.Human };
             var players = new PlayerKind[PlayerCount];
             Array.Copy(seats, players, PlayerCount);
             return players;
@@ -33,6 +45,7 @@ namespace MemoryMatch.Core
         {
             get
             {
+                if (Solo) return false;
                 for (int i = 0; i < PlayerCount; i++) if (seats[i] != PlayerKind.Cpu) return false;
                 return true;
             }
@@ -41,7 +54,7 @@ namespace MemoryMatch.Core
         /// <summary>Time multiplier for the match: the spectating speed when all CPU, otherwise 1.</summary>
         public int EffectiveSpeed => AllCpu ? SpectateSpeed : 1;
 
-        public void ChangeCount(int delta) => PlayerCount = Clamp(PlayerCount + delta, MinPlayers, MaxPlayers);
+        public void ChangeCount(int delta) => PlayerCount = Clamp(PlayerCount + delta, MinCount, MaxPlayers);
 
         public void ToggleSeat(int index) =>
             seats[index] = seats[index] == PlayerKind.Human ? PlayerKind.Cpu : PlayerKind.Human;
@@ -63,13 +76,13 @@ namespace MemoryMatch.Core
         }
 
         /// <summary>Reads a saved form; anything unreadable gives the defaults.</summary>
-        public static MatchSetup Parse(string text)
+        public static MatchSetup Parse(string text, int minCount = MinPlayers)
         {
-            var result = new MatchSetup();
+            var result = new MatchSetup(minCount);
             if (string.IsNullOrEmpty(text)) return result;
             var parts = text.Split('|');
             if (parts.Length != 4) return result;
-            if (!int.TryParse(parts[0], out int count) || count < MinPlayers || count > MaxPlayers) return result;
+            if (!int.TryParse(parts[0], out int count) || count < result.MinCount || count > MaxPlayers) return result;
             var kinds = parts[1].Split(',');
             if (kinds.Length != MaxPlayers) return result;
             var seats = new PlayerKind[MaxPlayers];
